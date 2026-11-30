@@ -63,7 +63,7 @@ main{flex:1;min-width:0}
 /* 手機內元件 */
 .hd{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #eee;font-weight:700;font-size:15px;position:sticky;top:0;background:#fff;z-index:3}
 .hd .bk{border:0;background:none;font-size:20px;width:28px}
-.hd .t{flex:1;text-align:center;margin-right:28px}
+.hd .t{flex:1;text-align:center;margin-right:28px}.hd [data-cartbtn]~*{}.hd .t:has(+[data-cartbtn]){margin-right:0}
 .pad{padding:12px 14px}
 .thcol{background:var(--th);color:#fff}
 .mtabs{display:flex;overflow-x:auto;border-bottom:1px solid #eee;position:sticky;top:48px;background:#fff;z-index:2}
@@ -357,7 +357,7 @@ body.m .drawer{width:100vw}
    畫面清單（依 PRD 第五章：買家 → 賣家；同角色內依簡報頁序）
    ===================================================================== */
 const SCREENS=[
- {role:'buyer',id:'F1',name:'▶ 買家完整鏈路',src:'串接 D1、D2、B1、B6、B7、B3、B4、B5、D4、結帳、訂單、B0、B9',wave:'一',fn:'flowB',
+ {role:'buyer',id:'F1',name:'▶ 買家完整鏈路',src:'串接 D1、D2、B1、B6、B7、B3、B4、B5、B8 議價、D4、結帳、訂單、B0、B9',wave:'一',fn:'flowB',
   need:['可切換：買「已鑑定」商品（平台出貨）或「不需鑑定」商品（賣家寄出）','選擇商品 → 商品頁 → 結帳（收件、運費、付款方式、錄影條款）','待付款 → 待出貨 → 待收貨 → 已完成（商品上架前已鑑定，買家端不再有鑑定中）','分支：取消、退貨／退款','同一件商品走完全程；上方步驟可直接點，下方上一步／下一步'],
   ac:[['結帳沒勾錄影條款','送出訂單不能按'],['選 7-11 取貨','運費 +60，改填取貨門市']]},
  {role:'buyer',id:'B0',name:'我的購買鏈路',src:'實機截圖 11/28',wave:'一',fn:'myBuyer',
@@ -375,6 +375,9 @@ const SCREENS=[
  {role:'buyer',id:'B5',name:'放心買說明頁',src:'P23–P25',wave:'二',fn:'assure',
   need:['399 元、4 步流程、常見問題','拿掉商品頁「交易安全保障」','LOGO 與流程圖等老闆提供'],
   ac:[['點商品頁「放心買」','開說明頁，可關閉回商品頁'],['賣家選不需鑑定','依老闆決定顯示']]},
+ {role:'buyer',id:'B8',name:'議價：出價與回覆還價',src:'實機截圖 11/30',wave:'一',fn:'bidB',
+  need:['商品頁底部：收藏｜聊聊｜議價｜購買，上方提示「已有 N 位買家出價」','出價不得低於售價 70%，可點快速折扣','賣家還價後可接受、拒絕或再出價；成立後 24 小時內付款'],
+  ac:[['出價低於 70%','顯示錯誤，不能送出'],['接受賣家還價','議價成立，以成交價結帳']]},
  {role:'buyer',id:'B6',name:'分類 6 大類（含 B2 實物照片）',src:'P28、P66',wave:'一',fn:'category',
   need:['包包｜配件｜手錶｜珠寶｜服飾｜其他','左欄大類、右側第二層與子類，點大類不跳頁','子類用實物照片，不用圖示'],
   ac:[['點任一大類','右側出現子類，沒有空白'],['子類沒照片','顯示大類預設照片']]},
@@ -393,7 +396,7 @@ const SCREENS=[
  {role:'buyer',id:'B9',name:'我的收藏與收藏數',src:'P69',wave:'二',fn:'favs',
   need:['收藏入口顯示自己的收藏數','我的收藏：方案一（保留篩選）或方案二（分類標籤），待老闆決定'],
   ac:[['收藏 1 件','數字 +1'],['取消全部','數字歸 0 不顯示']]},
- {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C0、C6、C3、C2、C4、要不要先鑑定（C1）、C5、C7、鑑定、訂單',wave:'一',fn:'flowS',
+ {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C0、C6、C3、C2、C4、要不要先鑑定（C1）、C5、C7、鑑定、C8 議價、訂單',wave:'一',fn:'flowS',
   need:['① 先鑑定再上架：填資料 → 拍照 → 送鑑定申請 → 寄到鑑定中心 → 鑑定中 → 通過上架 → 待付款 → 待出貨（平台出貨）→ 待收貨 → 已完成撥款','② 不需鑑定直接上架：填資料 → 拍照 → 發布 → 待付款 → 待出貨（賣家自寄）→ 待收貨 → 已完成撥款','分支：鑑定不通過（退回賣家）、取消、退貨／退款'],
   ac:[['走到已完成','顯示已撥款金額'],['鑑定不通過','進退貨／退款，商品退回賣家']]},
  {role:'seller',id:'C0',name:'我的銷售鏈路',src:'實機截圖 11/28',wave:'一',fn:'mySeller',
@@ -416,7 +419,10 @@ const SCREENS=[
   need:['保留黑字標題，說明縮短（等 Jack 文字）','全部勾選才能發布'],ac:[['4 條都勾','可發布'],['少勾一條','按鈕不能按']]},
  {role:'seller',id:'C7',name:'退件後直接編輯照片',src:'P39、P40',wave:'一',fn:'reject',
   need:['未通過審核的商品卡有「編輯照片」','只換被退的照片，編號不變回審核中','通知裡同一張照片只出現一次'],
-  ac:[['換掉第 3、7 張送出','回到審核中，編號不變'],['沒換直接送出','轉人工審']]}
+  ac:[['換掉第 3、7 張送出','回到審核中，編號不變'],['沒換直接送出','轉人工審']]},
+ {role:'seller',id:'C8',name:'議價：接受／拒絕／還價',src:'實機截圖 11/30',wave:'一',fn:'bidS',
+  need:['通知收到新出價，點進議價詳情','可接受、拒絕或還價；還價需介於出價與售價之間','顯示撥款試算（以成交價計）'],
+  ac:[['還價低於買家出價','顯示錯誤，不能送出'],['買家接受還價','議價成立，等待買家付款']]}
 ];
 const TABS7=['待付款','待出貨','鑑定中','待收貨','已完成','取消','退貨／退款'];
 const THEMES=[['現行青綠','#6CC3C6','#E6F5F5'],['品牌珊瑚橘','#FF563F','#FFECE8'],['海軍藍','#1F3A6B','#E6EBF3']];
@@ -466,7 +472,7 @@ SC.myBuyer=()=>{
   return `<div class="thcol" style="height:56px;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 16px;font-size:18px">💬 ⚙</div>`+
   blk('模式切換',`<div class="modes"><button class="on">🛒 買家模式</button><button data-goto="C0">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div>`,'blk')+
-  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">🎫</span>優惠券<span class="dotr"></span></button><button data-goto="B9"><span class="ico">🔖</span>我的收藏<span class="cnt">${V.favCount}</span></button><button><span class="ico">$</span>我的議價</button><button><span class="ico">👤</span>追蹤中</button></div>`,'blk')+
+  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">🎫</span>優惠券<span class="dotr"></span></button><button data-goto="B9"><span class="ico">🔖</span>我的收藏<span class="cnt">${V.favCount}</span></button><button data-bidlist="B8"><span class="ico">$</span>我的議價</button><button><span class="ico">👤</span>追蹤中</button></div>`,'blk')+
   blk('我的購買',`<div class="rowh">我的購買<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','待收貨'].map(t=>`<button data-orders="${t}"><span class="ico">${{待付款:'💳',待出貨:'📦',鑑定中:'✓',待收貨:'🚚'}[t]}</span>${t}</button>`).join('')}</div>`,'blk')+
   blk('最近瀏覽',`<div class="rowh">最近瀏覽<a data-goto="D4">查看更多</a></div><div style="display:flex;gap:8px;padding:0 14px 14px;overflow:hidden">${PRODS.slice(0,3).map(p=>`<div style="flex:0 0 140px;height:140px;border-radius:10px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,90)}</div>`).join('')}</div>`,'blk');
 };
@@ -476,7 +482,7 @@ SC.mySeller=()=>{
   return `<div class="thcol" style="height:56px;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 16px;font-size:18px">💬 ⚙</div>`+
   blk('模式切換',`<div class="modes"><button data-goto="B0">🛒 買家模式</button><button class="on">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像與數據',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div><div class="stats"><div>商品數<b>0 件</b></div><div>商品售出<b>-</b></div><div>安心購通過<b>-</b></div><div>聊聊回覆<b>-</b></div></div>`,'blk')+
-  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">📦</span>我的商品</button><button data-payout><span class="ico">🧾</span>訂單撥款</button><button><span class="ico">⚖</span>議價</button><button><span class="ico">🎫</span>優惠券管理</button></div>`,'blk')+
+  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">📦</span>我的商品</button><button data-payout><span class="ico">🧾</span>訂單撥款</button><button data-bidlist="C8"><span class="ico">⚖</span>議價</button><button><span class="ico">🎫</span>優惠券管理</button></div>`,'blk')+
   blk('我的銷售',`<div class="rowh">我的銷售<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','已完成'].map(t=>`<button data-orders="${t}"><span class="ico">${{待付款:'💳',待出貨:'📦',鑑定中:'✓',已完成:'☑'}[t]}</span>${t}</button>`).join('')}</div>`,'blk')+
   blk('賣場管理',`<div class="rowh">賣場管理</div><div class="grid4" style="padding:4px 8px 14px"><button><span class="ico">$</span>金流開通</button><button><span class="ico">🏬</span>我的賣場</button><button><span class="ico">⚡</span>快速銷售</button><button><span class="ico">📋</span>活動報名</button></div>`,'blk');
 };
@@ -547,11 +553,15 @@ const FTXT={
  b:{b:{待付款:['⏰ 請於 23:41:08 內付款，逾時自動取消',[['取消訂單',0],['立即付款',1]]],待出貨:['此商品不需鑑定，賣家將於 48 小時內寄出',[['聯絡賣家',0]]],待收貨:['🚚 賣家已寄出・7-11 交貨便 F9921034',[['查看物流',0],['確認收貨',1]]],已完成:['11/29 完成',[['評價',0],['再買一次',1]]],取消:['逾時未付款，系統自動取消',[['再買一次',0]]],'退貨／退款':['已申請退貨，商品寄回賣家後退款',[['查看退款',0]]]},
     s:{待付款:['買家已下單・等待付款，剩 23:41:08',[['聯絡買家',0]]],待出貨:['請於 48 小時內直接寄給買家',[['列印寄件單',0],['填寫物流單號',1]]],待收貨:['已寄出・等待買家確認收貨',[['查看物流',0]]],已完成:['買家已確認收貨',[['查看撥款',0]],'已撥款 NT$ 37,800（11/30）'],取消:['買家逾時未付款，商品繼續在架上',[]],'退貨／退款':['買家申請退貨，商品寄回給你',[['查看原因',0]]]}}};
 const CNO={a:'OD26111046',b:'OD26112218'};
-const chainO=(m,side,st)=>{const T=FTXT[m][side][st];return Object.assign({},m==='a'?FPA:FPB,{who:side==='b'?'名品小舖':'買家 林**',info:T[0],btn:T[1],payout:T[2],no:CNO[m],m});};
+const chainO=(m,side,st)=>{const T=FTXT[m][side][st],B=m==='a'?FPA:FPB,dp=S.cur[0]==='F'&&V.deal&&m===V.fmode?V.deal:0,p=dp||B.p;
+ let info=T[0];if(dp&&st==='待付款')info=side==='b'?`議價成立：原價 ${money(B.p)} → ${money(dp)}・請於 23:41:08 內付款`:`議價成立 ${money(dp)}・等待買家付款，剩 23:41:08`;
+ return Object.assign({},B,{p,bargain:!!dp,who:side==='b'?'名品小舖':'買家 林**',info,btn:T[1],payout:T[2]?`已撥款 ${money(p-Math.round(p*0.1)-(B.as?399:0))}（11/30）`:undefined,no:CNO[m],m});};
 const fo=(side,st)=>chainO(V.fmode,side,st);
-TABS7.forEach(t=>{OB[t]=t==='鑑定中'?[]:['a','b'].map(m=>chainO(m,'b',t));OS[t]=t==='鑑定中'?[Object.assign({},FPA,{who:'GOGOSELL 鑑定中心',info:'上架前鑑定中・鑑定師正在檢查商品狀況，通過後自動上架',step:2,btn:[['查看鑑定進度',1]],authListing:true,no:'AU-2611-0912',m:'a'})]:['a','b'].map(m=>chainO(m,'s',t));});
+function buildO(){
+TABS7.forEach(t=>{OB[t]=t==='鑑定中'?[]:['a','b'].map(m=>chainO(m,'b',t));OS[t]=t==='鑑定中'?[Object.assign({},FPA,{who:'GOGOSELL 鑑定中心',info:'上架前鑑定中・鑑定師正在檢查商品狀況，通過後自動上架',step:2,btn:[['查看鑑定進度',1]],authListing:true,no:'AU-2611-0912',m:'a'})]:['a','b'].map(m=>chainO(m,'s',t));});}
+buildO();
 const fdet=(side,st)=>detailCore(side,st,fo(side,st),0).replace(hd('訂單詳情','orders'),'').replace('<div class="dbar">','<div class="dbar" style="position:static">');
-const FP0=()=>V.fmode==='a'?FPA:FPB;
+const FP0=()=>{const P=V.fmode==='a'?FPA:FPB;return V.deal&&S.cur[0]==='F'?Object.assign({},P,{p:V.deal,op:P.p}):P;};
 const timeline=rows=>`<div class="vtl">${rows.map(r=>`<div class="${r[2]}"><i>${r[2]==='d'?'✓':r[2]==='x'?'✕':''}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div>`;
 const S_FORM=()=>{const P=FP0();return `<div class="dsec"><div class="dt">商品資訊</div>
  <div class="lbl" style="margin-top:0">品牌</div><input class="inp" value="${P.b}">
@@ -579,7 +589,7 @@ const S_LIVE=()=>{const a=V.fmode==='a';return `<div class="dhead" style="backgr
 const S_FAIL=()=>`<div class="dhead" style="background:#B42318"><b>鑑定不通過，商品退回</b><span>不會上架；商品寄回給你</span></div>
  <div class="dsec"><div class="dt">鑑定進度</div>${timeline([['送出鑑定申請','11/24 10:02','d'],['賣家寄出','11/24 15:30','d'],['平台收件','11/25 11:10','d'],['鑑定不通過','11/26 09:30・五金刻印與正品不符','x'],['商品退回中','黑貓 9001-8810','n']])}</div>
  <div class="dsec"><div class="dt">鑑定紀錄</div><div class="drow"><span>真偽鑑定</span><b style="color:var(--red-d)">不通過</b></div><div class="drow"><span>說明</span><b>五金刻印字體與正品不符</b></div></div>`;
-const S_SHOME=()=>{V.sub=null;V.detail=null;let h=SC.mySeller().replace(/ data-goto="[^"]*"/g,'').replace(/ data-orders="[^"]*"/g,'').replace(/ data-payout/g,'');
+const S_SHOME=()=>{V.sub=null;V.detail=null;let h=SC.mySeller().replace(/ data-goto="[^"]*"/g,'').replace(/ data-bidlist="[^"]*"/g,'').replace(/ data-orders="[^"]*"/g,'').replace(/ data-payout/g,'');
  const cta=`<div style="padding:4px 14px 12px"><button class="mbtn" data-fj="c6" style="width:100%;height:48px;font-size:15px">＋ 上架商品</button></div>`;
  h=h.replace(/(<div class="grid4" style="padding:6px 8px">)/,cta+'$1');
  return h+`<div style="display:flex;justify-content:space-around;align-items:center;height:58px;border-top:1px solid #eee;background:#fff;font-size:11px;color:#888;margin-top:8px">
@@ -596,7 +606,7 @@ function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:
  <div class="dsec"><div class="dt">運送方式</div><div class="radio ${K.ship==='home'?'on':''}" data-ck="ship|home"><i></i><div style="flex:1">宅配到府</div><b>免運</b></div><div class="radio ${K.ship==='cvs'?'on':''}" data-ck="ship|cvs"><i></i><div style="flex:1">7-11 取貨<small style="display:block;color:#888;font-size:11px">兩萬元以上商品建議宅配</small></div><b>NT$ 60</b></div>
   ${K.ship==='home'?`<div class="lbl">收件人</div><input class="inp" value="林小姐"><div class="lbl">手機</div><input class="inp" value="0912-***-678"><div class="lbl">地址</div><input class="inp" value="台中市西屯區 ○○路 ○○ 號">`:`<div class="lbl">取貨門市</div><input class="inp" value="7-11 台中市政門市（點選更換）">`}</div>
  <div class="dsec"><div class="dt">付款方式</div>${[['card','信用卡（綠界）'],['atm','ATM 轉帳'],['cvs','超商代碼']].map(([k,n])=>`<div class="radio ${K.pay===k?'on':''}" data-ck="pay|${k}"><i></i>${n}</div>`).join('')}</div>
- <div class="dsec"><div class="dt">付款明細</div><div class="drow"><span>商品金額</span><b>${money(P.p)}</b></div><div class="drow"><span>運費</span><b>${ship?money(ship):'免運'}</b></div><div class="drow tot"><span>實付金額</span><b>${money(tot)}</b></div>
+ <div class="dsec"><div class="dt">付款明細</div>${P.op?`<div class="drow"><span>原價</span><b style="text-decoration:line-through;color:#999">${money(P.op)}</b></div>`:''}<div class="drow"><span>${P.op?'議價成交價':'商品金額'}</span><b>${money(P.p)}</b></div><div class="drow"><span>運費</span><b>${ship?money(ship):'免運'}</b></div><div class="drow tot"><span>實付金額</span><b>${money(tot)}</b></div>
   <div class="ck ${K.terms?'on':''}" data-ck="terms|" style="border:0"><i>${K.terms?'✓':''}</i><div><b>我同意出貨與開箱錄影條款</b><small>必勾，才能送出訂單</small></div></div>
   <button class="mbtn" style="width:100%;margin-top:6px" ${K.terms?'':'disabled'} data-fnext>送出訂單</button></div>`;}
 const hdr=t=>`<div class="hd"><button class="bk" data-fback>←</button><span class="t">${t}</span></div>`;
@@ -604,9 +614,7 @@ const SRCH=(q)=>`<div data-fj="search" style="flex:1;height:34px;border-radius:9
 const HH=()=>`<div class="hd" style="gap:10px"><b style="color:var(--th);flex:0 0 auto">GOGOSELL</b>${SRCH('')}</div>`;
 const SH=()=>`<div class="hd" style="gap:8px"><button class="bk" data-fback>←</button>${SRCH('CHANEL')}</div>`;
 const tb=on=>`<div style="position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-around;align-items:center;height:56px;border-top:1px solid #eee;background:#fff">${[['home','🏠','首頁'],['cat','▦','分類'],['cart','🛒','購物車'],['me','👤','我的']].map(([k,ic,n])=>`<button data-fj="${k}" style="border:0;background:none;font-size:11px;color:${on===k?'var(--th)':'#888'};font-weight:${on===k?700:400};line-height:1.3"><span style="font-size:19px">${ic}</span><br>${n}</button>`).join('')}</div>`;
-const PRODF=()=>SC.product().replace(hd('商品','B1'),hdr('商品')).replace(/data-sheet="assure"/g,'data-fj="assure"')
- .replace('<button class="mbtn">立即購買</button>','<button class="mbtn ghost" data-fj="cart" data-addcart>加入購物車</button><button class="mbtn" data-fj="checkout">立即購買</button>')
- .replace('position:sticky;bottom:0;display:flex','position:sticky;bottom:0;z-index:4;display:flex');
+const PRODF=()=>SC.product().replace('data-back="B1"','data-fback').replace('data-cartbtn','data-fj="cart" data-addcart').replace(/data-sheet="assure"/g,'data-fj="assure"').replace('data-bid ','data-fj="offer" ').replace('data-buy ','data-fj="checkout" ');
 const CARTF=()=>{const P=FP0();return hdr('購物車')+`<div class="list" style="padding:12px 14px;border-bottom:8px solid #f3f4f6"><span style="color:var(--th);font-size:20px">☑</span><span style="width:68px;height:68px;border-radius:8px;overflow:hidden;background:#F2F1EE;display:grid;place-items:center;flex:0 0 auto">${thumb(P.k,P.c,50)}</span><div style="flex:1;min-width:0"><b>${P.b}</b><div style="font-size:12px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(P.t)}</div><b>${money(P.p)}</b></div></div>
  <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eee"><div style="flex:1;font-size:13px">合計 <b style="font-size:17px;color:var(--th)">${money(P.p)}</b></div><button class="mbtn" style="flex:0 0 auto;padding:0 22px" data-fj="checkout">去結帳（1）</button></div>`+
  SC.cart().replace(hd('購物車','B0'),'').replace(emptyBox('購物車是空的'),'');};
@@ -635,6 +643,57 @@ const S_DEC=(m=V.fmode,at='data-fmode',bt='data-fnext',btxt='下一步：上架�
  (a?`<div style="margin:-4px 14px 12px 46px"><div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((x,i)=>`<div><span>${i+1}</span>${x}</div>`).join('')}</div></div>`:'')+
  card('b',b,'#E1F5EE','#0F6E56','#085041','② 直接上架','商品卡標「不需鑑定」',['發布後通過 AI 審核即上架','買家下單後 48 小時內自己寄給買家','不附平台鑑定證書'])+
  (V.tried&&!m&&at==='data-choice'?'<div class="err" style="margin:0 14px">請選擇上架方式</div>':'')+`<div class="pad"><button class="mbtn" style="width:100%" ${bt}>${btxt}</button></div>`;};
+/* ===== 議價 ===== */
+const DEAL={a:{p:185000,o:166500,c:175000},b:{p:42000,o:37800,c:39900}};
+const DM=()=>DEAL[V.fmode]||DEAL.a;
+const pct=(v,p)=>Math.round((1-v/p)*100);
+function offerSheet(){const D=DM(),P=V.fmode==='a'?FPA:FPB,v=+V.offer;
+ return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>議價</h3><div class="body">
+ <div class="orow" style="margin-bottom:8px"><span class="oth">${thumb(P.k,P.c,52)}</span><div><b style="font-size:12.5px">${P.b}</b><div class="ot">${esc(P.t)}</div><b>售價 ${money(D.p)}</b></div></div>
+ <div class="lbl">你的出價</div><input class="inp" id="offerIn" inputmode="numeric" placeholder="輸入金額" value="${V.offer?(+V.offer).toLocaleString():''}">
+ ${v?`<div style="font-size:12px;color:#666;margin-top:4px">比售價低 ${pct(v,D.p)}%</div>`:''}${V.offErr?`<div class="err">出價需介於 ${money(Math.ceil(D.p*0.7/100)*100)} 與 ${money(D.p-100)} 之間</div>`:''}
+ <div style="margin-top:8px">${[95,90,85].map(q=>`<span class="chip" data-offq="${q}">${100-q}% off・${money(Math.round(D.p*q/10000)*100)}</span>`).join('')}</div>
+ <div style="font-size:11.5px;color:#777;line-height:1.7;background:#f6f6f6;border-radius:8px;padding:8px 10px;margin-top:8px">・出價不得低於售價 70%<br>・賣家 24 小時內未回覆，出價自動失效<br>・議價成立後請於 24 小時內付款</div></div>
+ <div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button><button class="mbtn" data-offsend>送出出價</button></div></div>`;}
+function counterSheet(){const D=DM(),v=+V.ctr;
+ return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>還價</h3><div class="body">
+ <div class="drow"><span>售價</span><b>${money(D.p)}</b></div><div class="drow"><span>買家出價</span><b>${money(D.o)}</b></div>
+ <div class="lbl">你的還價</div><input class="inp" id="ctrIn" inputmode="numeric" placeholder="介於買家出價與售價之間" value="${V.ctr?(+V.ctr).toLocaleString():''}">
+ ${V.ctrErr?`<div class="err">還價需高於 ${money(D.o)} 且低於 ${money(D.p)}</div>`:''}
+ ${v?`<div style="font-size:12px;color:#666;margin-top:6px">成交後預計撥款 ${money(v-Math.round(v*0.1)-(V.fmode==='a'?399:0))}</div>`:''}</div>
+ <div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button><button class="mbtn" data-ctrsend>送出還價</button></div></div>`;}
+const bidHead=(c,t,s)=>`<div class="dhead" style="background:${c}"><b>${t}</b><span>${s}</span></div>`;
+const bidProd=()=>{const P=V.fmode==='a'?FPA:FPB;return `<div class="dsec"><div class="orow"><span class="oth">${thumb(P.k,P.c,52)}</span><div><b style="font-size:12.5px">${P.b}</b><span class="tag" style="position:static;margin-left:6px;font-size:9.5px;${V.fmode==='a'?'':'background:#6B7280'}">${V.fmode==='a'?'已鑑定':'不需鑑定'}</span><div class="ot">${esc(P.t)}</div></div></div></div>`;};
+const bidBar=b=>b.length?`<div class="dbar" style="position:static">${b.map(x=>`<button class="${x[2]?'p':''}" ${x[1]}>${x[0]}</button>`).join('')}</div>`:'';
+function B_BID(st){const D=DM(),my=+V.offer||D.o;
+ const h={wait:['#B45309','等待賣家回覆',`你出價 ${money(my)}・剩 23:59:10`],counter:['#7C3AED',`賣家還價 ${money(D.c)}`,'請於 23:34:20 內回覆，逾時失效'],ok:['#15803D',`議價成立 ${money(D.c)}`,'請於 23:58:02 內付款，逾時失效']}[st];
+ const rows=[['送出出價 '+money(my),'11/26 13:20','d']];
+ if(st==='wait')rows.push(['等待賣家回覆','剩 23:59:10','n']);else rows.push(['賣家還價 '+money(D.c),'11/26 13:45','d']);
+ if(st==='counter')rows.push(['等你回覆','剩 23:34:20','n']);
+ if(st==='ok')rows.push(['你接受還價・議價成立','11/26 13:58','d'],['付款','剩 23:58:02','n']);
+ const btn={wait:[['取消出價','data-bb="cancel"']],counter:[['拒絕','data-bb="reject"'],['再出價','data-bb="reoffer"'],['接受還價','data-bb="accept"',1]],ok:[['前往結帳','data-bb="pay"',1]]}[st];
+ if(st==='wait'&&S.cur[0]!=='F')btn.push(['模擬：賣家還價','data-bb="simcounter"']);
+ return blk('議價狀態',bidHead(...h))+blk('商品',bidProd())+
+  blk('議價紀錄',`<div class="dsec"><div class="dt">議價紀錄</div>${timeline(rows)}</div>`)+
+  blk('金額',`<div class="dsec"><div class="dt">金額</div><div class="drow"><span>售價</span><b>${money(D.p)}</b></div><div class="drow"><span>你的出價</span><b>${money(my)}（-${pct(my,D.p)}%）</b></div>${st!=='wait'?`<div class="drow"><span>賣家還價</span><b>${money(D.c)}</b></div>`:''}${st==='ok'?`<div class="drow tot"><span>成交價</span><b>${money(D.c)}</b></div>`:''}</div>`)+
+  blk('議價規則',`<div class="oinfo" style="margin:10px 14px">議價規則：出價不低於售價 70%｜對方 24 小時內未回覆自動失效｜成立後 24 小時內付款</div>`)+bidBar(btn);}
+function S_BIDIN(){const P=V.fmode==='a'?FPA:FPB,D=DM();
+ return `<div class="list" data-sb="open" style="padding:12px 14px;background:#FFF8EB;cursor:pointer;border-bottom:1px solid #eee"><span style="width:52px;height:52px;border-radius:8px;overflow:hidden;flex:0 0 auto">${thumb(P.k,P.c,40)}</span><div style="flex:1"><b style="font-size:13px">🔨 新的出價</b><div style="font-size:12.5px;color:#333">買家 林** 對「${P.b} ${esc(P.t.slice(0,12))}」出價 <b>${money(D.o)}</b></div><div style="font-size:11px;color:#999">剛剛・24 小時內回覆</div></div><span style="width:8px;height:8px;border-radius:50%;background:#E11D48"></span></div>`+
+ [[V.fmode==='a'?'✅ 鑑定通過，商品已上架':'✅ 審核通過，商品已上架','11/25 09:30'],['📦 你的商品被收藏 3 次','11/25 12:10']].map(r=>`<div class="list" style="padding:12px 14px;border-bottom:1px solid #eee;color:#666"><div style="flex:1;font-size:12.5px">${r[0]}<div style="font-size:11px;color:#aaa">${r[1]}</div></div></div>`).join('');}
+function S_BID(st){const D=DM(),c=+V.ctr||D.c,deal=st==='ok'?(V.deal||c):0;
+ const h={new:['#B45309',`買家出價 ${money(D.o)}（-${pct(D.o,D.p)}%）`,'請於 24 小時內回覆，逾時自動失效'],sent:['#7C3AED',`已還價 ${money(c)}`,'等待買家回覆・剩 23:59:30'],ok:['#15803D',`議價成立 ${money(deal)}`,'等待買家 24 小時內下單付款']}[st];
+ const rows=[['買家 林** 出價 '+money(D.o),'11/26 13:20','d']];
+ if(st==='new')rows.push(['等你回覆','剩 23:40:10','n']);
+ if(st==='sent')rows.push(['你還價 '+money(c),'11/26 13:45','d'],['等待買家回覆','剩 23:59:30','n']);
+ if(st==='ok')rows.push(...(deal===D.o?[['你接受出價','11/26 13:30','d']]:[['你還價 '+money(c),'11/26 13:45','d'],['買家接受還價','11/26 13:58','d']]),['等待買家付款','剩 23:58:02','n']);
+ const btn={new:[['拒絕','data-sb="reject"'],['還價','data-sb="counter"'],['接受','data-sb="accept"',1]],sent:[],ok:[]}[st];
+ if(st==='sent'&&S.cur[0]!=='F')btn.push(['模擬：買家接受還價','data-sb="simaccept"',1]);
+ const p=deal||(st==='sent'?c:D.o),fee=Math.round(p*0.1),au=V.fmode==='a'?399:0;
+ return blk('議價狀態',bidHead(...h))+blk('商品',bidProd())+
+  blk('議價紀錄',`<div class="dsec"><div class="dt">議價紀錄</div>${timeline(rows)}</div>`)+
+  blk('撥款試算',`<div class="dsec"><div class="dt">撥款試算（以${deal?'成交價':st==='sent'?'你的還價':'買家出價'}計）</div><div class="drow"><span>售價</span><b>${money(D.p)}</b></div><div class="drow"><span>${deal?'成交價':st==='sent'?'你的還價':'買家出價'}</span><b>${money(p)}</b></div><div class="drow"><span>平台服務費（10%，示意）</span><b>−${money(fee)}</b></div>${au?`<div class="drow"><span>鑑定費（示意）</span><b>−${money(au)}</b></div>`:''}<div class="drow tot"><span>預計撥款</span><b>${money(p-fee-au)}</b></div></div>`)+bidBar(btn);}
+SC.bidB=()=>V.bs==='prod'?SC.product():hd('我的議價','B0')+B_BID(V.bs);
+SC.bidS=()=>V.ss==='in'?hd('通知','C0')+S_BIDIN():hd('議價','C0')+S_BID(V.ss);
 const OD=(s,st)=>hdr('訂單詳情')+fdet(s,st);
 const BUY=[
  {k:'s1',r:()=>{V.splash=0;return SC.splash().replace('data-splash="1"','data-fnext');}},
@@ -649,6 +708,10 @@ const BUY=[
  {k:'pick',r:()=>SH()+homeBody()},
  {k:'prod',r:()=>PRODF()},
  {k:'assure',sheet:'assure',r:()=>PRODF()},
+ {k:'offer',sheet:'offer',enter:()=>{V.offErr=false;},r:()=>PRODF()},
+ {k:'bid_wait',sim:'賣家還價',r:()=>hdr('我的議價')+B_BID('wait')},
+ {k:'bid_counter',r:()=>hdr('我的議價')+B_BID('counter')},
+ {k:'bid_ok',r:()=>hdr('我的議價')+B_BID('ok')},
  {k:'cart',r:()=>CARTF()+tb('cart')},
  {k:'checkout',enter:()=>{V.ck={ship:'home',assure:true,pay:'card',terms:false};},r:()=>hdr('結帳')+checkout()},
  {k:'o_pay',r:()=>OD('b','待付款')},
@@ -671,7 +734,12 @@ const SELLP=[
 const SELL={a:[...SELLP,
  {k:'send',r:()=>hdr('寄送到鑑定中心')+S_SEND()},
  {k:'auth',sim:'鑑定完成',r:()=>hdr('鑑定進度')+S_AUTH()},
- {k:'live',sim:'買家下單',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'live',sim:'買家出價',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'bid_in',r:()=>hdr('通知')+S_BIDIN()},
+ {k:'bid',r:()=>hdr('議價')+S_BID('new')},
+ {k:'bid_ctr',sheet:'counter',enter:()=>{V.ctrErr=false;},r:()=>hdr('議價')+S_BID('new')},
+ {k:'bid_sent',sim:'買家接受還價',r:()=>hdr('議價')+S_BID('sent')},
+ {k:'bid_ok',sim:'買家下單',enter:()=>{if(!V.deal)V.deal=+V.ctr||DM().c;},r:()=>hdr('議價')+S_BID('ok')},
  {k:'o_pay',sim:'買家付款',r:()=>OD('s','待付款')},
  {k:'o_ship',sim:'平台出貨',r:()=>OD('s','待出貨')},
  {k:'o_recv',sim:'買家確認收貨',r:()=>OD('s','待收貨')},
@@ -681,7 +749,12 @@ const SELL={a:[...SELLP,
  {k:'refund',sim:'回到「我的」',r:()=>OD('s','退貨／退款')},
  {k:'me',r:()=>SC.mySeller().replace(/ data-goto="[^"]*"/g,'')}],
  b:[...SELLP,
- {k:'live',sim:'買家下單',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'live',sim:'買家出價',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'bid_in',r:()=>hdr('通知')+S_BIDIN()},
+ {k:'bid',r:()=>hdr('議價')+S_BID('new')},
+ {k:'bid_ctr',sheet:'counter',enter:()=>{V.ctrErr=false;},r:()=>hdr('議價')+S_BID('new')},
+ {k:'bid_sent',sim:'買家接受還價',r:()=>hdr('議價')+S_BID('sent')},
+ {k:'bid_ok',sim:'買家下單',enter:()=>{if(!V.deal)V.deal=+V.ctr||DM().c;},r:()=>hdr('議價')+S_BID('ok')},
  {k:'o_pay',sim:'買家付款',r:()=>OD('s','待付款')},
  {k:'o_ship',r:()=>OD('s','待出貨')},
  {k:'o_recv',sim:'買家確認收貨',r:()=>OD('s','待收貨')},
@@ -716,7 +789,7 @@ function filterSheet(){
    <div class="foot"><button class="mbtn ghost" data-fclear>清除篩選</button><button class="mbtn" data-fok>確定</button></div></div>`;
 }
 SC.product=()=>{const i=V.pi??0,p=PRODS[i],on=V.fav[i];
-  return hd('商品','B1')+blk('商品照',`<div class="pimg" style="aspect-ratio:1.1">${p.k==='img:main'?thumb('img:'+GAL[V.gi||0]):thumb(p.k,p.c,200)}<span class="tag" style="font-size:12px" data-sheet="assure">放心買 ›</span><button class="star ${on?'on':''}" style="width:34px;height:34px" data-fav="${i}">${on?'★':'☆'}</button></div>`)+
+  return `<div class="hd"><button class="bk" data-back="B1">←</button><span class="t">商品</span><button data-cartbtn style="border:0;background:none;font-size:19px;width:28px">🛒</button></div>`+blk('商品照',`<div class="pimg" style="aspect-ratio:1.1">${p.k==='img:main'?thumb('img:'+GAL[V.gi||0]):thumb(p.k,p.c,200)}<span class="tag" style="font-size:12px" data-sheet="assure">放心買 ›</span><button class="star ${on?'on':''}" style="width:34px;height:34px" data-fav="${i}">${on?'★':'☆'}</button></div>`)+
   (p.k==='img:main'?`<div class="gal">${GAL.map((g,k)=>`<img src="${IMG[g]}" class="${k===(V.gi||0)?'on':''}" data-gi="${k}" alt="">`).join('')}</div>`:'')+blk('標題價格',`<div class="pad"><b style="font-size:15px">${p.b}</b><p style="font-weight:300;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:justify;margin:4px 0">${esc(p.t)}</p><div style="font-size:18px;font-weight:700">${money(p.p)}</div></div>`)+
   blk('商品資訊',`<div class="pad" style="font-size:13px;color:#555;line-height:1.9;border-top:8px solid #f3f4f6">成色：A 級（近全新）<br>附件：盒、袋、卡</div>`)+
   ((S.cur[0]==='F'&&V.fmode==='b')?`<div style="margin:4px 14px 12px;padding:10px 12px;border:1.5px solid #ddd;border-radius:12px;font-size:12.5px;color:#555"><b style="color:#374151">不需鑑定商品</b><br>出貨：賣家直接寄出，無平台鑑定證書</div>`:blk('鑑定證書',`<div style="margin:4px 14px 12px;border:2px solid #16A34A;border-radius:12px;background:#F0FDF4;overflow:hidden">
@@ -726,7 +799,7 @@ SC.product=()=>{const i=V.pi??0,p=PRODS[i],on=V.fav[i];
    <div style="display:flex;border-top:1px solid #BBF7D0">
     <a href="https://legitapp.com/zh-Hant/cert/3051930483779564" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:11px;background:#16A34A;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none">查看鑑定證書 ↗</a>
     <button data-sheet="assure" style="flex:1;border:0;background:#fff;color:#15803D;font-weight:700;font-size:13.5px">放心買說明 ›</button></div></div>`))+
-  blk('底部按鈕',`<div style="position:sticky;bottom:0;display:flex;gap:8px;padding:10px 14px;background:#fff;border-top:1px solid #eee"><button class="mbtn ghost" data-fav="${i}">${on?'★':'☆'} 收藏（${p.fav+(on?1:0)}）</button><button class="mbtn">立即購買</button></div>`);};
+  `<div style="position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid #eee"><div style="background:#FEF6E0;color:#92600A;font-size:12.5px;padding:7px 14px">🔨 已有 1 位買家出價，再不買就要錯過囉！</div><div style="display:flex;align-items:center;gap:8px;padding:8px 14px"><button data-fav="${i}" style="border:0;background:none;font-size:11px;color:#444;line-height:1.3;width:44px"><span style="font-size:18px">${on?'★':'☆'}</span><br>收藏 ${p.fav+(on?1:0)}</button><button data-chat style="border:0;background:none;font-size:11px;color:#444;line-height:1.3;width:40px"><span style="font-size:18px">💬</span><br>聊聊</button><button class="mbtn ghost" data-bid style="flex:1;border-color:#111;color:#111">議價</button><button class="mbtn" data-buy style="flex:1.2;background:#111;border-color:#111">購買</button></div></div>`;};
 SC.assure=()=>SC.product();
 function assureSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>放心買</h3><div class="body"><div style="height:70px;border:1.5px dashed #ccc;border-radius:10px;display:grid;place-items:center;color:#999;font-size:12px">放心買 LOGO（等老闆提供）</div>
   <p style="font-size:13px;line-height:1.8;margin:10px 0">所有商品檢驗商品狀況，人工＋AI 鑑定＋國際證書。<br>加購費用 <b style="font-size:16px;color:var(--th)">NT$ 399</b></p>
@@ -821,11 +894,11 @@ SC.reject=()=>{
    繪製
    ===================================================================== */
 function draw(){
-  const s=cur();
+  buildO();const s=cur();
   let h=SC[s.fn]();
   S.added.filter(b=>b.scr===S.cur).forEach(b=>{h+=`<div class="added-block"><span class="t">新增區塊</span>${esc(b.text)}<button class="bx" style="display:flex" data-rmadd="${b.id}">✕</button></div>`;});
-  {let sh='';if(V.sheet==='filter')sh=filterSheet();if(V.sheet==='assure')sh=assureSheet();if(V.sheet==='plus')sh=plusSheet();if(V.sheet==='examples')sh=examplesSheet();
-   if(S.cur[0]==='F'&&sh){const k=FL()[Math.min(V.fstep,FL().length-1)].k;if(k==='assure'||k==='c6')sh=sh.replace(/data-close-sheet/g,'data-fback');if(k==='filter')sh=sh.replace('data-fok','data-fok data-fthen');}h+=sh;}
+  {let sh='';if(V.sheet==='filter')sh=filterSheet();if(V.sheet==='assure')sh=assureSheet();if(V.sheet==='plus')sh=plusSheet();if(V.sheet==='examples')sh=examplesSheet();if(V.sheet==='offer')sh=offerSheet();if(V.sheet==='counter')sh=counterSheet();
+   if(S.cur[0]==='F'&&sh){const k=FL()[Math.min(V.fstep,FL().length-1)].k;if(['assure','c6','offer','bid_ctr'].includes(k))sh=sh.replace(/data-close-sheet/g,'data-fback');if(k==='filter')sh=sh.replace('data-fok','data-fok data-fthen');}h+=sh;}
   if(V.ptoast)h+=`<div class="ptoast">${esc(V.ptoast)}</div>`;
   const sc=$('#scr'),top=sc.scrollTop;sc.innerHTML=h;sc.scrollTop=top;
   sc.querySelectorAll('[data-block]').forEach(b=>{const k=b.dataset.block;if(S.blocks[k])b.classList.add('removed');
@@ -843,7 +916,7 @@ function render(){
   document.documentElement.style.setProperty('--th',t[1]);document.documentElement.style.setProperty('--th-soft',t[2]);
   let h='',last='';
   SCREENS.forEach(x=>{if(x.role!==last){h+=`<div class="sec">${x.role==='buyer'?'買家':'賣家'}</div>`;last=x.role;}
-    h+=`<div class="it ${x.id===S.cur?'on':''}" data-nav="${x.id}"><span class="id">${x.id}</span><span>${esc(x.name)}</span>${x.wave.startsWith('一')?'<span class="wave">第一波</span>':''}</div>`;});
+    h+=`<div class="it ${x.id===S.cur?'on':''}" data-nav="${x.id}"><span class="id">${x.id}</span><span>${esc(x.name)}</span>${x.wave.startsWith('一')?'<span class="wave">第一波</span>':''}</div>`+(x.id[0]==='F'?`<div class="sec" style="border-top:2px solid #F97316;padding-top:8px;margin-top:6px;color:#C2410C">切版</div>`:'');});
   $('#nav').innerHTML=h;
   $('#crumb').innerHTML=`<span class="pre">App 前台 / ${s.role==='buyer'?'買家':'賣家'} / </span><b>${s.id} ${esc(s.name)}</b>`;
   $('#roleSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.role===s.role));
@@ -859,7 +932,7 @@ function render(){
   const n=Object.keys(S.blocks).length+S.added.length+Object.keys(S.edits).length;$('#cnt').textContent=n;
   draw();save();
 }
-function go(id){S.cur=id;if(id[0]==='F')Object.assign(V,{shots:[],decl:new Set(),extra:0,fail:-1,fhist:[],entered:null,cat:'推薦',applied:0,filters:new Set(),pi:0,gi:0});Object.assign(V,{ptoast:'',fstep:0,fmode:'a',ck:{ship:'home',assure:true,pay:'card',terms:false},sub:null,sheet:null,tab:'待付款',splash:0,tried:false,leave:false,rejStep:0,rejFixed:new Set(),camState:'result',cam:null,tried2:false,detail:null});
+function go(id){S.cur=id;Object.assign(V,{deal:0,bs:'prod',ss:'in',offer:'',ctr:'',offErr:false,ctrErr:false});if(id[0]==='F')Object.assign(V,{shots:[],decl:new Set(),extra:0,fail:-1,fhist:[],entered:null,cat:'推薦',applied:0,filters:new Set(),pi:0,gi:0});Object.assign(V,{ptoast:'',fstep:0,fmode:'a',ck:{ship:'home',assure:true,pay:'card',terms:false},sub:null,sheet:null,tab:'待付款',splash:0,tried:false,leave:false,rejStep:0,rejFixed:new Set(),camState:'result',cam:null,tried2:false,detail:null});
   if(id==='B3')V.sheet='filter';if(id==='B5'){V.sheet='assure';V.pi=0;}if(id==='C6')V.sheet='plus';if(id==='B4')V.pi=0;
   $('#scr').scrollTop=0;render();}
 
@@ -900,6 +973,29 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-rmadd')){S.added=S.added.filter(b=>b.id!==x.dataset.rmadd);render();return;}
   if(x=c('data-fav')){e.stopPropagation();const i=+x.dataset.fav;V.fav[i]=!V.fav[i];V.favCount+=V.fav[i]?1:-1;draw();ptoast(V.fav[i]?'已收藏':'已取消收藏');return;}
   if(x=c('data-fj')){if(x.dataset.setcat){V.cat=x.dataset.setcat;}if(x.hasAttribute('data-addcart'))ptoast('已加入購物車');fj(x.dataset.fj);draw();$('#scr').scrollTop=0;return;}
+  if(x=c('data-bidlist')){if(S.cur[0]==='F'){if(S.cur==='F1')fj(V.deal?'bid_ok':'bid_wait');else fj(V.deal?'bid_ok':'bid');draw();$('#scr').scrollTop=0;return;}const id=x.dataset.bidlist;go(id);if(id==='B8')V.bs='counter';render();return;}
+  if(c('data-bid')){V.sheet='offer';V.offErr=false;draw();return;}
+  if(c('data-buy')){ptoast('前往結帳（示意）');return;}
+  if(c('data-chat')){ptoast('開啟聊聊（示意）');return;}
+  if(c('data-cartbtn')){ptoast('已加入購物車');return;}
+  if(x=c('data-offq')){V.offer=String(Math.round(DM().p*+x.dataset.offq/10000)*100);V.offErr=false;draw();return;}
+  if(c('data-offsend')){const D=DM(),v=+V.offer;if(!v||v<D.p*0.7||v>=D.p){V.offErr=true;draw();return;}V.offErr=false;if(S.cur[0]==='F'){fj('bid_wait');draw();$('#scr').scrollTop=0;}else{const o=V.offer;go('B8');V.offer=o;V.bs='wait';render();}ptoast('已送出出價');return;}
+  if(x=c('data-bb')){const a=x.dataset.bb,F=S.cur[0]==='F';
+    if(a==='cancel'){ptoast('已取消出價');if(F)fj('prod');else V.bs='prod';}
+    else if(a==='reject'){ptoast('已拒絕還價，可用原價購買');if(F)fj('prod');else V.bs='prod';}
+    else if(a==='reoffer'){if(F)fj('offer');else{V.bs='prod';V.sheet='offer';}}
+    else if(a==='accept'){V.deal=DM().c;ptoast('議價成立');if(F)fnext();else V.bs='ok';}
+    else if(a==='pay'){if(F)fj('checkout');else ptoast('前往結帳（示意）');}
+    else if(a==='simcounter')V.bs='counter';
+    draw();$('#scr').scrollTop=0;return;}
+  if(x=c('data-sb')){const a=x.dataset.sb,F=S.cur[0]==='F';
+    if(a==='open'){if(F)fnext();else V.ss='new';}
+    else if(a==='accept'){V.deal=DM().o;ptoast('已接受出價，議價成立');if(F)fj('bid_ok');else V.ss='ok';}
+    else if(a==='reject'){ptoast('已拒絕出價，商品維持原價販售');}
+    else if(a==='counter'){if(F)fj('bid_ctr');else{V.sheet='counter';V.ctrErr=false;}}
+    else if(a==='simaccept'){V.deal=+V.ctr||DM().c;V.ss='ok';}
+    draw();$('#scr').scrollTop=0;return;}
+  if(c('data-ctrsend')){const D=DM(),v=+V.ctr;if(!v||v<=D.o||v>=D.p){V.ctrErr=true;draw();return;}V.ctrErr=false;ptoast('已送出還價');if(S.cur[0]==='F')fj('bid_sent');else{V.sheet=null;V.ss='sent';}draw();$('#scr').scrollTop=0;return;}
   if(c('data-fback')){fback();draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-goto')){go(x.dataset.goto);return;}
   if(x=c('data-orders')){V.sub='orders';V.tab=x.dataset.orders;const k=S.cur==='C0'?'so':'bo';PG[k]=TABS7.indexOf(V.tab);draw();setTimeout(()=>setPager(k,PG[k],false),0);return;}
@@ -957,7 +1053,8 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-rej')){const v=+x.dataset.rej;if(v===2&&V.rejFixed.size<2)ptoast('有照片沒換，改交人工審');if(v===0)V.rejFixed=new Set();V.rejStep=v;draw();return;}
   if(x=c('data-fix')){V.rejFixed.add(+x.dataset.fix);draw();return;}
 });
-$('#scr').addEventListener('input',e=>{if(e.target.id==='feeIn'){V.fee=e.target.value.replace(/\D/g,'');const p=e.target.selectionStart;draw();const n=$('#feeIn');n.focus();n.setSelectionRange(p,p);}});
+$('#scr').addEventListener('input',e=>{if(e.target.id==='offerIn'||e.target.id==='ctrIn'){const id=e.target.id,v=e.target.value.replace(/\D/g,'');if(id==='offerIn'){V.offer=v;V.offErr=false;}else{V.ctr=v;V.ctrErr=false;}draw();const n=$('#'+id);if(n){n.focus();const L=n.value.length;n.setSelectionRange(L,L);}return;}
+  if(e.target.id==='feeIn'){V.fee=e.target.value.replace(/\D/g,'');const p=e.target.selectionStart;draw();const n=$('#feeIn');n.focus();n.setSelectionRange(p,p);}});
 $('#scr').addEventListener('keydown',e=>{if(e.target.id!=='addBlock2'||e.key!=='Enter'||e.isComposing)return;const v=e.target.value.trim();if(!v)return;S.added.push({id:'a'+Date.now(),scr:S.cur,text:v});render();toast('已新增區塊');});
 $('#addBlock').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const v=e.target.value.trim();if(!v)return;S.added.push({id:'a'+Date.now(),scr:S.cur,text:v});e.target.value='';render();toast('已新增區塊');});
 /* 決議清單 */
