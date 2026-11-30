@@ -357,7 +357,7 @@ body.m .drawer{width:100vw}
    畫面清單（依 PRD 第五章：買家 → 賣家；同角色內依簡報頁序）
    ===================================================================== */
 const SCREENS=[
- {role:'buyer',id:'F1',name:'▶ 買家完整鏈路',src:'串接 B1、B4、結帳、B0',wave:'一',fn:'flowB',
+ {role:'buyer',id:'F1',name:'▶ 買家完整鏈路',src:'串接 D1、D2、B1、B6、B7、B3、B4、B5、D4、結帳、訂單、B0、B9',wave:'一',fn:'flowB',
   need:['可切換：買「已鑑定」商品（平台出貨）或「不需鑑定」商品（賣家寄出）','選擇商品 → 商品頁 → 結帳（收件、運費、付款方式、錄影條款）','待付款 → 待出貨 → 待收貨 → 已完成（商品上架前已鑑定，買家端不再有鑑定中）','分支：取消、退貨／退款','同一件商品走完全程；上方步驟可直接點，下方上一步／下一步'],
   ac:[['結帳沒勾錄影條款','送出訂單不能按'],['選 7-11 取貨','運費 +60，改填取貨門市']]},
  {role:'buyer',id:'B0',name:'我的購買鏈路',src:'實機截圖 11/28',wave:'一',fn:'myBuyer',
@@ -393,7 +393,7 @@ const SCREENS=[
  {role:'buyer',id:'B9',name:'我的收藏與收藏數',src:'P69',wave:'二',fn:'favs',
   need:['收藏入口顯示自己的收藏數','我的收藏：方案一（保留篩選）或方案二（分類標籤），待老闆決定'],
   ac:[['收藏 1 件','數字 +1'],['取消全部','數字歸 0 不顯示']]},
- {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C1、C2、C5、C0',wave:'一',fn:'flowS',
+ {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C0、C6、C3、C1、C2、C4、C5、C7、鑑定、訂單',wave:'一',fn:'flowS',
   need:['① 先鑑定再上架：填資料 → 拍照 → 送鑑定申請 → 寄到鑑定中心 → 鑑定中 → 通過上架 → 待付款 → 待出貨（平台出貨）→ 待收貨 → 已完成撥款','② 不需鑑定直接上架：填資料 → 拍照 → 發布 → 待付款 → 待出貨（賣家自寄）→ 待收貨 → 已完成撥款','分支：鑑定不通過（退回賣家）、取消、退貨／退款'],
   ac:[['走到已完成','顯示已撥款金額'],['鑑定不通過','進退貨／退款，商品退回賣家']]},
  {role:'seller',id:'C0',name:'我的銷售鏈路',src:'實機截圖 11/28',wave:'一',fn:'mySeller',
@@ -427,7 +427,7 @@ S.edits=S.edits||{};S.editLog=S.editLog||{};
 if(window.FORCE_M||location.search.includes('m=1')||innerWidth<700)document.body.classList.add('m');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 /* 不存檔的畫面狀態 */
-const V={tab:'待付款',sub:null,cat:'推薦',fav:{},filters:new Set(),applied:0,sheet:null,splash:0,gender:'女',phoneOk:true,bigcat:'包包',choice:null,tried:false,shots:[],fail:-1,leave:false,hasDraft:false,fee:'',decl:new Set(),rejStep:0,rejFixed:new Set(),ptoast:'',favCount:3,camState:'result',cam:null,extra:0,tried2:false,flash:false};
+const V={fhist:[],tab:'待付款',sub:null,cat:'推薦',fav:{},filters:new Set(),applied:0,sheet:null,splash:0,gender:'女',phoneOk:true,bigcat:'包包',choice:null,tried:false,shots:[],fail:-1,leave:false,hasDraft:false,fee:'',decl:new Set(),rejStep:0,rejFixed:new Set(),ptoast:'',favCount:3,camState:'result',cam:null,extra:0,tried2:false,flash:false};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cur=()=>SCREENS.find(s=>s.id===S.cur);
@@ -592,27 +592,16 @@ const S_FAIL=()=>`<div class="dhead" style="background:#B42318"><b>鑑定不通�
  <div class="dsec"><div class="dt">鑑定進度</div>${timeline([['送出鑑定申請','11/24 10:02','d'],['賣家寄出','11/24 15:30','d'],['平台收件','11/25 11:10','d'],['鑑定不通過','11/26 09:30・五金刻印與正品不符','x'],['商品退回中','黑貓 9001-8810','n']])}</div>
  <div class="dsec"><div class="dt">鑑定紀錄</div><div class="drow"><span>真偽鑑定</span><b style="color:var(--red-d)">不通過</b></div><div class="drow"><span>說明</span><b>五金刻印字體與正品不符</b></div></div>`;
 const S_SHOME=()=>{V.sub=null;V.detail=null;let h=SC.mySeller().replace(/ data-goto="[^"]*"/g,'').replace(/ data-orders="[^"]*"/g,'').replace(/ data-payout/g,'');
- const cta=`<div style="padding:4px 14px 12px"><button class="mbtn" data-fnext style="width:100%;height:48px;font-size:15px">＋ 上架商品</button></div>`;
+ const cta=`<div style="padding:4px 14px 12px"><button class="mbtn" data-fj="c6" style="width:100%;height:48px;font-size:15px">＋ 上架商品</button></div>`;
  h=h.replace(/(<div class="grid4" style="padding:6px 8px">)/,cta+'$1');
  return h+`<div style="display:flex;justify-content:space-around;align-items:center;height:58px;border-top:1px solid #eee;background:#fff;font-size:11px;color:#888;margin-top:8px">
   <div style="text-align:center">🏠<br>首頁</div><div style="text-align:center">🔍<br>搜尋</div>
-  <button data-fnext style="width:46px;height:46px;border-radius:50%;border:0;background:var(--th);color:#fff;font-size:26px;line-height:1">＋</button>
+  <button data-fj="c6" style="width:46px;height:46px;border-radius:50%;border:0;background:var(--th);color:#fff;font-size:26px;line-height:1">＋</button>
   <div style="text-align:center">🔔<br>通知</div><div style="text-align:center;color:var(--th);font-weight:700">👤<br>我的</div></div>`;};
-const FLOWS={
- seller:{
-  a:[['賣家首頁','我的・賣家模式，按「＋ 上架商品」',S_SHOME],['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「先鑑定再上架」','勾聲明，送出鑑定申請',S_MODE],
-     ['寄到鑑定中心','7 天內寄出並填物流單號',S_SEND],['鑑定中','平台收件，鑑定師檢查',S_AUTH],['鑑定通過・上架','商品放平台倉，買家看得到',S_LIVE],
-     ['買家下單・待付款','等待買家付款',()=>fdet('s','待付款')],['待出貨：平台出貨','商品已在平台倉，賣家不用寄',()=>fdet('s','待出貨')],['待收貨','平台已寄給買家',()=>fdet('s','待收貨')],
-     ['已完成・撥款','買家確認收貨，平台撥款',()=>fdet('s','已完成')],['分支：鑑定不通過','上架前鑑定沒過，商品退回',S_FAIL],['分支：取消','買家逾時未付款',()=>fdet('s','取消')],['分支：退貨／退款','買家鑑賞期內退貨',()=>fdet('s','退貨／退款')]],
-  b:[['賣家首頁','我的・賣家模式，按「＋ 上架商品」',S_SHOME],['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「不需鑑定」','勾聲明，一鍵發布',S_MODE],['已上架','買家看得到',S_LIVE],
-     ['買家下單・待付款','等待買家付款',()=>fdet('s','待付款')],['待出貨：自己寄給買家','48 小時內寄出並填物流單號',()=>fdet('s','待出貨')],['待收貨','已寄出，等買家收貨',()=>fdet('s','待收貨')],
-     ['已完成・撥款','買家確認收貨，平台撥款',()=>fdet('s','已完成')],['分支：取消','買家逾時未付款',()=>fdet('s','取消')],['分支：退貨／退款','買家申請退貨',()=>fdet('s','退貨／退款')]]},
- buyer:{
-  common:[['選擇商品','首頁滑類別、點商品卡',()=>homeBody()],
-   ['商品頁','看商品，按「立即購買」',()=>{V.pi=V.fmode==='a'?0:1;return SC.product().replace(hd('商品','B1'),'').replace('<button class="mbtn">立即購買</button>','<button class="mbtn" data-fnext>立即購買</button>').replace('position:sticky;bottom:0;display:flex','display:flex');}],
-   ['結帳：收件、運費、付款','填收件資訊、選運送與付款方式',()=>checkout()],
-   ['待付款','訂單成立，等待付款',()=>fdet('b','待付款')],['待出貨','付款完成，等待出貨',()=>fdet('b','待出貨')],['待收貨','商品已寄出',()=>fdet('b','待收貨')],
-   ['已完成','確認收貨，交易完成',()=>fdet('b','已完成')],['分支：取消','逾時未付款',()=>fdet('b','取消')],['分支：退貨／退款','鑑賞期內申請退貨',()=>fdet('b','退貨／退款')]]}};
+const S_C1=()=>{V.choice=V.fmode;return SC.listAssure().replace(listHd('新上架'),'').replace(/data-choice=/g,'data-fmode=').replace('data-next1','data-fnext');};
+const S_C2=()=>{const h=V.cam?camera():photoGrid('新上架｜照片').replace(listHd('新上架｜照片'),'');return h.replace(/<div style="text-align:center;margin-top:8px"><button class="mbtn ghost"[^]*?data-failsim>[^<]*<\/button><\/div>/,'');};
+const S_C4=()=>S_FORM()+`<div class="pad"><button class="mbtn" style="width:100%" data-fnext>下一步</button></div>`;
+const S_C5=()=>SC.declare().replace(listHd('上架聲明'),'').replace('data-pub','data-fnext');
 function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:60,tot=P.p+ship;
  return `<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">${thumb(P.k,P.c,52)}</span><div><b style="font-size:12.5px">${P.b}</b><span class="tag" style="position:static;margin-left:6px;font-size:9.5px;${a?'':'background:#6B7280'}">${a?'已鑑定':'不需鑑定'}</span><div class="ot">${P.t}</div><b>${money(P.p)}</b></div></div>
   <div class="oinfo">${a?'✓ 此商品已通過平台鑑定（證書 #GS-2611-0091），由平台出貨':'此商品未經平台鑑定，由賣家直接寄出'}</div></div>
@@ -622,13 +611,95 @@ function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:
  <div class="dsec"><div class="dt">付款明細</div><div class="drow"><span>商品金額</span><b>${money(P.p)}</b></div><div class="drow"><span>運費</span><b>${ship?money(ship):'免運'}</b></div><div class="drow tot"><span>實付金額</span><b>${money(tot)}</b></div>
   <div class="ck ${K.terms?'on':''}" data-ck="terms|" style="border:0"><i>${K.terms?'✓':''}</i><div><b>我同意出貨與開箱錄影條款</b><small>必勾，才能送出訂單</small></div></div>
   <button class="mbtn" style="width:100%;margin-top:6px" ${K.terms?'':'disabled'} data-fnext>送出訂單</button></div>`;}
-function flowScreen(key){const F=key==='seller'?FLOWS.seller[V.fmode]:FLOWS.buyer.common,n=F.length,i=Math.min(V.fstep,n-1),st=F[i];
- const modes=key==='seller'?[['a','① 先鑑定再上架'],['b','② 不需鑑定直接上架']]:[['a','買「已鑑定」商品'],['b','買「不需鑑定」商品']];
- const t=st[0],ttl=key==='seller'?(i===0?'':/^上架|^選/.test(t)?'新上架':/寄到/.test(t)?'寄送到鑑定中心':/鑑定中|不通過/.test(t)?'鑑定進度':/上架/.test(t)?'我的商品':'訂單詳情'):(i===0?'':i===1?'商品':i===2?'結帳':'訂單詳情');
- const head=i===0&&key==='buyer'?`<div class="hd"><b style="color:var(--th)">GOGOSELL</b></div>`:ttl?`<div class="hd"><button class="bk" data-fgo="-1">←</button><span class="t">${ttl}</span></div>`:'';
- return head+st[2]()+(key==='seller'&&i===0?'':
-  `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" ${i===n-1?'disabled':''} data-fgo="1">${i===n-1?'已到最後':'下一步 →'}</button></div>`);}
-SC.flowB=()=>flowScreen('buyer');SC.flowS=()=>flowScreen('seller');
+const hdr=t=>`<div class="hd"><button class="bk" data-fback>←</button><span class="t">${t}</span></div>`;
+const SRCH=(q)=>`<div data-fj="search" style="flex:1;height:34px;border-radius:99px;background:#f3f4f6;display:flex;align-items:center;padding:0 12px;color:${q?'#111':'#999'};font-size:13px;font-weight:400;cursor:pointer">🔍 ${q||'搜尋品牌、商品'}</div>`;
+const HH=()=>`<div class="hd" style="gap:10px"><b style="color:var(--th);flex:0 0 auto">GOGOSELL</b>${SRCH('')}</div>`;
+const SH=()=>`<div class="hd" style="gap:8px"><button class="bk" data-fback>←</button>${SRCH('CHANEL')}</div>`;
+const tb=on=>`<div style="position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-around;align-items:center;height:56px;border-top:1px solid #eee;background:#fff">${[['home','🏠','首頁'],['cat','▦','分類'],['cart','🛒','購物車'],['me','👤','我的']].map(([k,ic,n])=>`<button data-fj="${k}" style="border:0;background:none;font-size:11px;color:${on===k?'var(--th)':'#888'};font-weight:${on===k?700:400};line-height:1.3"><span style="font-size:19px">${ic}</span><br>${n}</button>`).join('')}</div>`;
+const PRODF=()=>SC.product().replace(hd('商品','B1'),hdr('商品')).replace(/data-sheet="assure"/g,'data-fj="assure"')
+ .replace('<button class="mbtn">立即購買</button>','<button class="mbtn ghost" data-fj="cart" data-addcart>加入購物車</button><button class="mbtn" data-fj="checkout">立即購買</button>')
+ .replace('position:sticky;bottom:0;display:flex','position:sticky;bottom:0;z-index:4;display:flex');
+const CARTF=()=>{const P=FP0();return hdr('購物車')+`<div class="list" style="padding:12px 14px;border-bottom:8px solid #f3f4f6"><span style="color:var(--th);font-size:20px">☑</span><span style="width:68px;height:68px;border-radius:8px;overflow:hidden;background:#F2F1EE;display:grid;place-items:center;flex:0 0 auto">${thumb(P.k,P.c,50)}</span><div style="flex:1;min-width:0"><b>${P.b}</b><div style="font-size:12px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(P.t)}</div><b>${money(P.p)}</b></div></div>
+ <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eee"><div style="flex:1;font-size:13px">合計 <b style="font-size:17px;color:var(--th)">${money(P.p)}</b></div><button class="mbtn" style="flex:0 0 auto;padding:0 22px" data-fj="checkout">去結帳（1）</button></div>`+
+ SC.cart().replace(hd('購物車','B0'),'').replace(emptyBox('購物車是空的'),'');};
+const MEB=()=>SC.myBuyer().replace(/ data-goto="C0"/g,'').replace('data-goto="B9"','data-fj="favs"').replace('data-goto="D4"','data-fj="cart"');
+const DRAFTF=()=>`<div class="banner" style="margin-top:14px"><b>上次還有一份沒發完</b><div style="display:flex;gap:8px;margin-top:8px"><button class="mbtn" data-draft="go">接續上次</button><button class="mbtn ghost" data-draft="new">重新開始</button></div></div>
+ <div class="list" style="margin:0 14px;border:1px solid #eee;border-radius:12px;padding:10px"><span style="width:64px;height:64px;border-radius:8px;overflow:hidden;flex:0 0 auto">${thumb('img:s0','#222',48)}</span><div><b>CHANEL Classic Flap</b><div style="font-size:12px;color:#888">草稿・照片 3/8・11/29 21:40</div></div></div>`;
+const S_C2F=()=>V.cam?camera():`<div class="hd"><button class="bk" data-leave>←</button><span class="t">新上架｜照片</span></div>`+S_C2()+
+ (V.leave?`<div class="mask"></div><div class="modal"><h4>要離開上架頁嗎？</h4><div style="display:flex;flex-direction:column;gap:8px"><button class="mbtn" data-leave2="keep">保留並離開</button><button class="mbtn ghost" data-leave2="edit">繼續編輯</button></div></div>`:'');
+const C4F=()=>{const P=FP0(),v=+V.fee,bad=V.fee!==''&&v>500;return `<div class="dsec"><div class="dt">商品資訊</div>
+ <div class="lbl" style="margin-top:0">品牌</div><input class="inp" value="${P.b}">
+ <div class="lbl">商品名稱</div><input class="inp" value="${esc(P.t)}">
+ <div class="lbl">分類</div><input class="inp" value="包包 › 女包 › ${V.fmode==='a'?'肩背包':'手提包'}">
+ <div class="lbl">成色</div>${['全新','近全新','良好','有使用痕跡'].map((x,k)=>`<span class="chip ${k===1?'on':''}">${x}</span>`).join('')}
+ <div class="lbl">附件（可複選）</div>${['盒子','防塵袋','保卡','購買證明'].map((x,k)=>`<span class="chip ${k<3?'on':''}">${x}</span>`).join('')}
+ <div class="lbl">售價</div><input class="inp" value="${P.p.toLocaleString()}">
+ <div class="lbl">運費（最高 500 元）</div><input class="inp" id="feeIn" inputmode="numeric" placeholder="例如：150，免運請填 0" value="${esc(V.fee)}">${bad?'<div class="err">運費最高 500 元</div>':''}</div>
+ <div class="pad"><button class="mbtn" style="width:100%" ${bad||V.fee===''?'disabled':''} data-fnext>下一步</button></div>`;};
+const C7F=()=>SC.reject().replace(hd('我的商品','C0'),hdr('我的商品')).replace(hd('編輯照片','C0'),`<div class="hd"><button class="bk" data-rej="0">←</button><span class="t">編輯照片</span></div>`).replace('data-rej="2"','data-rej="2" data-fthen');
+const OD=(s,st)=>hdr('訂單詳情')+fdet(s,st);
+const BUY=[
+ {k:'s1',r:()=>{V.splash=0;return SC.splash().replace('data-splash="1"','data-fnext');}},
+ {k:'s2',r:()=>{V.splash=1;return SC.splash().replace('data-splash="2"','data-fnext');}},
+ {k:'s3',r:()=>{V.splash=2;return SC.splash().replace(/data-splash="3"/g,'data-fnext');}},
+ {k:'reg',enter:()=>{V.phoneVal='0912345678';V.phoneOk=true;},r:()=>SC.register()},
+ {k:'home',r:()=>HH()+homeBody()+tb('home')},
+ {k:'cat',r:()=>hdr('分類')+SC.category().replace(hd('分類','B1'),'').replace(/<div><div class="ph"/g,'<div data-fj="home" data-setcat="包包" style="cursor:pointer"><div class="ph"')+tb('cat')},
+ {k:'search',r:()=>SC.camera().replace('<div class="hd"><span class="t" style="margin:0">','<div class="hd"><button class="bk" data-fback>←</button><span class="t" style="margin:0">').replace(/<span class="chip">/g,'<span class="chip" data-fj="result" data-setcat="包包">')},
+ {k:'result',r:()=>SH()+homeBody().replace('data-sheet="filter"','data-fj="filter"')},
+ {k:'filter',sheet:'filter',r:()=>SH()+homeBody()},
+ {k:'pick',r:()=>SH()+homeBody()},
+ {k:'prod',r:()=>PRODF()},
+ {k:'assure',sheet:'assure',r:()=>PRODF()},
+ {k:'cart',r:()=>CARTF()+tb('cart')},
+ {k:'checkout',enter:()=>{V.ck={ship:'home',assure:true,pay:'card',terms:false};},r:()=>hdr('結帳')+checkout()},
+ {k:'o_pay',r:()=>OD('b','待付款')},
+ {k:'o_ship',sim:'賣家／平台出貨',r:()=>OD('b','待出貨')},
+ {k:'o_recv',r:()=>OD('b','待收貨')},
+ {k:'o_done',sim:'看例外：取消',r:()=>OD('b','已完成')},
+ {k:'cancel',sim:'看例外：退貨／退款',r:()=>OD('b','取消')},
+ {k:'refund',sim:'回到「我的」',r:()=>OD('b','退貨／退款')},
+ {k:'me',r:()=>MEB()+tb('me')},
+ {k:'favs',r:()=>SC.favs().replace(hd('我的收藏','B0'),hdr('我的收藏'))}];
+const SELLP=[
+ {k:'home',r:()=>S_SHOME()},
+ {k:'c6',sheet:'plus',r:()=>S_SHOME()},
+ {k:'c3',r:()=>hdr('新上架')+DRAFTF()},
+ {k:'c1',r:()=>hdr('新上架')+S_C1()},
+ {k:'c2',r:()=>S_C2F()},
+ {k:'c4',enter:()=>{V.fee='';},r:()=>hdr('新上架｜商品資訊')+C4F()},
+ {k:'c5',enter:()=>{V.decl=new Set();},r:()=>hdr('上架聲明')+S_C5()},
+ {k:'c7',enter:()=>{V.rejStep=0;V.rejFixed=new Set();},r:()=>C7F()}];
+const SELL={a:[...SELLP,
+ {k:'send',r:()=>hdr('寄送到鑑定中心')+S_SEND()},
+ {k:'auth',sim:'鑑定完成',r:()=>hdr('鑑定進度')+S_AUTH()},
+ {k:'live',sim:'買家下單',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'o_pay',sim:'買家付款',r:()=>OD('s','待付款')},
+ {k:'o_ship',sim:'平台出貨',r:()=>OD('s','待出貨')},
+ {k:'o_recv',sim:'買家確認收貨',r:()=>OD('s','待收貨')},
+ {k:'o_done',sim:'看例外：鑑定不通過',r:()=>OD('s','已完成')},
+ {k:'fail',sim:'看例外：取消',r:()=>hdr('鑑定進度')+S_FAIL()},
+ {k:'cancel',sim:'看例外：退貨／退款',r:()=>OD('s','取消')},
+ {k:'refund',sim:'回到「我的」',r:()=>OD('s','退貨／退款')},
+ {k:'me',r:()=>SC.mySeller().replace(/ data-goto="[^"]*"/g,'')}],
+ b:[...SELLP,
+ {k:'live',sim:'買家下單',r:()=>hdr('我的商品')+S_LIVE()},
+ {k:'o_pay',sim:'買家付款',r:()=>OD('s','待付款')},
+ {k:'o_ship',r:()=>OD('s','待出貨')},
+ {k:'o_recv',sim:'買家確認收貨',r:()=>OD('s','待收貨')},
+ {k:'o_done',sim:'看例外：取消',r:()=>OD('s','已完成')},
+ {k:'cancel',sim:'看例外：退貨／退款',r:()=>OD('s','取消')},
+ {k:'refund',sim:'回到「我的」',r:()=>OD('s','退貨／退款')},
+ {k:'me',r:()=>SC.mySeller().replace(/ data-goto="[^"]*"/g,'')}]};
+const FL=()=>S.cur==='F2'?SELL[V.fmode]:BUY;
+const fclr=()=>{V.sheet=null;V.cam=null;V.detail=null;V.sub=null;V.leave=false;};
+function fnext(){const F=FL();V.fhist.push(V.fstep);V.fstep=Math.min(V.fstep+1,F.length-1);fclr();}
+function fj(k){const i=FL().findIndex(s=>s.k===k);if(i<0)return;V.fhist.push(V.fstep);V.fstep=i;fclr();}
+function fback(){V.fstep=V.fhist.length?V.fhist.pop():0;fclr();}
+function flowScreen(){const F=FL(),i=Math.min(V.fstep,F.length-1),st=F[i];
+ if(V.entered!==st.k+'|'+i){V.entered=st.k+'|'+i;if(st.sheet)V.sheet=st.sheet;st.enter&&st.enter();}
+ return st.r()+(st.sim?`<div class="fnav"><button data-fback>← 返回</button><button class="p" data-fnext>模擬：${st.sim} →</button></div>`:'');}
+SC.flowB=()=>flowScreen();SC.flowS=()=>flowScreen();
 
 const CATS=['推薦','包包','配件','手錶','珠寶','服飾','其他'];
 function homeBody(){
@@ -694,7 +765,7 @@ SC.favs=()=>{const F=PRODS.slice(0,4).map((p,i)=>[p,i]);
  return hd('我的收藏','B0')+blk('分類標籤',`<div class="pad" style="padding-bottom:4px"><div class="fchips" data-pgbar="fav">${FCATS.map((c,k)=>`<button class="chip ${(PG.fav||0)===k?'on':''}" data-pgtab="fav" data-i="${k}">${c}（${c==='全部'?F.length:F.filter(([p])=>p.cat===c).length}）</button>`).join('')}</div><div style="font-size:11px;color:#aaa">方案二：只用分類標籤，不放篩選；可左右滑（待老闆決定）</div></div>`)+
  pager('fav',FCATS.map(c=>{const L=F.filter(([p])=>c==='全部'||p.cat===c);return `<div class="pgrid">${L.map(([p,i])=>card(p,i)).join('')}</div>`;}));};
 SC.plus=()=>SC.mySeller();
-function plusSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><div class="body" style="padding-top:18px"><div class="grid4" style="grid-template-columns:1fr 1fr"><button data-goto="C1"><span class="ico" style="width:52px;height:52px;font-size:22px">🛍</span>新上架</button><button><span class="ico" style="width:52px;height:52px;font-size:22px">✎</span>發貼文</button></div><div style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">已拿掉「要發什麼」標題</div></div><div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button></div></div>`;}
+function plusSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><div class="body" style="padding-top:18px"><div class="grid4" style="grid-template-columns:1fr 1fr"><button ${inF2()?'data-fj="c3"':'data-goto="C1"'}><span class="ico" style="width:52px;height:52px;font-size:22px">🛍</span>新上架</button><button><span class="ico" style="width:52px;height:52px;font-size:22px">✎</span>發貼文</button></div><div style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">已拿掉「要發什麼」標題</div></div><div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button></div></div>`;}
 const listHd=(t)=>`<div class="hd"><button class="bk" data-leave>←</button><span class="t">${t}</span></div>`;
 SC.listAssure=()=>listHd('新上架')+blk('放心買流程',`<div class="pad"><div class="lbl" style="margin-top:0">放心買鑑定流程</div><div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join('')}</div></div>`)+
  blk('鑑定選項',`<div class="pad"><div class="lbl" style="margin-top:0">放心買檢驗標準</div><div class="radio ${V.choice==='a'?'on':''}" data-choice="a"><i></i>「放心買」鑑定，正品有保障</div><div class="radio ${V.choice==='b'?'on':''}" data-choice="b"><i></i>不需鑑定，直接出貨給買家</div>${V.tried&&!V.choice?'<div class="err">請選擇是否鑑定</div>':''}</div>`)+
@@ -712,19 +783,21 @@ function slotIcon(i,c='#333',s=34){
    `<rect x="17" y="4" width="6" height="8" rx="1" fill="${c}"/><path d="M14 12h12l-3 20h-6z" fill="none" stroke="${c}" stroke-width="2"/>`][i%8];
   return `<svg width="${s}" height="${s}" viewBox="0 0 40 40">${g}</svg>`;
 }
+const inF2=()=>S.cur==='F2';
+const shotK=i=>inF2()?(V.fmode==='a'?'img:s'+i:FPB.k):'bag';
 function photoGrid(title){
   const req=SLOTS.length,done=SLOTS.filter((_,i)=>V.shots[i]).length;
   return listHd(title)+
   blk('自訂編號',`<div class="pad"><div class="lbl" style="margin-top:0">自訂編號<span style="font-weight:400;color:#999">（非必填）</span></div><div style="position:relative"><input class="inp" placeholder="輸入自訂編號，方便日後查找"><span style="position:absolute;right:12px;top:10px;color:#999">⌗</span></div></div>`)+
   blk('相片範例',`<div class="pad" style="padding-top:0"><button class="mbtn" style="width:100%" data-sheet="examples">？ 查看相片範例</button><div style="font-size:11.5px;color:#777;line-height:1.6;margin-top:8px;background:#f6f6f6;border-radius:8px;padding:8px 10px">請依照每一格的範例拍攝，照片會用於鑑定與商品頁；未拍攝的部位不在鑑定範圍內。</div></div>`)+
-  blk('必填照片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">必填（${done}/${req}）<span style="font-weight:400;color:#999;font-size:11.5px">　依分類顯示，此為「包包」</span></div><div class="slots">${SLOTS.map((s,i)=>{const has=V.shots[i],miss=V.tried2&&!has;return `<div class="slot ${has?'ok':''} ${miss?'bad':''}" data-shoot="${i}" style="cursor:pointer;border-style:${has?'none':'solid'};background:${has?'#F2F1EE':'#fff'}">${has?thumb('bag','#26272B',46)+`<button class="x" data-del="${i}">✕</button>`+(V.fail===i?`<button class="re" data-retry="${i}">重新上傳</button>`:''):slotIcon(i,'#bbb',30)}<span class="lb">${s}</span></div>`;}).join('')}</div>${V.tried2&&done<req?`<div class="err">還有 ${req-done} 張必填照片</div>`:''}</div>`)+
-  blk('額外圖片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">添加額外圖片<span style="font-weight:400;color:#999">　最多 25 張（${V.extra}/25）</span></div><div class="slots">${Array.from({length:Math.min(V.extra,3)},()=>`<div class="slot ok">${thumb('bag','#6B4A2B',40)}</div>`).join('')}<div class="slot" data-extra style="cursor:pointer">＋<span class="lb">額外圖片</span></div></div></div>`)+
+  blk('必填照片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">必填（${done}/${req}）<span style="font-weight:400;color:#999;font-size:11.5px">　依分類顯示，此為「包包」</span></div><div class="slots">${SLOTS.map((s,i)=>{const has=V.shots[i],miss=V.tried2&&!has;return `<div class="slot ${has?'ok':''} ${miss?'bad':''}" data-shoot="${i}" style="cursor:pointer;border-style:${has?'none':'solid'};background:${has?'#F2F1EE':'#fff'}">${has?thumb(shotK(i),'#26272B',46)+`<button class="x" data-del="${i}">✕</button>`+(V.fail===i?`<button class="re" data-retry="${i}">重新上傳</button>`:''):slotIcon(i,'#bbb',30)}<span class="lb">${s}</span></div>`;}).join('')}</div>${V.tried2&&done<req?`<div class="err">還有 ${req-done} 張必填照片</div>`:''}</div>`)+
+  blk('額外圖片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">添加額外圖片<span style="font-weight:400;color:#999">　最多 25 張（${V.extra}/25）</span></div><div class="slots">${Array.from({length:Math.min(V.extra,3)},(_,k)=>`<div class="slot ok">${thumb(inF2()&&V.fmode==='a'?'img:x'+(k%2):'bag','#6B4A2B',40)}</div>`).join('')}<div class="slot" data-extra style="cursor:pointer">＋<span class="lb">額外圖片</span></div></div></div>`)+
   `<div class="pad"><button class="mbtn" style="width:100%" data-next2>下一步</button><div style="text-align:center;margin-top:8px"><button class="mbtn ghost" style="flex:0;padding:0 12px;height:28px;font-size:11.5px" data-failsim>模擬：一張上傳失敗</button></div></div>`;
 }
 function camera(){
   const i=V.cam.slot,rev=V.cam.phase==='review',has=V.shots[i];
   return `<div class="cam"><div class="cam-top"><button data-cam2="cancel">取消</button><b>必填</b><button class="sv" data-cam2="save">保存</button></div>
-  <div class="vf">${rev?`<div class="shot">${thumb('bag','#26272B',170)}</div>`:`<div class="live"></div><div class="tips"><span>✌ 雙指縮放</span><span>☝ 點按對焦</span></div><div class="ex">${slotIcon(i,'#333',46)}<small>範例</small></div><div class="zoom"><span>1.0x</span><span>⟲ 重設縮放</span></div>`}
+  <div class="vf">${rev?`<div class="shot">${thumb(shotK(i),'#26272B',170)}</div>`:`<div class="live"></div><div class="tips"><span>✌ 雙指縮放</span><span>☝ 點按對焦</span></div><div class="ex">${slotIcon(i,'#333',46)}<small>範例</small></div><div class="zoom"><span>1.0x</span><span>⟲ 重設縮放</span></div>`}
    <div class="hint">${rev?'完整拍攝您的物品（不要遮蓋任何部份）':SLOT_HINT[i]+'。'}</div></div>
   <div class="strip">${SLOTS.map((s,k)=>`<div class="st ${k===i?'on':''} ${V.shots[k]?'done':''}" data-camslot="${k}">${slotIcon(k,V.shots[k]?'#7c7':'#ddd',26)}<small>${s}</small></div>`).join('')}</div>
   ${rev?`<div class="cam-ctl"><button class="ob" data-cam2="retake">重新拍攝</button><button class="cb" data-cam2="next">繼續</button></div>`
@@ -741,10 +814,10 @@ const DECL=['本商品為正品','照片為本人拍攝或已取得授權','不�
 SC.declare=()=>listHd('上架聲明')+blk('聲明',`<div class="pad">${DECL.map((d,i)=>`<div class="ck ${V.decl.has(i)?'on':''}" data-decl="${i}"><i>${V.decl.has(i)?'✓':''}</i><div><b>${d}</b><small>說明文字縮短，等 Jack 提供簡化版</small></div></div>`).join('')}</div>`)+
  `<div class="pad"><button class="mbtn" style="width:100%" ${V.decl.size<4?'disabled':''} data-pub>一鍵發布</button></div>`;
 SC.reject=()=>{
-  if(V.rejStep===0)return hd('我的商品','C0')+blk('商品卡',`<div class="pad"><div class="lbl" style="margin-top:0">未通過 AI 審核</div><div class="list" style="border:1px solid #f2c2c3;border-radius:12px;background:#fff8f8"><span style="width:60px;height:60px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb('bag','#26272B',46)}</span><div style="flex:1"><b>CHANEL Classic Flap</b><div style="font-size:12px;color:var(--red-d)">第 3、7 張照片重複／不清楚</div><div style="font-size:11px;color:#999">商品編號 JK-BG-0912</div></div><button class="mbtn" style="flex:0;padding:0 10px;height:34px;font-size:12px" data-rej="1">編輯照片</button></div></div>`)+
+  if(V.rejStep===0)return hd('我的商品','C0')+blk('商品卡',`<div class="pad"><div class="lbl" style="margin-top:0">未通過 AI 審核</div><div class="list" style="border:1px solid #f2c2c3;border-radius:12px;background:#fff8f8"><span style="width:60px;height:60px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb(shotK(0),'#26272B',46)}</span><div style="flex:1"><b>${inF2()?FP0().b+' '+FP0().t.slice(0,12):'CHANEL Classic Flap'}</b><div style="font-size:12px;color:var(--red-d)">第 3、7 張照片重複／不清楚</div><div style="font-size:11px;color:#999">商品編號 JK-BG-0912</div></div><button class="mbtn" style="flex:0;padding:0 10px;height:34px;font-size:12px" data-rej="1">編輯照片</button></div></div>`)+
    blk('通知',`<div class="pad"><div class="lbl">通知（同一張照片只顯示一次）</div><div class="list" style="padding:8px 0">🔔 你的商品未通過審核，點「編輯照片」直接換照片</div></div>`);
   if(V.rejStep===2)return hd('我的商品','C0')+`<div class="empty">✅ 已重新送出審核<div style="font-size:12px;color:#888">商品編號 JK-BG-0912 不變・狀態：審核中</div><button class="mbtn ghost" style="flex:0;padding:0 14px" data-rej="0">再試一次</button></div>`;
-  return hd('編輯照片','C0')+blk('照片格',`<div class="pad"><div style="font-size:12.5px;color:#666;margin-bottom:8px">紅框是被退的照片，點一下換一張</div><div class="slots">${SLOTS.map((s,i)=>{const bad=(i===2||i===6)&&!V.rejFixed.has(i);return `<div class="slot ok ${bad?'bad':''}" ${bad?`data-fix="${i}"`:''}>${thumb('bag','#26272B',46)}<span class="lb">${s}${bad?' ⟲':''}</span></div>`;}).join('')}</div>
+  return hd('編輯照片','C0')+blk('照片格',`<div class="pad"><div style="font-size:12.5px;color:#666;margin-bottom:8px">紅框是被退的照片，點一下換一張</div><div class="slots">${SLOTS.map((s,i)=>{const bad=(i===2||i===6)&&!V.rejFixed.has(i);return `<div class="slot ok ${bad?'bad':''}" ${bad?`data-fix="${i}"`:''}>${thumb(shotK(i),'#26272B',46)}<span class="lb">${s}${bad?' ⟲':''}</span></div>`;}).join('')}</div>
    <button class="mbtn" style="width:100%;margin-top:14px" data-rej="2">送出審核${V.rejFixed.size<2?'（沒換的會轉人工審）':''}</button></div>`);
 };
 
@@ -755,12 +828,14 @@ function draw(){
   const s=cur();
   let h=SC[s.fn]();
   S.added.filter(b=>b.scr===S.cur).forEach(b=>{h+=`<div class="added-block"><span class="t">新增區塊</span>${esc(b.text)}<button class="bx" style="display:flex" data-rmadd="${b.id}">✕</button></div>`;});
-  if(V.sheet==='filter')h+=filterSheet();if(V.sheet==='assure')h+=assureSheet();if(V.sheet==='plus')h+=plusSheet();if(V.sheet==='examples')h+=examplesSheet();
+  {let sh='';if(V.sheet==='filter')sh=filterSheet();if(V.sheet==='assure')sh=assureSheet();if(V.sheet==='plus')sh=plusSheet();if(V.sheet==='examples')sh=examplesSheet();
+   if(S.cur[0]==='F'&&sh){const k=FL()[Math.min(V.fstep,FL().length-1)].k;if(k==='assure'||k==='c6')sh=sh.replace(/data-close-sheet/g,'data-fback');if(k==='filter')sh=sh.replace('data-fok','data-fok data-fthen');}h+=sh;}
   if(V.ptoast)h+=`<div class="ptoast">${esc(V.ptoast)}</div>`;
   const sc=$('#scr'),top=sc.scrollTop;sc.innerHTML=h;sc.scrollTop=top;
   sc.querySelectorAll('[data-block]').forEach(b=>{const k=b.dataset.block;if(S.blocks[k])b.classList.add('removed');
     if(S.edits[k]){const btns=[...b.querySelectorAll(':scope>.bx,:scope>.be')];b.innerHTML=S.edits[k];btns.forEach(x=>b.appendChild(x));b.classList.add('edited');}
     if(V.editing===k){b.contentEditable='true';const be=b.querySelector(':scope>.be');be.textContent='✓';be.contentEditable='false';b.querySelector(':scope>.bx').contentEditable='false';setTimeout(()=>b.focus(),0);}});
+  if(S.cur[0]==='F')sc.querySelectorAll('div,small,span,p').forEach(n=>{if(!n.children.length&&/^(畫面 ?\d|示意|已拿掉|方案二|說明文字縮短|範例圖由|品牌標語|「更多規格|「最新貼文」|顏色跟著後台|依分類顯示|.*（等老闆提供）|.*待老闆)/.test(n.textContent.trim()))n.remove();});
   if($('#collab').checked&&!V.cam){sc.insertAdjacentHTML('beforeend','<label class="add-in">＋<input id="addBlock2" placeholder="想在這個畫面加什麼？"><button data-addblk>新增</button></label>');}
   $('#tbar').style.display=V.cam||S.cur[0]==='F'?'none':'flex';
   if(S.cur[0]==='F'){const on=document.querySelector('.fchips2 .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});}
@@ -788,7 +863,7 @@ function render(){
   const n=Object.keys(S.blocks).length+S.added.length+Object.keys(S.edits).length;$('#cnt').textContent=n;
   draw();save();
 }
-function go(id){S.cur=id;Object.assign(V,{ptoast:'',fstep:0,fmode:'a',ck:{ship:'home',assure:true,pay:'card',terms:false},sub:null,sheet:null,tab:'待付款',splash:0,tried:false,leave:false,rejStep:0,rejFixed:new Set(),camState:'result',cam:null,tried2:false,detail:null});
+function go(id){S.cur=id;if(id[0]==='F')Object.assign(V,{shots:[],decl:new Set(),extra:0,fail:-1,fhist:[],entered:null,cat:'推薦',applied:0,filters:new Set(),pi:0,gi:0});Object.assign(V,{ptoast:'',fstep:0,fmode:'a',ck:{ship:'home',assure:true,pay:'card',terms:false},sub:null,sheet:null,tab:'待付款',splash:0,tried:false,leave:false,rejStep:0,rejFixed:new Set(),camState:'result',cam:null,tried2:false,detail:null});
   if(id==='B3')V.sheet='filter';if(id==='B5'){V.sheet='assure';V.pi=0;}if(id==='C6')V.sheet='plus';if(id==='B4')V.pi=0;
   $('#scr').scrollTop=0;render();}
 
@@ -824,9 +899,12 @@ $('#scr').addEventListener('click',e=>{
     else{V.editing=k;V.editBefore=txt(b).innerText.replace(/\s+/g,' ').trim();draw();toast('直接點文字修改，改完按 ✓');}return;}}
   if(e.target.closest('[data-addblk]')){const i=$('#addBlock2'),v=i.value.trim();if(!v){i.focus();return;}S.added.push({id:'a'+Date.now(),scr:S.cur,text:v});render();toast('已新增區塊');return;}
   const t=e.target,c=k=>t.closest('['+k+']');let x;
+  if(S.cur[0]==='F'&&c('data-fthen'))setTimeout(()=>{fnext();draw();$('#scr').scrollTop=0;},0);
   if(x=c('data-bk')){const k=x.dataset.bk;S.blocks[k]?delete S.blocks[k]:S.blocks[k]=true;render();return;}
   if(x=c('data-rmadd')){S.added=S.added.filter(b=>b.id!==x.dataset.rmadd);render();return;}
   if(x=c('data-fav')){e.stopPropagation();const i=+x.dataset.fav;V.fav[i]=!V.fav[i];V.favCount+=V.fav[i]?1:-1;draw();ptoast(V.fav[i]?'已收藏':'已取消收藏');return;}
+  if(x=c('data-fj')){if(x.dataset.setcat){V.cat=x.dataset.setcat;}if(x.hasAttribute('data-addcart'))ptoast('已加入購物車');fj(x.dataset.fj);draw();$('#scr').scrollTop=0;return;}
+  if(c('data-fback')){fback();draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-goto')){go(x.dataset.goto);return;}
   if(x=c('data-orders')){V.sub='orders';V.tab=x.dataset.orders;const k=S.cur==='C0'?'so':'bo';PG[k]=TABS7.indexOf(V.tab);draw();setTimeout(()=>setPager(k,PG[k],false),0);return;}
   if(x=c('data-pgtab')){setPager(x.dataset.pgtab,+x.dataset.i);return;}
@@ -834,11 +912,11 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-fmode')){V.fmode=x.dataset.fmode;if(x.hasAttribute('data-freset'))V.fstep=0;draw();if(x.hasAttribute('data-freset'))$('#scr').scrollTop=0;return;}
   if(x=c('data-gi')){V.gi=+x.dataset.gi;draw();return;}
   if(x=c('data-fstep')){V.fstep=+x.dataset.fstep;draw();$('#scr').scrollTop=0;return;}
-  if(x=c('data-fgo')){V.fstep+=+x.dataset.fgo;draw();$('#scr').scrollTop=0;return;}
-  if(c('data-fnext')){V.fstep++;draw();$('#scr').scrollTop=0;ptoast('下一步');return;}
+  if(x=c('data-fgo')){V.cam=null;V.sheet=null;V.fstep=Math.max(0,V.fstep+ +x.dataset.fgo);draw();$('#scr').scrollTop=0;return;}
+  if(c('data-fnext')){fnext();draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-ck')){const [k,v]=x.dataset.ck.split('|');if(v)V.ck[k]=v;else V.ck[k]=!V.ck[k];draw();return;}
-  if(S.cur[0]==='F'&&(x=c('data-prod'))&&S.cur==='F1'){V.fmode=PRODS[+x.dataset.prod].fav>20?'a':'b';V.fstep=1;draw();$('#scr').scrollTop=0;return;}
-  if(S.cur[0]==='F'&&(x=c('data-obtn'))&&['立即付款','確認收貨','填寫物流單號'].includes(x.dataset.obtn)){V.fstep++;draw();$('#scr').scrollTop=0;ptoast(x.dataset.obtn+' → 下一步');return;}
+  if((x=c('data-prod'))&&S.cur==='F1'){const p=+x.dataset.prod;V.pi=p;V.fmode=p===1?'b':'a';fj('prod');draw();$('#scr').scrollTop=0;return;}
+  if(S.cur[0]==='F'&&(x=c('data-obtn'))&&['立即付款','確認收貨','填寫物流單號'].includes(x.dataset.obtn)){fnext();draw();$('#scr').scrollTop=0;ptoast(x.dataset.obtn);return;}
   if(x=c('data-obtn')){ptoast(x.dataset.obtn+'（示意）');return;}
   if(x=c('data-back')){if(V.detail){const k=V.detail.side==='b'?'bo':'so';V.detail=null;draw();setTimeout(()=>setPager(k,PG[k]||0,false),0);$('#scr').scrollTop=0;return;}if(V.sub){V.sub=null;draw();return;}const b=x.dataset.back;if(b&&b!=='home')go(b);return;}
   if(x=c('data-cat')){V.cat=x.dataset.cat;draw();return;}
@@ -851,7 +929,7 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-big')){V.bigcat=x.dataset.big;draw();return;}
   if(x=c('data-splash')){const v=x.dataset.splash;e.stopPropagation();if(v==='r1')V.splash=0;else if(v==='r2'){V.splash=0;draw();setTimeout(()=>{V.splash=3;draw();},1200);return;}else V.splash=+v;draw();return;}
   if(x=c('data-gender')){V.gender=x.dataset.gender;draw();return;}
-  if(c('data-reg')){const v=($('#phoneIn')||{}).value||'';V.phoneVal=v;V.phoneOk=/^09\d{8}$/.test(v);draw();if(V.phoneOk)ptoast('註冊完成');return;}
+  if(c('data-reg')){const v=($('#phoneIn')||{}).value||'';V.phoneVal=v;V.phoneOk=/^09\d{8}$/.test(v);draw();if(V.phoneOk){ptoast('註冊完成');if(S.cur==='F1'){fnext();draw();}}return;}
   if(x=c('data-cam')){V.camState=x.dataset.cam;draw();return;}
   if(c('data-payout')){ptoast('請先到「金流開通」設定收款帳戶');return;}
   if(x=c('data-choice')){V.choice=x.dataset.choice;draw();return;}
@@ -870,9 +948,12 @@ $('#scr').addEventListener('click',e=>{
     if(a==='album'){let k=i,c=0;while(k<SLOTS.length&&c<4){if(!V.shots[k]){V.shots[k]=true;c++;}k++;}V.cam=null;draw();ptoast(`從相簿選了 ${c} 張，依序填入空格`);return;}}
   if(c('data-extra')){if(V.extra<25){V.extra++;draw();}return;}
   if(c('data-failsim')){const k=SLOTS.findIndex((_,j)=>V.shots[j]);if(k<0){ptoast('先拍一張再試');return;}V.fail=k;draw();return;}
+  if(c('data-next2')&&inF2()){V.tried2=true;if(SLOTS.every((_,k)=>V.shots[k])){fnext();V.tried2=false;draw();$('#scr').scrollTop=0;ptoast('照片完成');}else draw();return;}
   if(c('data-next2')){V.tried2=true;draw();if(SLOTS.every((_,k)=>V.shots[k]))ptoast('照片完成，進入下一步');return;}
-  if(c('data-leave')){if(S.cur==='C3'){V.leave=true;draw();}else ptoast('（離開確認見 C3）');return;}
+  if(c('data-leave')){if(S.cur==='C3'||inF2()){V.leave=true;draw();}else ptoast('（離開確認見 C3）');return;}
+  if((x=c('data-leave2'))&&inF2()){V.leave=false;if(x.dataset.leave2==='keep'){fj('home');ptoast('草稿已保留');}draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-leave2')){V.leave=false;if(x.dataset.leave2==='keep'){V.hasDraft=true;ptoast('草稿已保留，再次進入時可接續');}draw();return;}
+  if((x=c('data-draft'))&&inF2()){if(x.dataset.draft==='go'){V.fmode='a';V.shots=[true,true,true];fj('c2');ptoast('已接續上次');}else{V.shots=[];fj('c1');}draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-draft')){V.hasDraft=false;if(x.dataset.draft==='new'){V.shots=[];}draw();ptoast(x.dataset.draft==='go'?'已接續上次':'已重新開始');return;}
   if(x=c('data-decl')){const i=+x.dataset.decl;V.decl.has(i)?V.decl.delete(i):V.decl.add(i);draw();return;}
   if(c('data-pub')){ptoast('已送出，審核中');return;}
