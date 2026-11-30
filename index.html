@@ -591,13 +591,20 @@ const S_LIVE=()=>{const a=V.fmode==='a';return `<div class="dhead" style="backgr
 const S_FAIL=()=>`<div class="dhead" style="background:#B42318"><b>鑑定不通過，商品退回</b><span>不會上架；商品寄回給你</span></div>
  <div class="dsec"><div class="dt">鑑定進度</div>${timeline([['送出鑑定申請','11/24 10:02','d'],['賣家寄出','11/24 15:30','d'],['平台收件','11/25 11:10','d'],['鑑定不通過','11/26 09:30・五金刻印與正品不符','x'],['商品退回中','黑貓 9001-8810','n']])}</div>
  <div class="dsec"><div class="dt">鑑定紀錄</div><div class="drow"><span>真偽鑑定</span><b style="color:var(--red-d)">不通過</b></div><div class="drow"><span>說明</span><b>五金刻印字體與正品不符</b></div></div>`;
+const S_SHOME=()=>{V.sub=null;V.detail=null;let h=SC.mySeller().replace(/ data-goto="[^"]*"/g,'').replace(/ data-orders="[^"]*"/g,'').replace(/ data-payout/g,'');
+ const cta=`<div style="padding:4px 14px 12px"><button class="mbtn" data-fnext style="width:100%;height:48px;font-size:15px">＋ 上架商品</button></div>`;
+ h=h.replace(/(<div class="grid4" style="padding:6px 8px">)/,cta+'$1');
+ return h+`<div style="display:flex;justify-content:space-around;align-items:center;height:58px;border-top:1px solid #eee;background:#fff;font-size:11px;color:#888;margin-top:8px">
+  <div style="text-align:center">🏠<br>首頁</div><div style="text-align:center">🔍<br>搜尋</div>
+  <button data-fnext style="width:46px;height:46px;border-radius:50%;border:0;background:var(--th);color:#fff;font-size:26px;line-height:1">＋</button>
+  <div style="text-align:center">🔔<br>通知</div><div style="text-align:center;color:var(--th);font-weight:700">👤<br>我的</div></div>`;};
 const FLOWS={
  seller:{
-  a:[['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「先鑑定再上架」','勾聲明，送出鑑定申請',S_MODE],
+  a:[['賣家首頁','我的・賣家模式，按「＋ 上架商品」',S_SHOME],['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「先鑑定再上架」','勾聲明，送出鑑定申請',S_MODE],
      ['寄到鑑定中心','7 天內寄出並填物流單號',S_SEND],['鑑定中','平台收件，鑑定師檢查',S_AUTH],['鑑定通過・上架','商品放平台倉，買家看得到',S_LIVE],
      ['買家下單・待付款','等待買家付款',()=>fdet('s','待付款')],['待出貨：平台出貨','商品已在平台倉，賣家不用寄',()=>fdet('s','待出貨')],['待收貨','平台已寄給買家',()=>fdet('s','待收貨')],
      ['已完成・撥款','買家確認收貨，平台撥款',()=>fdet('s','已完成')],['分支：鑑定不通過','上架前鑑定沒過，商品退回',S_FAIL],['分支：取消','買家逾時未付款',()=>fdet('s','取消')],['分支：退貨／退款','買家鑑賞期內退貨',()=>fdet('s','退貨／退款')]],
-  b:[['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「不需鑑定」','勾聲明，一鍵發布',S_MODE],['已上架','買家看得到',S_LIVE],
+  b:[['賣家首頁','我的・賣家模式，按「＋ 上架商品」',S_SHOME],['上架：填寫商品資訊','賣家按「＋」→ 新上架',S_FORM],['上架：逐格拍照','依範例拍 8 張必填照片',S_PHOTO],['選「不需鑑定」','勾聲明，一鍵發布',S_MODE],['已上架','買家看得到',S_LIVE],
      ['買家下單・待付款','等待買家付款',()=>fdet('s','待付款')],['待出貨：自己寄給買家','48 小時內寄出並填物流單號',()=>fdet('s','待出貨')],['待收貨','已寄出，等買家收貨',()=>fdet('s','待收貨')],
      ['已完成・撥款','買家確認收貨，平台撥款',()=>fdet('s','已完成')],['分支：取消','買家逾時未付款',()=>fdet('s','取消')],['分支：退貨／退款','買家申請退貨',()=>fdet('s','退貨／退款')]]},
  buyer:{
@@ -617,8 +624,10 @@ function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:
   <button class="mbtn" style="width:100%;margin-top:6px" ${K.terms?'':'disabled'} data-fnext>送出訂單</button></div>`;}
 function flowScreen(key){const F=key==='seller'?FLOWS.seller[V.fmode]:FLOWS.buyer.common,n=F.length,i=Math.min(V.fstep,n-1),st=F[i];
  const modes=key==='seller'?[['a','① 先鑑定再上架'],['b','② 不需鑑定直接上架']]:[['a','買「已鑑定」商品'],['b','買「不需鑑定」商品']];
- return st[2]()+
-  `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" ${i===n-1?'disabled':''} data-fgo="1">${i===n-1?'已到最後':'下一步 →'}</button></div>`;}
+ const t=st[0],ttl=key==='seller'?(i===0?'':/^上架|^選/.test(t)?'新上架':/寄到/.test(t)?'寄送到鑑定中心':/鑑定中|不通過/.test(t)?'鑑定進度':/上架/.test(t)?'我的商品':'訂單詳情'):(i===0?'':i===1?'商品':i===2?'結帳':'訂單詳情');
+ const head=i===0&&key==='buyer'?`<div class="hd"><b style="color:var(--th)">GOGOSELL</b></div>`:ttl?`<div class="hd"><button class="bk" data-fgo="-1">←</button><span class="t">${ttl}</span></div>`:'';
+ return head+st[2]()+(key==='seller'&&i===0?'':
+  `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" ${i===n-1?'disabled':''} data-fgo="1">${i===n-1?'已到最後':'下一步 →'}</button></div>`);}
 SC.flowB=()=>flowScreen('buyer');SC.flowS=()=>flowScreen('seller');
 
 const CATS=['推薦','包包','配件','手錶','珠寶','服飾','其他'];
