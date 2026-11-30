@@ -393,7 +393,7 @@ const SCREENS=[
  {role:'buyer',id:'B9',name:'我的收藏與收藏數',src:'P69',wave:'二',fn:'favs',
   need:['收藏入口顯示自己的收藏數','我的收藏：方案一（保留篩選）或方案二（分類標籤），待老闆決定'],
   ac:[['收藏 1 件','數字 +1'],['取消全部','數字歸 0 不顯示']]},
- {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C0、C6、C3、C1、C2、C4、C5、C7、鑑定、訂單',wave:'一',fn:'flowS',
+ {role:'seller',id:'F2',name:'▶ 賣家完整鏈路',src:'串接 C0、C6、C3、C2、C4、要不要先鑑定（C1）、C5、C7、鑑定、訂單',wave:'一',fn:'flowS',
   need:['① 先鑑定再上架：填資料 → 拍照 → 送鑑定申請 → 寄到鑑定中心 → 鑑定中 → 通過上架 → 待付款 → 待出貨（平台出貨）→ 待收貨 → 已完成撥款','② 不需鑑定直接上架：填資料 → 拍照 → 發布 → 待付款 → 待出貨（賣家自寄）→ 待收貨 → 已完成撥款','分支：鑑定不通過（退回賣家）、取消、退貨／退款'],
   ac:[['走到已完成','顯示已撥款金額'],['鑑定不通過','進退貨／退款，商品退回賣家']]},
  {role:'seller',id:'C0',name:'我的銷售鏈路',src:'實機截圖 11/28',wave:'一',fn:'mySeller',
@@ -401,7 +401,7 @@ const SCREENS=[
   ac:[['點「已完成」','停在已完成分頁'],['沒開通金流點訂單撥款','提示先開通']]},
  {role:'seller',id:'C6',name:'發文面板刪「要發什麼」',src:'P26',wave:'一',fn:'plus',
   need:['按「＋」彈出面板，不顯示「要發什麼」標題'],ac:[['按底欄「＋」','面板沒有標題']]},
- {role:'seller',id:'C1',name:'上架：放心買 4 步與選項',src:'P29、P30',wave:'一',fn:'listAssure',
+ {role:'seller',id:'C1',name:'上架：要不要先鑑定（二選一）',src:'P29、P30',wave:'一',fn:'listAssure',
   need:['流程 4 步，最後是「出貨給買家」','二選一：放心買鑑定｜不需鑑定','拿掉照片數量說明與 P30 框起來的區塊'],
   ac:[['選不需鑑定','訂單不進鑑定工作台'],['都沒選按下一步','提示請選擇']]},
  {role:'seller',id:'C2',name:'上架：逐格拍攝照片',src:'P31–P34（參考 LegitApp）',wave:'一',fn:'photos',
@@ -637,6 +637,16 @@ const C4F=()=>{const P=FP0(),v=+V.fee,bad=V.fee!==''&&v>500;return `<div class="
  <div class="lbl">運費（最高 500 元）</div><input class="inp" id="feeIn" inputmode="numeric" placeholder="例如：150，免運請填 0" value="${esc(V.fee)}">${bad?'<div class="err">運費最高 500 元</div>':''}</div>
  <div class="pad"><button class="mbtn" style="width:100%" ${bad||V.fee===''?'disabled':''} data-fnext>下一步</button></div>`;};
 const C7F=()=>SC.reject().replace(hd('我的商品','C0'),hdr('我的商品')).replace(hd('編輯照片','C0'),`<div class="hd"><button class="bk" data-rej="0">←</button><span class="t">編輯照片</span></div>`).replace('data-rej="2"','data-rej="2" data-fthen');
+const S_DEC=(m=V.fmode,at='data-fmode',bt='data-fnext',btxt='下一步：上架聲明')=>{const a=m==='a',b=m==='b';
+ const card=(m,on,bg,bd,fg,t,sub,lines)=>`<div ${at}="${m}" style="margin:0 14px 12px;border:2px solid ${on?bd:'#e5e7eb'};background:${on?bg:'#fff'};border-radius:14px;padding:14px;cursor:pointer">
+  <div style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;border:2px solid ${on?bd:'#ccc'};display:grid;place-items:center;flex:0 0 auto">${on?`<i style="width:12px;height:12px;border-radius:50%;background:${bd};display:block"></i>`:''}</span>
+  <div style="flex:1"><b style="font-size:16px;color:${on?fg:'#111'}">${t}</b><div style="font-size:12.5px;color:${on?fg:'#666'};margin-top:2px">${sub}</div></div></div>
+  <div style="margin:10px 0 0 32px;font-size:12px;color:#555;line-height:1.8">${lines.map(x=>'・'+x).join('<br>')}</div></div>`;
+ return `<div style="text-align:center;padding:18px 14px 12px"><div style="display:inline-block;padding:10px 22px;border-radius:10px;background:#f3f4f6;border:1px solid #ddd;font-size:16px;font-weight:700">要不要先鑑定？</div><div style="font-size:12px;color:#888;margin-top:6px">照片和商品資訊已完成，選擇上架方式</div></div>`+
+ card('a',a,'#EEEDFE','#534AB7','#3C3489','① 寄到鑑定中心','7 天內寄出並填單號',['平台鑑定通過才上架，商品放平台倉','商品卡標「已鑑定」，附鑑定證書','賣出後由平台出貨，你不用再寄','鑑定不通過：商品退回給你'])+
+ (a?`<div style="margin:-4px 14px 12px 46px"><div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((x,i)=>`<div><span>${i+1}</span>${x}</div>`).join('')}</div></div>`:'')+
+ card('b',b,'#E1F5EE','#0F6E56','#085041','② 直接上架','商品卡標「不需鑑定」',['發布後通過 AI 審核即上架','買家下單後 48 小時內自己寄給買家','不附平台鑑定證書'])+
+ (V.tried&&!m&&at==='data-choice'?'<div class="err" style="margin:0 14px">請選擇上架方式</div>':'')+`<div class="pad"><button class="mbtn" style="width:100%" ${bt}>${btxt}</button></div>`;};
 const OD=(s,st)=>hdr('訂單詳情')+fdet(s,st);
 const BUY=[
  {k:'s1',r:()=>{V.splash=0;return SC.splash().replace('data-splash="1"','data-fnext');}},
@@ -665,9 +675,9 @@ const SELLP=[
  {k:'home',r:()=>S_SHOME()},
  {k:'c6',sheet:'plus',r:()=>S_SHOME()},
  {k:'c3',r:()=>hdr('新上架')+DRAFTF()},
- {k:'c1',r:()=>hdr('新上架')+S_C1()},
  {k:'c2',r:()=>S_C2F()},
  {k:'c4',enter:()=>{V.fee='';},r:()=>hdr('新上架｜商品資訊')+C4F()},
+ {k:'c1',r:()=>hdr('新上架｜鑑定方式')+S_DEC()},
  {k:'c5',enter:()=>{V.decl=new Set();},r:()=>hdr('上架聲明')+S_C5()},
  {k:'c7',enter:()=>{V.rejStep=0;V.rejFixed=new Set();},r:()=>C7F()}];
 const SELL={a:[...SELLP,
@@ -767,9 +777,7 @@ SC.favs=()=>{const F=PRODS.slice(0,4).map((p,i)=>[p,i]);
 SC.plus=()=>SC.mySeller();
 function plusSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><div class="body" style="padding-top:18px"><div class="grid4" style="grid-template-columns:1fr 1fr"><button ${inF2()?'data-fj="c3"':'data-goto="C1"'}><span class="ico" style="width:52px;height:52px;font-size:22px">🛍</span>新上架</button><button><span class="ico" style="width:52px;height:52px;font-size:22px">✎</span>發貼文</button></div><div style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">已拿掉「要發什麼」標題</div></div><div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button></div></div>`;}
 const listHd=(t)=>`<div class="hd"><button class="bk" data-leave>←</button><span class="t">${t}</span></div>`;
-SC.listAssure=()=>listHd('新上架')+blk('放心買流程',`<div class="pad"><div class="lbl" style="margin-top:0">放心買鑑定流程</div><div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join('')}</div></div>`)+
- blk('鑑定選項',`<div class="pad"><div class="lbl" style="margin-top:0">放心買檢驗標準</div><div class="radio ${V.choice==='a'?'on':''}" data-choice="a"><i></i>「放心買」鑑定，正品有保障</div><div class="radio ${V.choice==='b'?'on':''}" data-choice="b"><i></i>不需鑑定，直接出貨給買家</div>${V.tried&&!V.choice?'<div class="err">請選擇是否鑑定</div>':''}</div>`)+
- `<div class="pad"><button class="mbtn" style="width:100%" data-next1>下一步</button></div>`;
+SC.listAssure=()=>listHd('新上架｜鑑定方式')+S_DEC(V.choice,'data-choice','data-next1','下一步');
 const SLOTS=['正面','皮紋材質','品牌標誌（1）','品牌標誌（2）','內標籤（正面）','內標籤（背面）','拉鍊（正面）','拉鍊（背面）'];
 const SLOT_HINT=['請拍攝產品的完整照片','請近拍皮紋材質','請拍攝品牌標誌（第 1 處）','請拍攝品牌標誌（第 2 處）','請拍攝內標籤正面','請拍攝內標籤背面','請拍攝拉鍊頭正面','請拍攝拉鍊頭背面'];
 function slotIcon(i,c='#333',s=34){
@@ -953,7 +961,7 @@ $('#scr').addEventListener('click',e=>{
   if(c('data-leave')){if(S.cur==='C3'||inF2()){V.leave=true;draw();}else ptoast('（離開確認見 C3）');return;}
   if((x=c('data-leave2'))&&inF2()){V.leave=false;if(x.dataset.leave2==='keep'){fj('home');ptoast('草稿已保留');}draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-leave2')){V.leave=false;if(x.dataset.leave2==='keep'){V.hasDraft=true;ptoast('草稿已保留，再次進入時可接續');}draw();return;}
-  if((x=c('data-draft'))&&inF2()){if(x.dataset.draft==='go'){V.fmode='a';V.shots=[true,true,true];fj('c2');ptoast('已接續上次');}else{V.shots=[];fj('c1');}draw();$('#scr').scrollTop=0;return;}
+  if((x=c('data-draft'))&&inF2()){if(x.dataset.draft==='go'){V.shots=[true,true,true];ptoast('已接續上次');}else{V.shots=[];}fj('c2');draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-draft')){V.hasDraft=false;if(x.dataset.draft==='new'){V.shots=[];}draw();ptoast(x.dataset.draft==='go'?'已接續上次':'已重新開始');return;}
   if(x=c('data-decl')){const i=+x.dataset.decl;V.decl.has(i)?V.decl.delete(i):V.decl.add(i);draw();return;}
   if(c('data-pub')){ptoast('已送出，審核中');return;}
