@@ -489,30 +489,15 @@ function setPager(key,i,anim=true){const p=document.querySelector(`[data-pager="
   document.querySelectorAll(`[data-pgtab="${key}"]`).forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:anim?'smooth':'auto'});});
   if(key==='bo'||key==='so')V.tab=TABS7[i];if(key==='home')V.cat=CATS[i];}
 /* ===== 訂單資料 ===== */
-const OB={ /* 買家 */
- 待付款:[{who:'名品小舖',k:'img:main',c:'#26272B',b:'CHANEL',t:'Classic Flap 中號 荔枝皮 金釦',p:185000,as:true,info:'⏰ 請於 23:41:08 內付款，逾時自動取消',btn:[['取消訂單',0],['立即付款',1]]},
-         {who:'錶藏',k:'watch',c:'#1F6F4A',b:'ROLEX',t:'Submariner 綠水鬼 126610LV',p:420399,as:true,bargain:true,info:'議價成立：原價 438,000 → 420,399・剩 11:02:30',btn:[['立即付款',1]]}],
- 待出貨:[{who:'Lux 選物',k:'bag',c:'#A0652E',b:'HERMÈS',t:'Birkin 30 金棕 Togo',p:680000,as:true,info:'賣家將於 11/30 前寄到鑑定中心',btn:[['聯絡賣家',0],['查看訂單',0]]},
-         {who:'個人賣家 0441',k:'wallet',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Monogram 拉鍊長夾',p:18500,as:false,info:'不需鑑定・賣家將直接寄給你',btn:[['聯絡賣家',0]]}],
- 鑑定中:[{who:'名品小舖',k:'bag',c:'#202A44',b:'DIOR',t:'Lady Dior 中號 藤格紋',p:145000,as:true,step:2,info:'鑑定師正在檢查商品狀況',btn:[['查看鑑定進度',1]]}],
- 待收貨:[{who:'錶藏',k:'watch',c:'#202A44',b:'ROLEX',t:'Explorer 124270',p:318000,as:true,info:'🚚 黑貓 9021-5520・配送中，預計明天送達',btn:[['查看物流',0],['確認收貨',1]]}],
- 已完成:[{who:'名品小舖',k:'bag',c:'#2F3B2F',b:'GUCCI',t:'GG Marmont 鏈帶包',p:32000,as:true,info:'11/27 完成・附鑑定證書 #GS-2611-0091',btn:[['評價',0],['再買一次',1]]}],
- 取消:[{who:'東京中古屋',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Speedy 25 老花',p:38000,as:false,info:'逾時未付款，系統自動取消',btn:[['再買一次',0]]}],
- '退貨／退款':[{who:'個人賣家 0102',k:'ring',c:'#C98F6B',b:'CARTIER',t:'Love 手環 18K 玫瑰金',p:210000,as:true,info:'鑑定不通過・全額退款處理中（3–5 個工作天）',btn:[['查看退款',0]]}]};
-const OS={ /* 賣家 */
- 待付款:[{who:'買家 林**',k:'img:main',c:'#26272B',b:'CHANEL',t:'Classic Flap 中號 荔枝皮 金釦',p:185000,as:true,info:'等待買家付款・剩 23:41:08',btn:[['聯絡買家',0]]}],
- 待出貨:[{who:'買家 王**',k:'bag',c:'#A0652E',b:'HERMÈS',t:'Birkin 30 金棕 Togo',p:680000,as:true,info:'放心買：請於 48 小時內寄到鑑定中心',btn:[['列印寄件單',0],['填寫物流單號',1]]},
-         {who:'買家 李**',k:'wallet',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Monogram 拉鍊長夾',p:18500,as:false,info:'不需鑑定：請於 48 小時內直接寄給買家',btn:[['填寫物流單號',1]]}],
- 鑑定中:[{who:'買家 陳**',k:'bag',c:'#202A44',b:'DIOR',t:'Lady Dior 中號 藤格紋',p:145000,as:true,step:2,info:'平台鑑定中，通過後由平台寄給買家',btn:[['查看鑑定進度',0]]}],
- 待收貨:[{who:'買家 張**',k:'watch',c:'#202A44',b:'ROLEX',t:'Explorer 124270',p:318000,as:true,info:'已寄出・等待買家確認收貨',btn:[['查看物流',0]]}],
- 已完成:[{who:'買家 黃**',k:'bag',c:'#2F3B2F',b:'GUCCI',t:'GG Marmont 鏈帶包',p:32000,as:true,payout:'已撥款 NT$ 28,401（11/28）',info:'買家已確認收貨',btn:[['查看撥款',0]]},
-         {who:'買家 吳**',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Neverfull MM 老花',p:42000,as:false,payout:'撥款處理中 NT$ 37,800',info:'鑑賞期結束，撥款處理中',btn:[['查看撥款',0]]}],
- 取消:[{who:'買家 趙**',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Speedy 25 老花',p:38000,as:false,info:'買家逾時未付款，訂單取消，商品已重新上架',btn:[]}],
- '退貨／退款':[{who:'買家 黃**',k:'ring',c:'#C98F6B',b:'CARTIER',t:'Love 手環 18K 玫瑰金',p:210000,as:true,info:'鑑定不通過・商品退回中（黑貓 9001-8810）',btn:[['查看原因',0]]}]};
+const OB={},OS={}; /* 由完整鏈路資料產生，見 chainO() */
 const PILL={待付款:'#B45309',待出貨:'#2563EB',鑑定中:'#7C3AED',待收貨:'#0E7490',已完成:'#15803D',取消:'#6B7280','退貨／退款':'#B42318'};
 /* ===== 訂單詳情頁 ===== */
 function odNo(side,st,i){const h=[...(side+st)].reduce((a,c)=>a+c.charCodeAt(0),0);return 'OD2611'+String(1000+(h*7+i*13)%9000);}
-function detailPage(){const {side,st,i}=V.detail;return detailCore(side,st,(side==='b'?OB:OS)[st][i],i);}
+const CHK={待付款:'o_pay',待出貨:'o_ship',鑑定中:'auth',待收貨:'o_recv',已完成:'o_done',取消:'cancel','退貨／退款':'refund'};
+const toChain=(side,o,st)=>S.cur[0]==='F'||!o.m?'':`<div class="oinfo" data-tochain="${side}|${o.m}|${st}" style="margin:10px 14px;background:#EEF2FF;color:#3730A3;font-weight:700;cursor:pointer">▶ 對照完整鏈路：${side==='b'?'F1 買家':'F2 賣家'}・${o.m==='a'?'已鑑定':'不需鑑定'}・${st}</div>`;
+function detailPage(){const {side,st,i}=V.detail,o=(side==='b'?OB:OS)[st][i];
+ if(o.authListing)return hd('鑑定進度','orders')+S_AUTH()+toChain(side,o,st);
+ return detailCore(side,st,o,i).replace(hd('訂單詳情','orders'),hd('訂單詳情','orders')+toChain(side,o,st));}
 function detailCore(side,st,o,i){const buyer=side==='b';
   const steps=o.pre?['下單','付款完成','平台出貨（商品已在平台倉）','買家確認收貨','撥款給賣家']:o.as?['下單','付款完成','賣家寄出（到鑑定中心）','平台收件','鑑定中','鑑定通過・寄給買家','買家確認收貨','撥款給賣家']
                  :['下單','付款完成','賣家寄出（給買家）','買家確認收貨','撥款給賣家'];
@@ -537,20 +522,20 @@ function detailCore(side,st,o,i){const buyer=side==='b';
   (!buyer&&st==='待出貨'&&!o.pre?blk('寄件',`<div class="dsec"><div class="dt">${o.as?'寄到鑑定中心':'寄給買家'}</div><div class="drow"><span>收件地址</span><b>${o.as?'GOGOSELL 鑑定中心（台中）':'依寄件單（隱藏個資）'}</b></div><div class="lbl">物流單號</div><input class="inp" placeholder="輸入物流單號"></div>`):'')+
   blk('商品',`<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div><b style="font-size:12.5px">${o.b}</b><div class="ot">${esc(o.t)}</div></div></div></div>`)+
   blk('金額',`<div class="dsec"><div class="dt">${buyer?'付款明細':'撥款明細'}</div>${money2.map(r=>`<div class="drow ${r[2]?'tot':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}${!buyer&&o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}</div>`)+
-  blk('訂單資訊',`<div class="dsec"><div class="dt">訂單資訊</div><div class="drow"><span>訂單編號</span><b>${odNo(side,st,i)}</b></div><div class="drow"><span>下單時間</span><b>2026/11/26 14:02</b></div><div class="drow"><span>付款方式</span><b>${st==='待付款'?'—':'信用卡（綠界）'}</b></div><div class="drow"><span>${buyer?'賣家':'買家'}</span><b>${esc(o.who)}</b></div></div>`)+
+  blk('訂單資訊',`<div class="dsec"><div class="dt">訂單資訊</div><div class="drow"><span>訂單編號</span><b>${o.no||odNo(side,st,i)}</b></div><div class="drow"><span>下單時間</span><b>2026/11/26 14:02</b></div><div class="drow"><span>付款方式</span><b>${st==='待付款'?'—':'信用卡（綠界）'}</b></div><div class="drow"><span>${buyer?'賣家':'買家'}</span><b>${esc(o.who)}</b></div></div>`)+
   (o.btn.length?`<div class="dbar">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="${b[0]}">${b[0]}</button>`).join('')}</div>`:'');
 }
 
 function ocard(o,st,side,i){
   const steps=o.step?`<div class="ostep">${['送至平台','檢查狀況','鑑定真偽','出貨給買家'].map((s,i)=>`<div class="${i<o.step?'d':i===o.step?'n':''}"><i>${i<o.step?'✓':i+1}</i>${s}</div>`).join('')}</div>`:'';
   return `<div class="ocard" data-od="${side}|${st}|${i}"><div class="oh"><b>${esc(o.who)}</b><span class="opill" style="color:${PILL[st]};background:${PILL[st]}14">${st}</span></div>
-  <div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">${o.b}</b>${o.as?'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px">放心買</span>':''}${o.bargain?'<span class="tag" style="position:static;margin-left:4px;font-size:9.5px;background:#B45309">議價</span>':''}<div class="ot">${esc(o.t)}</div></div></div>
+  <div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">${o.b}</b>${(o.pre?'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px">已鑑定</span>':o.as?'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px">放心買</span>':'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px;background:#6B7280">不需鑑定</span>')}${o.bargain?'<span class="tag" style="position:static;margin-left:4px;font-size:9.5px;background:#B45309">議價</span>':''}<div class="ot">${esc(o.t)}</div></div></div>
   <div class="osum">共 1 件　合計 <b>${money(o.p)}</b></div>${o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}<div class="oinfo">${o.info}</div>${steps}
   ${o.btn.length?`<div class="obtn">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="${b[0]}">${b[0]}</button>`).join('')}</div>`:''}</div>`;
 }
 function orderPage(title,key,DATA){
   return hd(title,'home')+`<div class="mtabs" data-pgbar="${key}">${pagerTabs(key,TABS7,'')}</div>`+
-   pager(key,TABS7.map(t=>{const L=DATA[t]||[];return L.length?`<div class="olist">${L.map((o,i)=>ocard(o,t,key==='bo'?'b':'s',i)).join('')}<div class="oend">— 已經到底了 —</div></div>`:emptyBox();}));
+   pager(key,TABS7.map(t=>{const L=DATA[t]||[];return L.length?`<div class="olist">${L.map((o,i)=>ocard(o,t,key==='bo'?'b':'s',i)).join('')}<div class="oend">— 已經到底了 —</div></div>`:emptyBox(key==='bo'&&t==='鑑定中'?'沒有鑑定中的訂單<div style="font-size:12px;color:#999;margin-top:4px">已鑑定商品在上架前就完成鑑定</div>':'');}));
 }
 
 /* ===== 完整鏈路：① 先鑑定再上架　② 不需鑑定直接上架 ===== */
@@ -561,7 +546,10 @@ const FTXT={
     s:{待付款:['買家已下單・等待付款，剩 23:41:08',[['聯絡買家',0]]],待出貨:['商品已在平台倉，由平台出貨，你不用寄',[['查看訂單',0]]],待收貨:['平台已寄給買家，等待買家確認收貨',[['查看物流',0]]],已完成:['買家已確認收貨',[['查看撥款',0]],'已撥款 NT$ 166,101（11/30）'],取消:['買家逾時未付款，商品繼續在架上',[]],'退貨／退款':['買家鑑賞期內退貨，商品退回平台倉後重新上架',[['查看原因',0]]]}},
  b:{b:{待付款:['⏰ 請於 23:41:08 內付款，逾時自動取消',[['取消訂單',0],['立即付款',1]]],待出貨:['此商品不需鑑定，賣家將於 48 小時內寄出',[['聯絡賣家',0]]],待收貨:['🚚 賣家已寄出・7-11 交貨便 F9921034',[['查看物流',0],['確認收貨',1]]],已完成:['11/29 完成',[['評價',0],['再買一次',1]]],取消:['逾時未付款，系統自動取消',[['再買一次',0]]],'退貨／退款':['已申請退貨，商品寄回賣家後退款',[['查看退款',0]]]},
     s:{待付款:['買家已下單・等待付款，剩 23:41:08',[['聯絡買家',0]]],待出貨:['請於 48 小時內直接寄給買家',[['列印寄件單',0],['填寫物流單號',1]]],待收貨:['已寄出・等待買家確認收貨',[['查看物流',0]]],已完成:['買家已確認收貨',[['查看撥款',0]],'已撥款 NT$ 37,800（11/30）'],取消:['買家逾時未付款，商品繼續在架上',[]],'退貨／退款':['買家申請退貨，商品寄回給你',[['查看原因',0]]]}}};
-const fo=(side,st)=>{const m=V.fmode,T=FTXT[m][side][st];return Object.assign({},m==='a'?FPA:FPB,{who:side==='b'?'名品小舖':'買家 林**',info:T[0],btn:T[1],payout:T[2]});};
+const CNO={a:'OD26111046',b:'OD26112218'};
+const chainO=(m,side,st)=>{const T=FTXT[m][side][st];return Object.assign({},m==='a'?FPA:FPB,{who:side==='b'?'名品小舖':'買家 林**',info:T[0],btn:T[1],payout:T[2],no:CNO[m],m});};
+const fo=(side,st)=>chainO(V.fmode,side,st);
+TABS7.forEach(t=>{OB[t]=t==='鑑定中'?[]:['a','b'].map(m=>chainO(m,'b',t));OS[t]=t==='鑑定中'?[Object.assign({},FPA,{who:'GOGOSELL 鑑定中心',info:'上架前鑑定中・鑑定師正在檢查商品狀況，通過後自動上架',step:2,btn:[['查看鑑定進度',1]],authListing:true,no:'AU-2611-0912',m:'a'})]:['a','b'].map(m=>chainO(m,'s',t));});
 const fdet=(side,st)=>detailCore(side,st,fo(side,st),0).replace(hd('訂單詳情','orders'),'').replace('<div class="dbar">','<div class="dbar" style="position:static">');
 const FP0=()=>V.fmode==='a'?FPA:FPB;
 const timeline=rows=>`<div class="vtl">${rows.map(r=>`<div class="${r[2]}"><i>${r[2]==='d'?'✓':r[2]==='x'?'✕':''}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div>`;
@@ -916,6 +904,7 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-goto')){go(x.dataset.goto);return;}
   if(x=c('data-orders')){V.sub='orders';V.tab=x.dataset.orders;const k=S.cur==='C0'?'so':'bo';PG[k]=TABS7.indexOf(V.tab);draw();setTimeout(()=>setPager(k,PG[k],false),0);return;}
   if(x=c('data-pgtab')){setPager(x.dataset.pgtab,+x.dataset.i);return;}
+  if(x=c('data-tochain')){const [sd,m,st]=x.dataset.tochain.split('|');go(sd==='b'?'F1':'F2');V.fmode=m;if(sd==='b')V.pi=m==='a'?0:1;fj(CHK[st]);V.fhist=[];render();$('#scr').scrollTop=0;return;}
   if(x=c('data-od'))if(!e.target.closest('[data-obtn]')){const [sd,st,i]=x.dataset.od.split('|');V.detail={side:sd,st,i:+i};draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-fmode')){V.fmode=x.dataset.fmode;if(x.hasAttribute('data-freset'))V.fstep=0;draw();if(x.hasAttribute('data-freset'))$('#scr').scrollTop=0;return;}
   if(x=c('data-gi')){V.gi=+x.dataset.gi;draw();return;}
@@ -924,7 +913,7 @@ $('#scr').addEventListener('click',e=>{
   if(c('data-fnext')){fnext();draw();$('#scr').scrollTop=0;return;}
   if(x=c('data-ck')){const [k,v]=x.dataset.ck.split('|');if(v)V.ck[k]=v;else V.ck[k]=!V.ck[k];draw();return;}
   if((x=c('data-prod'))&&S.cur==='F1'){const p=+x.dataset.prod;V.pi=p;V.fmode=p===1?'b':'a';fj('prod');draw();$('#scr').scrollTop=0;return;}
-  if(S.cur[0]==='F'&&(x=c('data-obtn'))&&['立即付款','確認收貨','填寫物流單號'].includes(x.dataset.obtn)){fnext();draw();$('#scr').scrollTop=0;ptoast(x.dataset.obtn);return;}
+  if(S.cur[0]==='F'&&!V.detail&&/^o_/.test(FL()[V.fstep].k)&&(x=c('data-obtn'))&&['立即付款','確認收貨','填寫物流單號'].includes(x.dataset.obtn)){fnext();draw();$('#scr').scrollTop=0;ptoast(x.dataset.obtn);return;}
   if(x=c('data-obtn')){ptoast(x.dataset.obtn+'（示意）');return;}
   if(x=c('data-back')){if(V.detail){const k=V.detail.side==='b'?'bo':'so';V.detail=null;draw();setTimeout(()=>setPager(k,PG[k]||0,false),0);$('#scr').scrollTop=0;return;}if(V.sub){V.sub=null;draw();return;}const b=x.dataset.back;if(b&&b!=='home')go(b);return;}
   if(x=c('data-cat')){V.cat=x.dataset.cat;draw();return;}
