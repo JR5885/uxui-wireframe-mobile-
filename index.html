@@ -646,6 +646,16 @@ SC.assure=()=>SC.product();
 function assureSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>放心買</h3><div class="body"><div style="height:70px;border:1.5px dashed #ccc;border-radius:10px;display:grid;place-items:center;color:#999;font-size:12px">放心買 LOGO（等老闆提供）</div>
   <p style="font-size:13px;line-height:1.8;margin:10px 0">所有商品檢驗商品狀況，人工＋AI 鑑定＋國際證書。<br>加購費用 <b style="font-size:16px;color:var(--th)">NT$ 399</b></p>
   <div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join('')}</div>
+  <div class="lbl">國際鑑定證書範例（LegitApp）</div>
+  <div style="border:1.5px solid #1F2937;border-radius:12px;overflow:hidden;margin-bottom:6px">
+   <div style="background:#111827;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px;letter-spacing:.5px">LEGIT APP 鑑定證書</b><span style="font-size:10.5px;background:#16A34A;border-radius:99px;padding:2px 8px">✓ 鑒定為真</span></div>
+   <div style="padding:10px 12px;font-size:12px;line-height:1.9">
+    ${[['證書編號','3051930483779564'],['品牌','Van Cleef &amp; Arpels'],['類別','奢侈品珠寶／飾品'],['完成日期','2026-07-22'],['標籤 ID','A7R1PYV5O09R'],['證書持有人','Jack Auction（已驗證）'],['發證單位','Legit App Limited']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #eee"><span style="color:#888">${k}</span><b style="text-align:right">${v}</b></div>`).join('')}
+    <div style="margin-top:6px;color:#888">鑑定師</div><div>AI 模型 V1・OKF D.・Joyce L.（3 位皆判定為真）</div>
+    <div style="margin-top:6px;font-size:11px;color:#888;line-height:1.6">依賣家上傳照片做視覺比對，附 90 天財務保證；第三方獨立意見，與品牌無隸屬關係。</div>
+   </div>
+   <a href="https://legitapp.com/zh-Hant/cert/3051930483779564" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;background:var(--th-soft);color:var(--th);font-weight:700;font-size:13px;text-decoration:none;border-top:1px solid #eee">查看完整證書 ↗</a>
+  </div>
   <div class="lbl">常見問題</div>${['鑑定不通過怎麼辦？','鑑定要多久？','可以只鑑定不購買嗎？'].map(q=>`<div class="ck" style="cursor:default">＋ ${q}</div>`).join('')}</div><div class="foot"><button class="mbtn" data-close-sheet>知道了</button></div></div>`;}
 const BIG={包包:[['男包','斜背包、肩背包、手提包、後背包、其他'],['女包','斜背包、肩背包、手提包、後背包、其他']],配件:[['男士','長夾、短夾、項鍊、耳環、戒指、手環、皮帶、眼鏡、其他'],['女士','長夾、短夾、項鍊、耳環、戒指、手環、皮帶、眼鏡、其他']],手錶:[['男錶',''],['女錶','']],珠寶:[['品牌珠寶','項鍊、耳環、戒指、手環、其他'],['天然珠寶','鑽石、翡翠、藍寶石、紅寶石、祖母綠、水晶、其他']],服飾:[['男裝','外套、西裝、上身、下身'],['女裝','外套、洋裝、上身、下身'],['鞋子','男鞋、女鞋'],['圍巾','']],其他:[['其他','']]};
 const TONE=['#EDE6DA','#E3E8EF','#EFE3E3','#E5EEE5','#F1EBDD','#E9E4F0'];
