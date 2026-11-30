@@ -601,7 +601,7 @@ const FLOWS={
      ['買家下單・待付款','等待買家付款',()=>fdet('s','待付款')],['待出貨：自己寄給買家','48 小時內寄出並填物流單號',()=>fdet('s','待出貨')],['待收貨','已寄出，等買家收貨',()=>fdet('s','待收貨')],
      ['已完成・撥款','買家確認收貨，平台撥款',()=>fdet('s','已完成')],['分支：取消','買家逾時未付款',()=>fdet('s','取消')],['分支：退貨／退款','買家申請退貨',()=>fdet('s','退貨／退款')]]},
  buyer:{
-  common:[['選擇商品','首頁滑類別、點商品卡',()=>`<div class="oinfo" style="margin:10px 14px">👉 點任一張商品卡進商品頁</div>`+homeBody()],
+  common:[['選擇商品','首頁滑類別、點商品卡',()=>homeBody()],
    ['商品頁','看商品，按「立即購買」',()=>{V.pi=V.fmode==='a'?0:1;return SC.product().replace(hd('商品','B1'),'').replace('<button class="mbtn">立即購買</button>','<button class="mbtn" data-fnext>立即購買</button>').replace('position:sticky;bottom:0;display:flex','display:flex');}],
    ['結帳：收件、運費、付款','填收件資訊、選運送與付款方式',()=>checkout()],
    ['待付款','訂單成立，等待付款',()=>fdet('b','待付款')],['待出貨','付款完成，等待出貨',()=>fdet('b','待出貨')],['待收貨','商品已寄出',()=>fdet('b','待收貨')],
@@ -617,9 +617,7 @@ function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:
   <button class="mbtn" style="width:100%;margin-top:6px" ${K.terms?'':'disabled'} data-fnext>送出訂單</button></div>`;}
 function flowScreen(key){const F=key==='seller'?FLOWS.seller[V.fmode]:FLOWS.buyer.common,n=F.length,i=Math.min(V.fstep,n-1),st=F[i];
  const modes=key==='seller'?[['a','① 先鑑定再上架'],['b','② 不需鑑定直接上架']]:[['a','買「已鑑定」商品'],['b','買「不需鑑定」商品']];
- return `<div class="fhead"><div class="fmode">${modes.map(([k,t])=>`<button class="${V.fmode===k?'on':''}" data-fmode="${k}" data-freset>${t}</button>`).join('')}</div>
-  <div class="fchips2">${F.map((s,k)=>`<button class="${k===i?'on':k<i?'dn':''}" data-fstep="${k}">${k+1}. ${s[0].replace('分支：','')}</button>`).join('')}</div>
-  <div class="fnow"><b>步驟 ${i+1}/${n}｜${st[0]}</b><span>${st[1]}</span></div></div>`+st[2]()+
+ return st[2]()+
   `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" ${i===n-1?'disabled':''} data-fgo="1">${i===n-1?'已到最後':'下一步 →'}</button></div>`;}
 SC.flowB=()=>flowScreen('buyer');SC.flowS=()=>flowScreen('seller');
 
