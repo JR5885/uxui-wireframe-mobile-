@@ -499,7 +499,7 @@ function thumb(k,c,s=60){
    watch:`<rect x="24" y="2" width="16" height="12" rx="2" fill="#9AA0A6"/><rect x="24" y="42" width="16" height="12" rx="2" fill="#9AA0A6"/><circle cx="32" cy="28" r="16" fill="#C9CDD2"/><circle cx="32" cy="28" r="12" fill="${c}"/>`,
    wallet:`<rect x="8" y="16" width="48" height="28" rx="4" fill="${c}"/><rect x="40" y="26" width="16" height="8" rx="2" fill="#D8C49A"/>`,
    ring:`<ellipse cx="32" cy="30" rx="20" ry="16" fill="none" stroke="${c}" stroke-width="7"/>`}[k];
-  return `<svg width="s"height="{s*.88}" viewBox="0 0 64 56">${d}</svg>`;
+  return `<svg width="${s}" height="${s*.88}" viewBox="0 0 64 56">${d}</svg>`;
 }
 const PRODS=[
  {k:'img:main',c:'#26272B',b:'CHANEL',t:'Classic Flap 中號 荔枝皮 金釦 附卡附盒 九成新以上 專櫃購入',p:185000,cat:'包包',fav:21},
@@ -509,9 +509,9 @@ const PRODS=[
  {k:'wallet',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Monogram 拉鍊長夾',p:18500,cat:'配件',fav:4},
  {k:'bag',c:'#A0652E',b:'HERMÈS',t:'Birkin 30 金棕 Togo',p:680000,cat:'包包',fav:57}];
 const money=n=>'NT$ '+n.toLocaleString('en-US');
-const blk=(key,html,cls='')=>{const k=S.cur+'｜'+key;return `<div class="cls"data-block="{esc(k)}">html<buttonclass="bx"data-bk="{esc(k)}">S.blocks[k]?'↺':'✕'</button><buttonclass="be"data-be="{esc(k)}">✎</button></div>`;};
-const hd=(t,back='')=>`<div class="hd"><button class="bk" data-back="back">←</button><spanclass="t">{t}</span></div>`;
-function card(p,i){const on=V.fav[i];return `<div class="card" data-prod="i"><divclass="pimg">{thumb(p.k,p.c,90)}<span class="tag">放心買</span><button class="star on?'on':''"data-fav="{i}">on?'★':'☆'</button></div><divclass="cbody"><b>{p.b}</b><p>esc(p.t)</p><divclass="pr">{money(p.p)}</div></div></div>`;}
+const blk=(key,html,cls='')=>{const k=S.cur+'｜'+key;return `<div class="${cls}" data-block="${esc(k)}">${html}<button class="bx" data-bk="${esc(k)}">${S.blocks[k]?'↺':'✕'}</button><button class="be" data-be="${esc(k)}">✎</button></div>`;};
+const hd=(t,back='')=>`<div class="hd"><button class="bk" data-back="${back}">←</button><span class="t">${t}</span></div>`;
+function card(p,i){const on=V.fav[i];return `<div class="card" data-prod="${i}"><div class="pimg">${thumb(p.k,p.c,90)}<span class="tag">放心買</span><button class="star ${on?'on':''}" data-fav="${i}">${on?'★':'☆'}</button></div><div class="cbody"><b>${p.b}</b><p>${esc(p.t)}</p><div class="pr">${money(p.p)}</div></div></div>`;}
 const emptyBox=t=>`<div class="empty"><div class="closet"></div>${t||'這裡空空的'}</div>`;
 
 /* =====================================================================
@@ -524,8 +524,8 @@ SC.myBuyer=()=>{
   return `<div class="thcol" style="height:56px;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 16px;font-size:18px"><span data-contact style="cursor:pointer" title="聯絡客服">💬</span> <span data-goto="D3" style="cursor:pointer" title="帳號與登入">⚙</span></div>`+
   blk('模式切換',`<div class="modes"><button class="on">🛒 買家模式</button><button data-goto="C0">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div>`,'blk')+
-  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">🎫</span>優惠券<span class="dotr"></span></button><button data-goto="B9"><span class="ico">🔖</span>我的收藏<span class="cnt">V.favCount</span></button><button><spanclass="ico"></span>我的議價</button><button><span class="ico">👤</span>追蹤中</button></div>`,'blk')+
-  blk('我的購買',`<div class="rowh">我的購買<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','待收貨'].map(t=>`<button data-orders="${t}"><span class="ico">待付款:'💳',待出貨:'📦',鑑定中:'✓',待收貨:'🚚'[t]</span>{t}</button>`).join('')}</div>`,'blk')+
+  blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">🎫</span>優惠券<span class="dotr"></span></button><button data-goto="B9"><span class="ico">🔖</span>我的收藏<span class="cnt">${V.favCount}</span></button><button><span class="ico">$</span>我的議價</button><button><span class="ico">👤</span>追蹤中</button></div>`,'blk')+
+  blk('我的購買',`<div class="rowh">我的購買<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','待收貨'].map(t=>`<button data-orders="${t}"><span class="ico">${{待付款:'💳',待出貨:'📦',鑑定中:'✓',待收貨:'🚚'}[t]}</span>${t}</button>`).join('')}</div>`,'blk')+
   blk('更多服務',`<div class="rowh">更多服務</div><div class="grid4" style="padding:4px 8px 10px"><button data-goto="B11"><span class="ico">💬</span>聊聊</button><button data-goto="B12"><span class="ico">🔔</span>通知${unread()?`<span class="cnt">${unread()}</span>`:''}</button><button data-goto="B14"><span class="ico">↩</span>退貨／退款</button><button data-goto="B13"><span class="ico">★</span>我的評價</button></div>`,'blk')+
   blk('最近瀏覽',`<div class="rowh">最近瀏覽<a data-goto="D4">查看更多</a></div><div style="display:flex;gap:8px;padding:0 14px 14px;overflow:hidden">${PRODS.slice(0,3).map(p=>`<div style="flex:0 0 140px;height:140px;border-radius:10px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,90)}</div>`).join('')}</div>`,'blk');
 };
@@ -536,13 +536,13 @@ SC.mySeller=()=>{
   blk('模式切換',`<div class="modes"><button data-goto="B0">🛒 買家模式</button><button class="on">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像與數據',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div><div class="stats"><div>商品數<b>0 件</b></div><div>商品售出<b>-</b></div><div>安心購通過<b>-</b></div><div>聊聊回覆<b>-</b></div></div>`,'blk')+
   blk('常用入口',`<div class="grid4" style="padding:6px 8px"><button><span class="ico">📦</span>我的商品</button><button data-payout><span class="ico">🧾</span>訂單撥款</button><button><span class="ico">⚖</span>議價</button><button><span class="ico">🎫</span>優惠券管理</button></div>`,'blk')+
-  blk('我的銷售',`<div class="rowh">我的銷售<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','已完成'].map(t=>`<button data-orders="${t}"><span class="ico">待付款:'💳',待出貨:'📦',鑑定中:'✓',已完成:'☑'[t]</span>{t}</button>`).join('')}</div>`,'blk')+
-  blk('賣場管理',`<div class="rowh">賣場管理</div><div class="grid4" style="padding:4px 8px 14px"><button data-goto="C8"><span class="ico"></span>金流開通{(()=>{const s=kyState();return s?`<span class="cnt" style="background:s.st==='已通過'?'#15803D':s.st==='待審核'?'#B45309':'#B42318'">{s.st==='已通過'?'✓':s.st==='待審核'?'審':'!'}</span>`:'<span class="dotr"></span>';})()}</button><button><span class="ico">🏬</span>我的賣場</button><button><span class="ico">⚡</span>快速銷售</button><button><span class="ico">📋</span>活動報名</button></div>`,'blk');
+  blk('我的銷售',`<div class="rowh">我的銷售<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','已完成'].map(t=>`<button data-orders="${t}"><span class="ico">${{待付款:'💳',待出貨:'📦',鑑定中:'✓',已完成:'☑'}[t]}</span>${t}</button>`).join('')}</div>`,'blk')+
+  blk('賣場管理',`<div class="rowh">賣場管理</div><div class="grid4" style="padding:4px 8px 14px"><button data-goto="C8"><span class="ico">$</span>金流開通${(()=>{const s=kyState();return s?`<span class="cnt" style="background:${s.st==='已通過'?'#15803D':s.st==='待審核'?'#B45309':'#B42318'}">${s.st==='已通過'?'✓':s.st==='待審核'?'審':'!'}</span>`:'<span class="dotr"></span>';})()}</button><button><span class="ico">🏬</span>我的賣場</button><button><span class="ico">⚡</span>快速銷售</button><button><span class="ico">📋</span>活動報名</button></div>`,'blk');
 };
 /* ===== 滑頁元件：分頁列與內容同步，手指拖曳會跟著動 ===== */
 const PG={};
-function pagerTabs(key,names,cls){const i=PG[key]||0;return names.map((n,k)=>`<button class="${cls} k===i?'on':''"data-pgtab="{key}" data-i="k">{n}</button>`).join('');}
-function pager(key,panels){const i=PG[key]||0;return `<div class="pager" data-pager="key"><divclass="track"style="transform:translateX({-i*100}%)">${panels.map(p=>`<div class="panel">${p}</div>`).join('')}</div></div>`;}
+function pagerTabs(key,names,cls){const i=PG[key]||0;return names.map((n,k)=>`<button class="${cls} ${k===i?'on':''}" data-pgtab="${key}" data-i="${k}">${n}</button>`).join('');}
+function pager(key,panels){const i=PG[key]||0;return `<div class="pager" data-pager="${key}"><div class="track" style="transform:translateX(${-i*100}%)">${panels.map(p=>`<div class="panel">${p}</div>`).join('')}</div></div>`;}
 function setPager(key,i,anim=true){const p=document.querySelector(`[data-pager="${key}"]`);if(!p)return;const n=p.querySelectorAll('.panel').length;i=Math.max(0,Math.min(n-1,i));PG[key]=i;
   const tr=p.querySelector('.track');tr.style.transition=anim?'transform .28s ease':'none';tr.style.transform=`translateX(${-i*100}%)`;
   document.querySelectorAll(`[data-pgtab="${key}"]`).forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:anim?'smooth':'auto'});});
@@ -589,26 +589,26 @@ function detailCore(side,st,o,i){const buyer=side==='b';
   const showLog=['待收貨','已完成','退貨／退款'].includes(st)||(st==='鑑定中');
   const log=st==='待收貨'?[['配送中，預計明天送達','11/29 08:12'],['已到達台中轉運站','11/28 22:40'],['平台已寄出','11/28 16:20']]:st==='鑑定中'?[['平台已收件，進入鑑定','11/27 18:40'],['賣家已寄出','11/27 10:15']]:[['已送達','11/29 13:05'],['平台已寄出','11/28 16:20']];
   return hd('訂單詳情','orders')+
-  blk('狀態',`<div class="dhead" style="background:PILL[st]"><b>{head}</b><span>${o.info}</span></div>`)+
-  blk('進度',`<div class="dsec"><div class="dt">訂單進度${o.as?`<span class="tag" style="position:static;margin-left:6px">${o.pre?'已鑑定':'放心買'}</span>`:'<span class="dtag">不需鑑定</span>'}</div><div class="vtl">${tl.map(r=>`<div class="${r[2]}"><i>r[2]==='d'?'✓':r[2]==='x'?'✕':''</i><div><b>{r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div></div>`)+
-  ((o.pre&&st!=='取消')||(o.as&&!o.pre&&['鑑定中','待收貨','已完成','退貨／退款'].includes(st))?blk('鑑定紀錄',`<div class="dsec"><div class="dt">鑑定紀錄</div>${[['商品狀況','A 級（近全新）',st!=='鑑定中'],['真偽鑑定',st==='退貨／退款'&&!o.pre?'不通過':st==='鑑定中'?'鑑定中…':'正品',st!=='鑑定中'],['鑑定證書',st==='退貨／退款'&&!o.pre?'—':st==='鑑定中'?'通過後發出':'#GS-2611-0091',st!=='鑑定中']].map(r=>`<div class="drow"><span>${r[0]}</span><b style="color:r[1]==='不通過'?'var(--red-d)':r[2]?'#15803D':'#888'">{r[1]}</b></div>`).join('')}</div>`):'')+
-  (showLog?blk('物流',`<div class="dsec"><div class="dt">物流資訊</div><div class="drow"><span>物流</span><b>黑貓宅急便 9021-5520</b></div>${log.map((l,k)=>`<div class="lg k?'':'on'"><i></i><div>{l[0]}<small>${l[1]}</small></div></div>`).join('')}</div>`):'')+
-  (!buyer&&st==='待出貨'&&!o.pre?blk('寄件',`<div class="dsec"><div class="dt">o.as?'寄到鑑定中心':'寄給買家'</div><divclass="drow"><span>收件地址</span><b>{o.as?'GOGOSELL 鑑定中心（台中）':'依寄件單（隱藏個資）'}</b></div><div class="lbl">物流單號</div><input class="inp" placeholder="輸入物流單號"></div>`):'')+
-  blk('商品',`<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">thumb(o.k,o.c,52)</span><div><bstyle="font-size:12.5px">{o.b}</b><div class="ot">${esc(o.t)}</div></div></div></div>`)+
-  blk('金額',`<div class="dsec"><div class="dt">buyer?'付款明細':'撥款明細'</div>{money2.map(r=>`<div class="drow r[2]?'tot':''"><span>{r[0]}</span><b>${r[1]}</b></div>`).join('')}${!buyer&&o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}</div>`)+
-  blk('訂單資訊',`<div class="dsec"><div class="dt">訂單資訊</div><div class="drow"><span>訂單編號</span><b>odNo(side,st,i)</b></div><divclass="drow"><span>下單時間</span><b>2026/11/2614:02</b></div><divclass="drow"><span>付款方式</span><b>{st==='待付款'?'—':'信用卡（綠界）'}</b></div><div class="drow"><span>buyer?'賣家':'買家'</span><b>{esc(o.who)}</b></div>(CSORDREG[odNo(side,st,i)]=no:odNo(side,st,i),st,b:o.b,t:o.t,p:o.p,info:o.info,k:o.k,c:o.c)&&''<divclass="drow"data-contact-od="{odNo(side,st,i)}" style="cursor:pointer;border-top:1px solid #f0f0f0;margin-top:6px;padding-top:9px"><span>對這筆訂單有問題？</span><b style="color:var(--th)">💬 聯絡客服 ›</b></div></div>`)+
-  (o.btn.length?`<div class="dbar">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="b[0]">{b[0]}</button>`).join('')}</div>`:'');
+  blk('狀態',`<div class="dhead" style="background:${PILL[st]}"><b>${head}</b><span>${o.info}</span></div>`)+
+  blk('進度',`<div class="dsec"><div class="dt">訂單進度${o.as?`<span class="tag" style="position:static;margin-left:6px">${o.pre?'已鑑定':'放心買'}</span>`:'<span class="dtag">不需鑑定</span>'}</div><div class="vtl">${tl.map(r=>`<div class="${r[2]}"><i>${r[2]==='d'?'✓':r[2]==='x'?'✕':''}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div></div>`)+
+  ((o.pre&&st!=='取消')||(o.as&&!o.pre&&['鑑定中','待收貨','已完成','退貨／退款'].includes(st))?blk('鑑定紀錄',`<div class="dsec"><div class="dt">鑑定紀錄</div>${[['商品狀況','A 級（近全新）',st!=='鑑定中'],['真偽鑑定',st==='退貨／退款'&&!o.pre?'不通過':st==='鑑定中'?'鑑定中…':'正品',st!=='鑑定中'],['鑑定證書',st==='退貨／退款'&&!o.pre?'—':st==='鑑定中'?'通過後發出':'#GS-2611-0091',st!=='鑑定中']].map(r=>`<div class="drow"><span>${r[0]}</span><b style="color:${r[1]==='不通過'?'var(--red-d)':r[2]?'#15803D':'#888'}">${r[1]}</b></div>`).join('')}</div>`):'')+
+  (showLog?blk('物流',`<div class="dsec"><div class="dt">物流資訊</div><div class="drow"><span>物流</span><b>黑貓宅急便 9021-5520</b></div>${log.map((l,k)=>`<div class="lg ${k?'':'on'}"><i></i><div>${l[0]}<small>${l[1]}</small></div></div>`).join('')}</div>`):'')+
+  (!buyer&&st==='待出貨'&&!o.pre?blk('寄件',`<div class="dsec"><div class="dt">${o.as?'寄到鑑定中心':'寄給買家'}</div><div class="drow"><span>收件地址</span><b>${o.as?'GOGOSELL 鑑定中心（台中）':'依寄件單（隱藏個資）'}</b></div><div class="lbl">物流單號</div><input class="inp" placeholder="輸入物流單號"></div>`):'')+
+  blk('商品',`<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div><b style="font-size:12.5px">${o.b}</b><div class="ot">${esc(o.t)}</div></div></div></div>`)+
+  blk('金額',`<div class="dsec"><div class="dt">${buyer?'付款明細':'撥款明細'}</div>${money2.map(r=>`<div class="drow ${r[2]?'tot':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}${!buyer&&o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}</div>`)+
+  blk('訂單資訊',`<div class="dsec"><div class="dt">訂單資訊</div><div class="drow"><span>訂單編號</span><b>${odNo(side,st,i)}</b></div><div class="drow"><span>下單時間</span><b>2026/11/26 14:02</b></div><div class="drow"><span>付款方式</span><b>${st==='待付款'?'—':'信用卡（綠界）'}</b></div><div class="drow"><span>${buyer?'賣家':'買家'}</span><b>${esc(o.who)}</b></div>${(CS_ORD_REG[odNo(side,st,i)]={no:odNo(side,st,i),st,b:o.b,t:o.t,p:o.p,info:o.info,k:o.k,c:o.c})&&''}<div class="drow" data-contact-od="${odNo(side,st,i)}" style="cursor:pointer;border-top:1px solid #f0f0f0;margin-top:6px;padding-top:9px"><span>對這筆訂單有問題？</span><b style="color:var(--th)">💬 聯絡客服 ›</b></div></div>`)+
+  (o.btn.length?`<div class="dbar">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="${b[0]}">${b[0]}</button>`).join('')}</div>`:'');
 }
 
 function ocard(o,st,side,i){
-  const steps=o.step?`<div class="ostep">${['送至平台','檢查狀況','鑑定真偽','出貨給買家'].map((s,i)=>`<div class="${i<o.step?'d':i===o.step?'n':''}"><i>i<o.step?'✓':i+1</i>{s}</div>`).join('')}</div>`:'';
-  return `<div class="ocard" data-od="side|{st}|i"><divclass="oh"><b>{esc(o.who)}</b><span class="opill" style="color:PILL[st];background:{PILL[st]}14">${st}</span></div>
-  <div class="orow"><span class="oth">thumb(o.k,o.c,52)</span><divstyle="flex:1;min-width:0"><bstyle="font-size:12.5px">{o.b}</b>o.as?'<spanclass="tag"style="position:static;margin-left:6px;font-size:9.5px">放心買</span>':''{o.bargain?'<span class="tag" style="position:static;margin-left:4px;font-size:9.5px;background:#B45309">議價</span>':''}<div class="ot">${esc(o.t)}</div></div></div>
-  <div class="osum">共 1 件　合計 <b>money(o.p)</b></div>{o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}<div class="oinfo">${o.info}</div>${steps}
-  ${o.btn.length?`<div class="obtn">${o.btn.map(b=>`<button class="b[1]?'p':''"data-obtn="{b[0]}">${b[0]}</button>`).join('')}</div>`:''}</div>`;
+  const steps=o.step?`<div class="ostep">${['送至平台','檢查狀況','鑑定真偽','出貨給買家'].map((s,i)=>`<div class="${i<o.step?'d':i===o.step?'n':''}"><i>${i<o.step?'✓':i+1}</i>${s}</div>`).join('')}</div>`:'';
+  return `<div class="ocard" data-od="${side}|${st}|${i}"><div class="oh"><b>${esc(o.who)}</b><span class="opill" style="color:${PILL[st]};background:${PILL[st]}14">${st}</span></div>
+  <div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">${o.b}</b>${o.as?'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px">放心買</span>':''}${o.bargain?'<span class="tag" style="position:static;margin-left:4px;font-size:9.5px;background:#B45309">議價</span>':''}<div class="ot">${esc(o.t)}</div></div></div>
+  <div class="osum">共 1 件　合計 <b>${money(o.p)}</b></div>${o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}<div class="oinfo">${o.info}</div>${steps}
+  ${o.btn.length?`<div class="obtn">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="${b[0]}">${b[0]}</button>`).join('')}</div>`:''}</div>`;
 }
 function orderPage(title,key,DATA){
-  return hd(title,'home')+`<div class="mtabs" data-pgbar="key">{pagerTabs(key,TABS7,'')}</div>`+
+  return hd(title,'home')+`<div class="mtabs" data-pgbar="${key}">${pagerTabs(key,TABS7,'')}</div>`+
    pager(key,TABS7.map(t=>{const L=DATA[t]||[];return L.length?`<div class="olist">${L.map((o,i)=>ocard(o,t,key==='bo'?'b':'s',i)).join('')}<div class="oend">— 已經到底了 —</div></div>`:emptyBox();}));
 }
 
@@ -623,16 +623,16 @@ const FTXT={
 const fo=(side,st)=>{const m=V.fmode,T=FTXT[m][side][st];return Object.assign({},m==='a'?FPA:FPB,{who:side==='b'?'名品小舖':'買家 林**',info:T[0],btn:T[1],payout:T[2]});};
 const fdet=(side,st)=>detailCore(side,st,fo(side,st),0).replace(hd('訂單詳情','orders'),'').replace('<div class="dbar">','<div class="dbar" style="position:static">');
 const FP0=()=>V.fmode==='a'?FPA:FPB;
-const timeline=rows=>`<div class="vtl">${rows.map(r=>`<div class="${r[2]}"><i>r[2]==='d'?'✓':r[2]==='x'?'✕':''</i><div><b>{r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div>`;
+const timeline=rows=>`<div class="vtl">${rows.map(r=>`<div class="${r[2]}"><i>${r[2]==='d'?'✓':r[2]==='x'?'✕':''}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div>`;
 const S_FORM=()=>{const P=FP0();return `<div class="dsec"><div class="dt">商品資訊</div>
  <div class="lbl" style="margin-top:0">品牌</div><input class="inp" value="${P.b}">
  <div class="lbl">商品名稱</div><input class="inp" value="${P.t}">
  <div class="lbl">分類</div><input class="inp" value="包包 › 女包 › ${V.fmode==='a'?'肩背包':'手提包'}">
- <div class="lbl">成色</div>${['全新','近全新','良好','有使用痕跡'].map((x,k)=>`<span class="chip k===1?'on':''">{x}</span>`).join('')}
- <div class="lbl">附件（可複選）</div>${['盒子','防塵袋','保卡','購買證明'].map((x,k)=>`<span class="chip k<3?'on':''">{x}</span>`).join('')}
+ <div class="lbl">成色</div>${['全新','近全新','良好','有使用痕跡'].map((x,k)=>`<span class="chip ${k===1?'on':''}">${x}</span>`).join('')}
+ <div class="lbl">附件（可複選）</div>${['盒子','防塵袋','保卡','購買證明'].map((x,k)=>`<span class="chip ${k<3?'on':''}">${x}</span>`).join('')}
  <div style="display:flex;gap:8px"><div style="flex:1"><div class="lbl">售價</div><input class="inp" value="${P.p.toLocaleString()}"></div><div style="flex:1"><div class="lbl">運費（最高 500）</div><input class="inp" value="0（免運）"></div></div></div>`;};
 const S_PHOTO=()=>{const P=FP0();return `<div class="dsec"><div class="dt">必填（8/8）<span class="dtag" style="background:#16A34A">完成</span></div><div class="slots">${SLOTS.map((s,i)=>`<div class="slot ok">${thumb(V.fmode==='a'?'img:s'+i:P.k,P.c,44)}<span class="lb" style="background:#fffc;border-radius:3px">${s}</span></div>`).join('')}</div>
- <div class="dt" style="margin-top:12px">額外圖片（2/25）</div><div class="slots"><div class="slot ok">thumb(V.fmode==='a'?'img:x0':P.k,P.c,40)</div><divclass="slotok">{thumb(V.fmode==='a'?'img:x1':P.k,P.c,40)}</div><div class="slot">＋</div></div></div>`;};
+ <div class="dt" style="margin-top:12px">額外圖片（2/25）</div><div class="slots"><div class="slot ok">${thumb(V.fmode==='a'?'img:x0':P.k,P.c,40)}</div><div class="slot ok">${thumb(V.fmode==='a'?'img:x1':P.k,P.c,40)}</div><div class="slot">＋</div></div></div>`;};
 const S_MODE=()=>{const a=V.fmode==='a';return `<div class="dsec"><div class="dt">要不要先鑑定？</div>
  <div class="radio ${a?'on':''}" data-fmode="a"><i></i><div>「放心買」先寄到平台鑑定，通過才上架<small style="display:block;color:#888;font-size:11px">商品放平台倉，賣出後由平台出貨</small></div></div>
  <div class="radio ${a?'':'on'}" data-fmode="b"><i></i><div>不需鑑定，直接上架<small style="display:block;color:#888;font-size:11px">買家下單後，由你直接寄給買家</small></div></div></div>
@@ -643,7 +643,7 @@ const S_SEND=()=>`<div class="dhead" style="background:#2563EB"><b>請把商品�
 const S_AUTH=()=>`<div class="dhead" style="background:#7C3AED"><b>平台鑑定中</b><span>鑑定師正在檢查商品狀況，約 1–2 個工作天</span></div>
  <div class="dsec"><div class="dt">鑑定進度</div>${timeline([['送出鑑定申請','11/24 10:02','d'],['賣家寄出','11/24 15:30・黑貓 9021-3345','d'],['平台收件','11/25 11:10','d'],['鑑定中','進行中','n'],['鑑定通過・上架','','']])}</div>
  <div class="dsec"><div class="dt">鑑定紀錄</div><div class="drow"><span>商品狀況</span><b style="color:#888">檢查中…</b></div><div class="drow"><span>真偽鑑定</span><b style="color:#888">鑑定中…</b></div></div>`;
-const S_LIVE=()=>{const a=V.fmode==='a';return `<div class="dhead" style="background:#15803D"><b>a?'鑑定通過，已上架':'發布成功，已上架'</b><span>{a?'證書 #GS-2611-0091・商品放在平台倉':'AI 審核通過・商品編號 JK-BG-0877'}</span></div>
+const S_LIVE=()=>{const a=V.fmode==='a';return `<div class="dhead" style="background:#15803D"><b>${a?'鑑定通過，已上架':'發布成功，已上架'}</b><span>${a?'證書 #GS-2611-0091・商品放在平台倉':'AI 審核通過・商品編號 JK-BG-0877'}</span></div>
  ${a?`<div class="dsec"><div class="dt">鑑定進度</div>${timeline([['送出鑑定申請','11/24 10:02','d'],['賣家寄出','11/24 15:30','d'],['平台收件','11/25 11:10','d'],['鑑定通過','11/26 09:30・A 級（近全新）・正品','d'],['上架','11/26 09:35','d']])}</div>`:''}
  <div class="dsec"><div class="dt">買家看到的商品卡</div><div style="max-width:200px">${card(a?PRODS[0]:PRODS[1],a?0:1).replace(a?'放心買</span>':'放心買</span>',a?'已鑑定</span>':'不需鑑定</span>').replace(a?'':'class="tag"',a?'':'class="tag" style="background:#6B7280"')}</div></div>
  <div class="oinfo" style="margin:0 14px 14px">下一步：買家下單後，訂單出現在「我的 › 賣家模式 › 我的銷售」</div>`;};
@@ -666,18 +666,18 @@ const FLOWS={
    ['待付款','訂單成立，等待付款',()=>fdet('b','待付款')],['待出貨','付款完成，等待出貨',()=>fdet('b','待出貨')],['待收貨','商品已寄出',()=>fdet('b','待收貨')],
    ['已完成','確認收貨，交易完成',()=>fdet('b','已完成')],['分支：取消','逾時未付款',()=>fdet('b','取消')],['分支：退貨／退款','鑑賞期內申請退貨',()=>fdet('b','退貨／退款')]]}};
 function checkout(){const K=V.ck,P=FP0(),a=V.fmode==='a',ship=K.ship==='home'?0:60,tot=P.p+ship;
- return `<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">thumb(P.k,P.c,52)</span><div><bstyle="font-size:12.5px">{P.b}</b><span class="tag" style="position:static;margin-left:6px;font-size:9.5px;a?'':'background:#6B7280'">{a?'已鑑定':'不需鑑定'}</span><div class="ot">P.t</div><b>{money(P.p)}</b></div></div>
+ return `<div class="dsec"><div class="dt">商品</div><div class="orow"><span class="oth">${thumb(P.k,P.c,52)}</span><div><b style="font-size:12.5px">${P.b}</b><span class="tag" style="position:static;margin-left:6px;font-size:9.5px;${a?'':'background:#6B7280'}">${a?'已鑑定':'不需鑑定'}</span><div class="ot">${P.t}</div><b>${money(P.p)}</b></div></div>
   <div class="oinfo">${a?'✓ 此商品已通過平台鑑定（證書 #GS-2611-0091），由平台出貨':'此商品未經平台鑑定，由賣家直接寄出'}</div></div>
- <div class="dsec"><div class="dt">運送方式</div><div class="radio ${K.ship==='home'?'on':''}" data-ck="ship|home"><i></i><div style="flex:1">宅配到府</div><b>免運</b></div><div class="radio K.ship==='cvs'?'on':''"data-ck="ship|cvs"><i></i><divstyle="flex:1">7-11取貨<smallstyle="display:block;color:#888;font-size:11px">兩萬元以上商品建議宅配</small></div><b>NT 60</b></div>
+ <div class="dsec"><div class="dt">運送方式</div><div class="radio ${K.ship==='home'?'on':''}" data-ck="ship|home"><i></i><div style="flex:1">宅配到府</div><b>免運</b></div><div class="radio ${K.ship==='cvs'?'on':''}" data-ck="ship|cvs"><i></i><div style="flex:1">7-11 取貨<small style="display:block;color:#888;font-size:11px">兩萬元以上商品建議宅配</small></div><b>NT$ 60</b></div>
   ${K.ship==='home'?`<div class="lbl">收件人</div><input class="inp" value="林小姐"><div class="lbl">手機</div><input class="inp" value="0912-***-678"><div class="lbl">地址</div><input class="inp" value="台中市西屯區 ○○路 ○○ 號">`:`<div class="lbl">取貨門市</div><input class="inp" value="7-11 台中市政門市（點選更換）">`}</div>
- <div class="dsec"><div class="dt">付款方式</div>${[['card','信用卡（綠界）'],['atm','ATM 轉帳'],['cvs','超商代碼']].map(([k,n])=>`<div class="radio K.pay===k?'on':''"data-ck="pay|{k}"><i></i>${n}</div>`).join('')}</div>
- <div class="dsec"><div class="dt">付款明細</div><div class="drow"><span>商品金額</span><b>money(P.p)</b></div><divclass="drow"><span>運費</span><b>{ship?money(ship):'免運'}</b></div><div class="drow tot"><span>實付金額</span><b>${money(tot)}</b></div>
-  <div class="ck K.terms?'on':''"data-ck="terms|"style="border:0"><i>{K.terms?'✓':''}</i><div><b>我同意出貨與開箱錄影條款</b><small>必勾，才能送出訂單</small></div></div>
+ <div class="dsec"><div class="dt">付款方式</div>${[['card','信用卡（綠界）'],['atm','ATM 轉帳'],['cvs','超商代碼']].map(([k,n])=>`<div class="radio ${K.pay===k?'on':''}" data-ck="pay|${k}"><i></i>${n}</div>`).join('')}</div>
+ <div class="dsec"><div class="dt">付款明細</div><div class="drow"><span>商品金額</span><b>${money(P.p)}</b></div><div class="drow"><span>運費</span><b>${ship?money(ship):'免運'}</b></div><div class="drow tot"><span>實付金額</span><b>${money(tot)}</b></div>
+  <div class="ck ${K.terms?'on':''}" data-ck="terms|" style="border:0"><i>${K.terms?'✓':''}</i><div><b>我同意出貨與開箱錄影條款</b><small>必勾，才能送出訂單</small></div></div>
   <button class="mbtn" style="width:100%;margin-top:6px" ${K.terms?'':'disabled'} data-fnext>送出訂單</button></div>`;}
 function flowScreen(key){const F=key==='seller'?FLOWS.seller[V.fmode]:FLOWS.buyer.common,n=F.length,i=Math.min(V.fstep,n-1),st=F[i];
  const modes=key==='seller'?[['a','① 先鑑定再上架'],['b','② 不需鑑定直接上架']]:[['a','買「已鑑定」商品'],['b','買「不需鑑定」商品']];
  return st[2]()+
-  `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" i===n-1?'disabled':''data-fgo="1">{i===n-1?'已到最後':'下一步 →'}</button></div>`;}
+  `<div class="fnav"><button ${i===0?'disabled':''} data-fgo="-1">← 上一步</button><button class="p" ${i===n-1?'disabled':''} data-fgo="1">${i===n-1?'已到最後':'下一步 →'}</button></div>`;}
 SC.flowB=()=>flowScreen('buyer');SC.flowS=()=>flowScreen('seller');
 
 const CATS=['推薦','包包','配件','手錶','珠寶','服飾','其他'];
@@ -686,21 +686,21 @@ function homeBody(){
   return blk('類別列',`<div class="cats" data-pgbar="home">${pagerTabs('home',CATS,'')}</div>`)+
    blk('排序列',`<div class="sort"><b style="color:#111">人氣</b><span>最新</span><span>價格</span><button class="f" data-sheet="filter">篩選${V.applied?`（已選 ${V.applied} 項）`:''}</button></div>`)+
    pager('home',CATS.map(cat=>{const list=cat==='推薦'?PRODS:PRODS.filter(p=>p.cat===cat);
-     return (cat!=='推薦'?`<div class="rowh" style="padding-top:4px">cat熱門品牌</div><divclass="brands">{['CHANEL','HERMÈS','LV','DIOR','GUCCI'].map(b=>`<span>${b}</span>`).join('')}</div>`:'')+
+     return (cat!=='推薦'?`<div class="rowh" style="padding-top:4px">${cat}熱門品牌</div><div class="brands">${['CHANEL','HERMÈS','LV','DIOR','GUCCI'].map(b=>`<span>${b}</span>`).join('')}</div>`:'')+
      (list.length?`<div class="pgrid">${list.map(p=>card(p,PRODS.indexOf(p))).join('')}</div>`:`<div class="empty">這個分類還沒有商品<button class="mbtn" style="flex:0;padding:0 18px" data-pgtab="home" data-i="0">看看其他分類</button></div>`);}));
 }
 SC.home=()=>`<div class="hd" style="justify-content:space-between"><b style="color:var(--th)">GOGOSELL</b><span style="font-size:12px;color:#999;font-weight:400">← 左右滑切換類別 →</span></div>`+homeBody();
 SC.filter=()=>SC.home();
 function filterSheet(){
   const G=[['商品狀況',['全新','近全新','良好','有使用痕跡']],['有無提袋',['有','無']],['有無保卡',['有','無']],['商品保固',['有','無']]];
-  return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>篩選</h3><div class="body">${G.map(g=>`<div class="lbl">${g[0]}</div>${g[1].map(o=>{const k=g[0]+'｜'+o;return `<span class="chip V.filters.has(k)?'on':''"data-chipf="{k}">${o}</span>`;}).join('')}`).join('')}<div class="lbl">價格區間</div><div style="display:flex;gap:8px;align-items:center"><input class="inp" placeholder="最低"> — <input class="inp" placeholder="最高"></div></div>
+  return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>篩選</h3><div class="body">${G.map(g=>`<div class="lbl">${g[0]}</div>${g[1].map(o=>{const k=g[0]+'｜'+o;return `<span class="chip ${V.filters.has(k)?'on':''}" data-chipf="${k}">${o}</span>`;}).join('')}`).join('')}<div class="lbl">價格區間</div><div style="display:flex;gap:8px;align-items:center"><input class="inp" placeholder="最低"> — <input class="inp" placeholder="最高"></div></div>
    <div class="foot"><button class="mbtn ghost" data-fclear>清除篩選</button><button class="mbtn" data-fok>確定</button></div></div>`;
 }
 SC.product=()=>{const i=V.pi??0,p=PRODS[i],on=V.fav[i];
-  return hd('商品','B1')+blk('商品照',`<div class="pimg" style="aspect-ratio:1.1">${p.k==='img:main'?thumb('img:'+GAL[V.gi||0]):thumb(p.k,p.c,200)}<span class="tag" style="font-size:12px" data-sheet="assure">放心買 ›</span><button class="star on?'on':''"style="width:34px;height:34px"data-fav="{i}">${on?'★':'☆'}</button></div>`)+
-  (p.k==='img:main'?`<div class="gal">${GAL.map((g,k)=>`<img src="${IMG[g]}" class="k===(V.gi||0)?'on':''"data-gi="{k}" alt="">`).join('')}</div>`:'')+blk('標題價格',`<div class="pad"><b style="font-size:15px">p.b</b><pstyle="font-weight:300;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:justify;margin:4px0">{esc(p.t)}</p><div style="font-size:18px;font-weight:700">${money(p.p)}</div></div>`)+
+  return hd('商品','B1')+blk('商品照',`<div class="pimg" style="aspect-ratio:1.1">${p.k==='img:main'?thumb('img:'+GAL[V.gi||0]):thumb(p.k,p.c,200)}<span class="tag" style="font-size:12px" data-sheet="assure">放心買 ›</span><button class="star ${on?'on':''}" style="width:34px;height:34px" data-fav="${i}">${on?'★':'☆'}</button></div>`)+
+  (p.k==='img:main'?`<div class="gal">${GAL.map((g,k)=>`<img src="${IMG[g]}" class="${k===(V.gi||0)?'on':''}" data-gi="${k}" alt="">`).join('')}</div>`:'')+blk('標題價格',`<div class="pad"><b style="font-size:15px">${p.b}</b><p style="font-weight:300;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:justify;margin:4px 0">${esc(p.t)}</p><div style="font-size:18px;font-weight:700">${money(p.p)}</div></div>`)+
   blk('商品資訊',`<div class="pad" style="font-size:13px;color:#555;line-height:1.9;border-top:8px solid #f3f4f6">成色：A 級（近全新）<br>附件：盒、袋、卡<br>出貨：放心買鑑定後寄出</div>`)+
-  blk('底部按鈕',`<div style="position:sticky;bottom:0;display:flex;gap:8px;padding:10px 14px;background:#fff;border-top:1px solid #eee"><button class="mbtn ghost" style="flex:0 0 auto;padding:0 12px" data-x2="ch|go|i">💬聊聊</button><buttonclass="mbtnghost"data-fav="{i}">on?'★':'☆'收藏（{p.fav+(on?1:0)}）</button><button class="mbtn">立即購買</button></div>`);};
+  blk('底部按鈕',`<div style="position:sticky;bottom:0;display:flex;gap:8px;padding:10px 14px;background:#fff;border-top:1px solid #eee"><button class="mbtn ghost" style="flex:0 0 auto;padding:0 12px" data-x2="ch|go|${i}">💬 聊聊</button><button class="mbtn ghost" data-fav="${i}">${on?'★':'☆'} 收藏（${p.fav+(on?1:0)}）</button><button class="mbtn">立即購買</button></div>`);};
 SC.assure=()=>SC.product();
 function assureSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>放心買</h3><div class="body"><div style="height:70px;border:1.5px dashed #ccc;border-radius:10px;display:grid;place-items:center;color:#999;font-size:12px">放心買 LOGO（等老闆提供）</div>
   <p style="font-size:13px;line-height:1.8;margin:10px 0">所有商品檢驗商品狀況，人工＋AI 鑑定＋國際證書。<br>加購費用 <b style="font-size:16px;color:var(--th)">NT$ 399</b></p>
@@ -708,50 +708,50 @@ function assureSheet(){return `<div class="mask" data-close-sheet></div><div cla
   <div class="lbl">常見問題</div>${['鑑定不通過怎麼辦？','鑑定要多久？','可以只鑑定不購買嗎？'].map(q=>`<div class="ck" style="cursor:default">＋ ${q}</div>`).join('')}</div><div class="foot"><button class="mbtn" data-close-sheet>知道了</button></div></div>`;}
 const BIG={包包:[['男包','斜背包、肩背包、手提包、後背包、其他'],['女包','斜背包、肩背包、手提包、後背包、其他']],配件:[['男士','長夾、短夾、項鍊、耳環、戒指、手環、皮帶、眼鏡、其他'],['女士','長夾、短夾、項鍊、耳環、戒指、手環、皮帶、眼鏡、其他']],手錶:[['男錶',''],['女錶','']],珠寶:[['品牌珠寶','項鍊、耳環、戒指、手環、其他'],['天然珠寶','鑽石、翡翠、藍寶石、紅寶石、祖母綠、水晶、其他']],服飾:[['男裝','外套、西裝、上身、下身'],['女裝','外套、洋裝、上身、下身'],['鞋子','男鞋、女鞋'],['圍巾','']],其他:[['其他','']]};
 const TONE=['#EDE6DA','#E3E8EF','#EFE3E3','#E5EEE5','#F1EBDD','#E9E4F0'];
-SC.category=()=>hd('分類','B1')+blk('分類樹',`<div class="lv2" style="height:640px"><div class="l">${Object.keys(BIG).map(b=>`<button class="${V.bigcat===b?'on':''}" data-big="b">{b}</button>`).join('')}</div><div class="r">${BIG[V.bigcat].map(([g,subs],gi)=>`<div class="lbl" style="margin-top:2px">${g}</div><div class="subg">${(subs?subs.split('、'):[g]).map((s,si)=>`<div><div class="ph" style="background:${TONE[(gi+si)%6]}">thumb(V.bigcat==='手錶'?'watch':V.bigcat==='珠寶'?'ring':V.bigcat==='配件'?'wallet':'bag','#8a7a66',40)</div>{s}</div>`).join('')}</div>`).join('')}<div style="font-size:11px;color:#aaa">示意：每個子類放一張實物照片（Jack 提供）</div></div></div>`);
+SC.category=()=>hd('分類','B1')+blk('分類樹',`<div class="lv2" style="height:640px"><div class="l">${Object.keys(BIG).map(b=>`<button class="${V.bigcat===b?'on':''}" data-big="${b}">${b}</button>`).join('')}</div><div class="r">${BIG[V.bigcat].map(([g,subs],gi)=>`<div class="lbl" style="margin-top:2px">${g}</div><div class="subg">${(subs?subs.split('、'):[g]).map((s,si)=>`<div><div class="ph" style="background:${TONE[(gi+si)%6]}">${thumb(V.bigcat==='手錶'?'watch':V.bigcat==='珠寶'?'ring':V.bigcat==='配件'?'wallet':'bag','#8a7a66',40)}</div>${s}</div>`).join('')}</div>`).join('')}<div style="font-size:11px;color:#aaa">示意：每個子類放一張實物照片（Jack 提供）</div></div></div>`);
 SC.splash=()=>{const s=V.splash;
   const pages=[`<div class="splash" style="background:var(--th);color:#fff"><div style="width:84px;height:84px;border-radius:22px;background:#fff;color:var(--th);display:grid;place-items:center;font-size:34px;font-weight:700">秒</div><div style="font-size:12px;opacity:.8">畫面 1｜Logo，1–2 秒</div></div>`,
    `<div class="splash"><b style="font-size:30px;letter-spacing:.06em;color:var(--th)">GOGOSELL</b><div style="color:#555">品牌標語（待老闆定案）</div><div style="font-size:12px;color:#aaa">畫面 2｜品牌識別</div></div>`,
    `<div class="splash" style="background:#0006"><div class="modal" style="position:relative;left:auto;right:auto;top:auto;width:300px;text-align:center"><button style="position:absolute;right:12px;top:10px;border:0;background:none;font-size:16px" data-splash="3">✕</button><h4>歡迎來到 GOGOSELL</h4>${['專業鑑定','安心交易','專業客服'].map(x=>`<div style="padding:8px;background:var(--th-soft);border-radius:10px;margin-bottom:6px">✓ ${x}</div>`).join('')}<button class="mbtn" style="width:100%;margin-top:6px" data-splash="3">立即開始</button><div style="font-size:11px;color:#aaa;margin-top:6px">畫面 3｜只在第一次開 App 出現</div></div></div>`];
   if(s>=3)return `<div class="splash"><div style="font-size:13px;color:#555">已進入首頁</div><button class="mbtn" style="flex:0;padding:0 18px" data-splash="r1">模擬：第一次安裝</button><button class="mbtn ghost" style="flex:0;padding:0 18px" data-splash="r2">模擬：第二次開啟</button></div>`;
-  return `<div style="position:absolute;inset:0" data-splash="s+1">{pages[s]}</div>`;};
+  return `<div style="position:absolute;inset:0" data-splash="${s+1}">${pages[s]}</div>`;};
 SC.register=()=>`<div class="thcol" style="padding:22px 18px 18px"><b style="font-size:20px">註冊</b><div style="font-size:12.5px;opacity:.9;margin-top:4px">顏色跟著後台主題，右上可切換試試</div></div>`+
- blk('表單',`<div class="pad"><div class="lbl">手機號碼</div><input class="inp" id="phoneIn" placeholder="09xxxxxxxx" value="V.phoneVal||''">{V.phoneOk?'':'<div class="err">手機號碼格式錯誤</div>'}
+ blk('表單',`<div class="pad"><div class="lbl">手機號碼</div><input class="inp" id="phoneIn" placeholder="09xxxxxxxx" value="${V.phoneVal||''}">${V.phoneOk?'':'<div class="err">手機號碼格式錯誤</div>'}
  <div class="lbl">暱稱</div><input class="inp" placeholder="例如：kk">
- <div class="lbl">性別</div>${['女','男','不公開'].map(g=>`<span class="chip V.gender===g?'on':''"data-gender="{g}">${g}</span>`).join('')}
+ <div class="lbl">性別</div>${['女','男','不公開'].map(g=>`<span class="chip ${V.gender===g?'on':''}" data-gender="${g}">${g}</span>`).join('')}
  <button class="mbtn" style="width:100%;margin-top:20px" data-reg>下一步</button><div style="text-align:center;margin-top:14px;font-size:13px">已經有帳號？<a style="color:var(--th);cursor:pointer" data-goto="D3">登入</a></div></div>`);
-SC.cart=()=>hd('購物車','B0')+emptyBox('購物車是空的')+blk('瀏覽記錄',`<div class="rowh" style="border-top:8px solid #f3f4f6">瀏覽記錄<a>清除</a></div>${PRODS.slice(0,3).map((p,i)=>`<div class="list"><span style="width:54px;height:54px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,42)}</span><div style="flex:1"><b>p.b</b><divstyle="font-size:12px;color:#666">{esc(p.t.slice(0,16))}…</div><b>money(p.p)</b></div>{i===2?'<span class="sold">已售出</span>':'<button class="mbtn" style="flex:0;padding:0 10px;height:30px;font-size:12px">加入購物車</button>'}</div>`).join('')}`);
+SC.cart=()=>hd('購物車','B0')+emptyBox('購物車是空的')+blk('瀏覽記錄',`<div class="rowh" style="border-top:8px solid #f3f4f6">瀏覽記錄<a>清除</a></div>${PRODS.slice(0,3).map((p,i)=>`<div class="list"><span style="width:54px;height:54px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,42)}</span><div style="flex:1"><b>${p.b}</b><div style="font-size:12px;color:#666">${esc(p.t.slice(0,16))}…</div><b>${money(p.p)}</b></div>${i===2?'<span class="sold">已售出</span>':'<button class="mbtn" style="flex:0;padding:0 10px;height:30px;font-size:12px">加入購物車</button>'}</div>`).join('')}`);
 SC.camera=()=>`<div class="hd"><span class="t" style="margin:0"><input class="inp" style="height:34px" placeholder="搜尋品牌、商品…"></span></div>`+blk('熱門搜尋',`<div class="pad"><div class="lbl" style="margin-top:0">熱門搜尋</div>${['CHANEL','HERMÈS','ROLEX','LV','CARTIER'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`)+blk('最近搜尋',`<div class="pad"><div class="lbl" style="margin-top:0">最近搜尋</div><div style="font-size:13px;color:#555;line-height:2">Classic Flap<br>綠水鬼</div><div style="font-size:11px;color:#aaa;margin-top:8px">「最新貼文」區塊已拿掉；不做 AI 相機搜圖</div></div>`);
 const FCATS=['全部','包包','手錶','珠寶'];
 SC.favs=()=>{const F=PRODS.slice(0,4).map((p,i)=>[p,i]);
- return hd('我的收藏','B0')+blk('分類標籤',`<div class="pad" style="padding-bottom:4px"><div class="fchips" data-pgbar="fav">${FCATS.map((c,k)=>`<button class="chip (PG.fav||0)===k?'on':''"data-pgtab="fav"data-i="{k}">c（{c==='全部'?F.length:F.filter(([p])=>p.cat===c).length}）</button>`).join('')}</div><div style="font-size:11px;color:#aaa">方案二：只用分類標籤，不放篩選；可左右滑（待老闆決定）</div></div>`)+
+ return hd('我的收藏','B0')+blk('分類標籤',`<div class="pad" style="padding-bottom:4px"><div class="fchips" data-pgbar="fav">${FCATS.map((c,k)=>`<button class="chip ${(PG.fav||0)===k?'on':''}" data-pgtab="fav" data-i="${k}">${c}（${c==='全部'?F.length:F.filter(([p])=>p.cat===c).length}）</button>`).join('')}</div><div style="font-size:11px;color:#aaa">方案二：只用分類標籤，不放篩選；可左右滑（待老闆決定）</div></div>`)+
  pager('fav',FCATS.map(c=>{const L=F.filter(([p])=>c==='全部'||p.cat===c);return `<div class="pgrid">${L.map(([p,i])=>card(p,i)).join('')}</div>`;}));};
 SC.plus=()=>SC.mySeller();
 function plusSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><div class="body" style="padding-top:18px"><div class="grid4" style="grid-template-columns:1fr 1fr"><button data-goto="C1"><span class="ico" style="width:52px;height:52px;font-size:22px">🛍</span>新上架</button><button><span class="ico" style="width:52px;height:52px;font-size:22px">✎</span>發貼文</button></div><div style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">已拿掉「要發什麼」標題</div></div><div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button></div></div>`;}
 const listHd=(t)=>`<div class="hd"><button class="bk" data-leave>←</button><span class="t">${t}</span></div>`;
 SC.listAssure=()=>listHd('新上架')+blk('放心買流程',`<div class="pad"><div class="lbl" style="margin-top:0">放心買鑑定流程</div><div class="steps4">${['商品送至平台','檢查商品狀況','鑑定是否正品','出貨給買家'].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join('')}</div></div>`)+
- blk('鑑定選項',`<div class="pad"><div class="lbl" style="margin-top:0">放心買檢驗標準</div><div class="radio ${V.choice==='a'?'on':''}" data-choice="a"><i></i>「放心買」鑑定，正品有保障</div><div class="radio V.choice==='b'?'on':''"data-choice="b"><i></i>不需鑑定，直接出貨給買家</div>{V.tried&&!V.choice?'<div class="err">請選擇是否鑑定</div>':''}</div>`)+
+ blk('鑑定選項',`<div class="pad"><div class="lbl" style="margin-top:0">放心買檢驗標準</div><div class="radio ${V.choice==='a'?'on':''}" data-choice="a"><i></i>「放心買」鑑定，正品有保障</div><div class="radio ${V.choice==='b'?'on':''}" data-choice="b"><i></i>不需鑑定，直接出貨給買家</div>${V.tried&&!V.choice?'<div class="err">請選擇是否鑑定</div>':''}</div>`)+
  `<div class="pad"><button class="mbtn" style="width:100%" data-next1>下一步</button></div>`;
 const SLOTS=['正面','皮紋材質','品牌標誌（1）','品牌標誌（2）','內標籤（正面）','內標籤（背面）','拉鍊（正面）','拉鍊（背面）'];
 const SLOT_HINT=['請拍攝產品的完整照片','請近拍皮紋材質','請拍攝品牌標誌（第 1 處）','請拍攝品牌標誌（第 2 處）','請拍攝內標籤正面','請拍攝內標籤背面','請拍攝拉鍊頭正面','請拍攝拉鍊頭背面'];
 function slotIcon(i,c='#333',s=34){
-  const g=[`<path d="M12 14c0-4 3-7 8-7s8 3 8 7" stroke="c"stroke-width="2.4"fill="none"/><rectx="6"y="14"width="28"height="20"rx="3"fill="{c}"/><rect x="17" y="19" width="6" height="4" rx="1" fill="#fff"/>`,
-   `<rect x="12" y="6" width="20" height="22" rx="2" fill="none" stroke="c"stroke-width="2"/><rectx="6"y="12"width="20"height="22"rx="2"fill="{c}"/>`,
+  const g=[`<path d="M12 14c0-4 3-7 8-7s8 3 8 7" stroke="${c}" stroke-width="2.4" fill="none"/><rect x="6" y="14" width="28" height="20" rx="3" fill="${c}"/><rect x="17" y="19" width="6" height="4" rx="1" fill="#fff"/>`,
+   `<rect x="12" y="6" width="20" height="22" rx="2" fill="none" stroke="${c}" stroke-width="2"/><rect x="6" y="12" width="20" height="22" rx="2" fill="${c}"/>`,
    `<rect x="6" y="12" width="28" height="16" rx="2" fill="${c}"/><rect x="12" y="18" width="16" height="4" fill="#fff"/>`,
    `<rect x="6" y="12" width="28" height="16" rx="2" fill="${c}"/><rect x="12" y="18" width="16" height="4" fill="#fff"/>`,
    `<rect x="5" y="10" width="30" height="20" rx="2" fill="${c}"/><rect x="11" y="17" width="18" height="6" fill="#fff"/>`,
    `<rect x="5" y="10" width="30" height="20" rx="2" fill="${c}"/><rect x="11" y="15" width="18" height="2" fill="#fff"/><rect x="11" y="20" width="12" height="2" fill="#fff"/>`,
-   `<rect x="17" y="4" width="6" height="8" rx="1" fill="c"/><pathd="M1412h12l-320h-6z"fill="{c}"/><circle cx="20" cy="27" r="2" fill="#fff"/>`,
-   `<rect x="17" y="4" width="6" height="8" rx="1" fill="c"/><pathd="M1412h12l-320h-6z"fill="none"stroke="{c}" stroke-width="2"/>`][i%8];
-  return `<svg width="s"height="{s}" viewBox="0 0 40 40">${g}</svg>`;
+   `<rect x="17" y="4" width="6" height="8" rx="1" fill="${c}"/><path d="M14 12h12l-3 20h-6z" fill="${c}"/><circle cx="20" cy="27" r="2" fill="#fff"/>`,
+   `<rect x="17" y="4" width="6" height="8" rx="1" fill="${c}"/><path d="M14 12h12l-3 20h-6z" fill="none" stroke="${c}" stroke-width="2"/>`][i%8];
+  return `<svg width="${s}" height="${s}" viewBox="0 0 40 40">${g}</svg>`;
 }
 function photoGrid(title){
   const req=SLOTS.length,done=SLOTS.filter((_,i)=>V.shots[i]).length;
   return listHd(title)+
   blk('自訂編號',`<div class="pad"><div class="lbl" style="margin-top:0">自訂編號<span style="font-weight:400;color:#999">（非必填）</span></div><div style="position:relative"><input class="inp" placeholder="輸入自訂編號，方便日後查找"><span style="position:absolute;right:12px;top:10px;color:#999">⌗</span></div></div>`)+
   blk('相片範例',`<div class="pad" style="padding-top:0"><button class="mbtn" style="width:100%" data-sheet="examples">？ 查看相片範例</button><div style="font-size:11.5px;color:#777;line-height:1.6;margin-top:8px;background:#f6f6f6;border-radius:8px;padding:8px 10px">請依照每一格的範例拍攝，照片會用於鑑定與商品頁；未拍攝的部位不在鑑定範圍內。</div></div>`)+
-  blk('必填照片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">必填（done/{req}）<span style="font-weight:400;color:#999;font-size:11.5px">　依分類顯示，此為「包包」</span></div><div class="slots">${SLOTS.map((s,i)=>{const has=V.shots[i],miss=V.tried2&&!has;return `<div class="slot ${has?'ok':''} miss?'bad':''"data-shoot="{i}" style="cursor:pointer;border-style:has?'none':'solid';background:{has?'#F2F1EE':'#fff'}">${has?thumb('bag','#26272B',46)+`<button class="x" data-del="${i}">✕</button>`+(V.fail===i?`<button class="re" data-retry="${i}">重新上傳</button>`:''):slotIcon(i,'#bbb',30)}<span class="lb">${s}</span></div>`;}).join('')}</div>${V.tried2&&done<req?`<div class="err">還有 ${req-done} 張必填照片</div>`:''}</div>`)+
-  blk('額外圖片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">添加額外圖片<span style="font-weight:400;color:#999">　最多 25 張（V.extra/25）</span></div><divclass="slots">{Array.from({length:Math.min(V.extra,3)},()=>`<div class="slot ok">${thumb('bag','#6B4A2B',40)}</div>`).join('')}<div class="slot" data-extra style="cursor:pointer">＋<span class="lb">額外圖片</span></div></div></div>`)+
+  blk('必填照片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">必填（${done}/${req}）<span style="font-weight:400;color:#999;font-size:11.5px">　依分類顯示，此為「包包」</span></div><div class="slots">${SLOTS.map((s,i)=>{const has=V.shots[i],miss=V.tried2&&!has;return `<div class="slot ${has?'ok':''} ${miss?'bad':''}" data-shoot="${i}" style="cursor:pointer;border-style:${has?'none':'solid'};background:${has?'#F2F1EE':'#fff'}">${has?thumb('bag','#26272B',46)+`<button class="x" data-del="${i}">✕</button>`+(V.fail===i?`<button class="re" data-retry="${i}">重新上傳</button>`:''):slotIcon(i,'#bbb',30)}<span class="lb">${s}</span></div>`;}).join('')}</div>${V.tried2&&done<req?`<div class="err">還有 ${req-done} 張必填照片</div>`:''}</div>`)+
+  blk('額外圖片',`<div class="pad" style="padding-top:0"><div class="lbl" style="margin-top:0">添加額外圖片<span style="font-weight:400;color:#999">　最多 25 張（${V.extra}/25）</span></div><div class="slots">${Array.from({length:Math.min(V.extra,3)},()=>`<div class="slot ok">${thumb('bag','#6B4A2B',40)}</div>`).join('')}<div class="slot" data-extra style="cursor:pointer">＋<span class="lb">額外圖片</span></div></div></div>`)+
   `<div class="pad"><button class="mbtn" style="width:100%" data-next2>下一步</button><div style="text-align:center;margin-top:8px"><button class="mbtn ghost" style="flex:0;padding:0 12px;height:28px;font-size:11.5px" data-failsim>模擬：一張上傳失敗</button></div></div>`;
 }
 function camera(){
@@ -759,7 +759,7 @@ function camera(){
   return `<div class="cam"><div class="cam-top"><button data-cam2="cancel">取消</button><b>必填</b><button class="sv" data-cam2="save">保存</button></div>
   <div class="vf">${rev?`<div class="shot">${thumb('bag','#26272B',170)}</div>`:`<div class="live"></div><div class="tips"><span>✌ 雙指縮放</span><span>☝ 點按對焦</span></div><div class="ex">${slotIcon(i,'#333',46)}<small>範例</small></div><div class="zoom"><span>1.0x</span><span>⟲ 重設縮放</span></div>`}
    <div class="hint">${rev?'完整拍攝您的物品（不要遮蓋任何部份）':SLOT_HINT[i]+'。'}</div></div>
-  <div class="strip">${SLOTS.map((s,k)=>`<div class="st ${k===i?'on':''} V.shots[k]?'done':''"data-camslot="{k}">slotIcon(k,V.shots[k]?'#7c7':'#ddd',26)<small>{s}</small></div>`).join('')}</div>
+  <div class="strip">${SLOTS.map((s,k)=>`<div class="st ${k===i?'on':''} ${V.shots[k]?'done':''}" data-camslot="${k}">${slotIcon(k,V.shots[k]?'#7c7':'#ddd',26)}<small>${s}</small></div>`).join('')}</div>
   ${rev?`<div class="cam-ctl"><button class="ob" data-cam2="retake">重新拍攝</button><button class="cb" data-cam2="next">繼續</button></div>`
    :`<div class="cam-ctl"><button class="side2" data-cam2="album">🖼<small>從相簿選取<br>（可多選）</small></button><button class="shutter" data-cam2="shot"></button><button class="side2" data-cam2="flash">⚡<small>閃光燈${V.flash?'開':'關'}</small></button></div>`}</div>`;
 }
@@ -767,17 +767,17 @@ SC.photos=()=>V.cam?camera():photoGrid('新上架｜照片');
 function examplesSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><h3>相片範例（包包）</h3><div class="body"><div class="slots">${SLOTS.map((s,i)=>`<div class="slot" style="border-style:solid">${slotIcon(i,'#555',30)}<span class="lb">${s}</span></div>`).join('')}</div><div style="font-size:11.5px;color:#999;margin-top:8px">範例圖由 Jack 提供，每個分類一套</div></div><div class="foot"><button class="mbtn" data-close-sheet>知道了</button></div></div>`;}
 SC.draft=()=>(V.hasDraft?blk('接續上次',`<div class="banner"><b>上次還有一份沒發完</b><div style="display:flex;gap:8px"><button class="mbtn" data-draft="go">接續上次</button><button class="mbtn ghost" data-draft="new">重新開始</button></div></div>`):'')+(V.cam?camera():photoGrid('新上架'))+
  (V.leave?`<div class="mask"></div><div class="modal"><h4>要離開上架頁嗎？</h4><div style="display:flex;flex-direction:column;gap:8px"><button class="mbtn" data-leave2="keep">保留並離開</button><button class="mbtn ghost" data-leave2="edit">繼續編輯</button></div></div>`:'');
-SC.ship=()=>{const v=+V.fee,bad=V.fee!==''&&v>500;return listHd('新上架｜運費與規格')+blk('運費',`<div class="pad"><div class="lbl" style="margin-top:0">運費（最高 500 元）</div><input class="inp" id="feeIn" inputmode="numeric" placeholder="例如：150" value="esc(V.fee)">{bad?'<div class="err">運費最高 500 元</div>':''}</div>`)+
+SC.ship=()=>{const v=+V.fee,bad=V.fee!==''&&v>500;return listHd('新上架｜運費與規格')+blk('運費',`<div class="pad"><div class="lbl" style="margin-top:0">運費（最高 500 元）</div><input class="inp" id="feeIn" inputmode="numeric" placeholder="例如：150" value="${esc(V.fee)}">${bad?'<div class="err">運費最高 500 元</div>':''}</div>`)+
  blk('附件',`<div class="pad"><div class="lbl" style="margin-top:0">附件（可複選）</div>${['盒子','防塵袋','保卡','購買證明'].map(a=>`<span class="chip">${a}</span>`).join('')}<div style="font-size:11px;color:#aaa">「更多規格（選填）」整區已拿掉</div></div>`)+
  `<div class="pad"><button class="mbtn" style="width:100%" ${bad||V.fee===''?'disabled':''} data-pub>發布</button></div>`;};
 const DECL=['本商品為正品','照片為本人拍攝或已取得授權','不在禁止交易品項','了解出貨錄影存證'];
-SC.declare=()=>listHd('上架聲明')+blk('聲明',`<div class="pad">${DECL.map((d,i)=>`<div class="ck V.decl.has(i)?'on':''"data-decl="{i}"><i>V.decl.has(i)?'✓':''</i><div><b>{d}</b><small>說明文字縮短，等 Jack 提供簡化版</small></div></div>`).join('')}</div>`)+
+SC.declare=()=>listHd('上架聲明')+blk('聲明',`<div class="pad">${DECL.map((d,i)=>`<div class="ck ${V.decl.has(i)?'on':''}" data-decl="${i}"><i>${V.decl.has(i)?'✓':''}</i><div><b>${d}</b><small>說明文字縮短，等 Jack 提供簡化版</small></div></div>`).join('')}</div>`)+
  `<div class="pad"><button class="mbtn" style="width:100%" ${V.decl.size<4?'disabled':''} data-pub>一鍵發布</button></div>`;
 SC.reject=()=>{
   if(V.rejStep===0)return hd('我的商品','C0')+blk('商品卡',`<div class="pad"><div class="lbl" style="margin-top:0">未通過 AI 審核</div><div class="list" style="border:1px solid #f2c2c3;border-radius:12px;background:#fff8f8"><span style="width:60px;height:60px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb('bag','#26272B',46)}</span><div style="flex:1"><b>CHANEL Classic Flap</b><div style="font-size:12px;color:var(--red-d)">第 3、7 張照片重複／不清楚</div><div style="font-size:11px;color:#999">商品編號 JK-BG-0912</div></div><button class="mbtn" style="flex:0;padding:0 10px;height:34px;font-size:12px" data-rej="1">編輯照片</button></div></div>`)+
    blk('通知',`<div class="pad"><div class="lbl">通知（同一張照片只顯示一次）</div><div class="list" style="padding:8px 0">🔔 你的商品未通過審核，點「編輯照片」直接換照片</div></div>`);
   if(V.rejStep===2)return hd('我的商品','C0')+`<div class="empty">✅ 已重新送出審核<div style="font-size:12px;color:#888">商品編號 JK-BG-0912 不變・狀態：審核中</div><button class="mbtn ghost" style="flex:0;padding:0 14px" data-rej="0">再試一次</button></div>`;
-  return hd('編輯照片','C0')+blk('照片格',`<div class="pad"><div style="font-size:12.5px;color:#666;margin-bottom:8px">紅框是被退的照片，點一下換一張</div><div class="slots">${SLOTS.map((s,i)=>{const bad=(i===2||i===6)&&!V.rejFixed.has(i);return `<div class="slot ok ${bad?'bad':''}" ${bad?`data-fix="${i}"`:''}>thumb('bag','#26272B',46)<spanclass="lb">{s}${bad?' ⟲':''}</span></div>`;}).join('')}</div>
+  return hd('編輯照片','C0')+blk('照片格',`<div class="pad"><div style="font-size:12.5px;color:#666;margin-bottom:8px">紅框是被退的照片，點一下換一張</div><div class="slots">${SLOTS.map((s,i)=>{const bad=(i===2||i===6)&&!V.rejFixed.has(i);return `<div class="slot ok ${bad?'bad':''}" ${bad?`data-fix="${i}"`:''}>${thumb('bag','#26272B',46)}<span class="lb">${s}${bad?' ⟲':''}</span></div>`;}).join('')}</div>
    <button class="mbtn" style="width:100%;margin-top:14px" data-rej="2">送出審核${V.rejFixed.size<2?'（沒換的會轉人工審）':''}</button></div>`);
 };
 
@@ -815,10 +815,10 @@ function kbFind(t,exact){const K=kbData();if(!K)return null;let best=null,sc=0;c
   return sc>=0.5?[best,K]:null;}
 function csHours(){const H=busGet(BUS.hours)||{work:[1,2,3,4,5],start:'10:00',end:'19:00',holidays:[],msg:'{客人}您好，客服服務時間為{服務時間}，目前為非服務時段。我們會在{下次上線}盡快回覆您。急件請先在訂單頁留言，謝謝！',svc:'週一至週五 10:00–19:00'};
   const D=['週日','週一','週二','週三','週四','週五','週六'],d=new Date(),wd=d.getDay(),hm=d.getHours()*60+d.getMinutes(),toM=x=>{const [h,m]=x.split(':').map(Number);return h*60+m;};
-  const ymd=t=>`t.getFullYear()/{String(t.getMonth()+1).padStart(2,'0')}/${String(t.getDate()).padStart(2,'0')}`;
+  const ymd=t=>`${t.getFullYear()}/${String(t.getMonth()+1).padStart(2,'0')}/${String(t.getDate()).padStart(2,'0')}`;
   const hol=(H.holidays||[]).some(h=>h[0]===ymd(d)),lunch=H.lunch&&hm>=toM(H.lunchS)&&hm<toM(H.lunchE);
   const on=!hol&&H.work.includes(wd)&&hm>=toM(H.start)&&hm<toM(H.end)&&!lunch;
-  let next='下個上班日';for(let k=0;k<8;k++){const t=new Date(d);t.setDate(d.getDate()+k);if(!H.work.includes(t.getDay())||(H.holidays||[]).some(h=>h[0]===ymd(t)))continue;if(k===0&&hm>=toM(H.start))continue;next=(k===0?'今天':k===1?'明天':`t.getMonth()+1/{t.getDate()}（${D[t.getDay()]}）`)+' '+H.start;break;}
+  let next='下個上班日';for(let k=0;k<8;k++){const t=new Date(d);t.setDate(d.getDate()+k);if(!H.work.includes(t.getDay())||(H.holidays||[]).some(h=>h[0]===ymd(t)))continue;if(k===0&&hm>=toM(H.start))continue;next=(k===0?'今天':k===1?'明天':`${t.getMonth()+1}/${t.getDate()}（${D[t.getDay()]}）`)+' '+H.start;break;}
   return {on,svc:H.svc,next,msg:H.msg,from:!!busGet(BUS.hours)};}
 const csOnline=()=>!V.csOff&&csHours().on;
 const csNow=(ts)=>{const d=ts?new Date(ts):new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -837,7 +837,7 @@ const push=(m)=>V.cs.msgs.push(Object.assign({t:csNow(),ts:Date.now()},m));
 function csBot(list,then,delay=800,human=false){const C=V.cs;C.busy=true;C.typing=human?'hu':'ai';csDraw();
   setTimeout(()=>{if(V.cs!==C)return;C.typing=null;list.forEach(m=>push(m));C.busy=false;csDraw();if(then)setTimeout(then,450);},delay);}
 function csFill(s,type){const C=V.cs,o=C.order,a=CS_AGENT[type];
-  return esc(s).replace('[專員姓名]',`<b>a[1]</b>`).replace('[商品/物流進度]',o?`<b>{o.b} esc(o.t.slice(0,12))</b>`:'<b>問題</b>').replace('[具體處理進度]',o?`<b>{esc(o.info.replace(/^[^一-龥A-Za-z0-9]+/,''))}</b>`:'<b>已收到您的問題</b>').replace('[品牌/型號]',o?`<b>${o.b} ${esc(o.t)}</b>`:'<b>精品</b>');}
+  return esc(s).replace('[專員姓名]',`<b>${a[1]}</b>`).replace('[商品/物流進度]',o?`<b>${o.b} ${esc(o.t.slice(0,12))}</b>`:'<b>問題</b>').replace('[具體處理進度]',o?`<b>${esc(o.info.replace(/^[^一-龥A-Za-z0-9]+/,''))}</b>`:'<b>已收到您的問題</b>').replace('[品牌/型號]',o?`<b>${o.b} ${esc(o.t)}</b>`:'<b>精品</b>');}
 function csOffMsg(){const h=csHours();return String(h.msg||'').replaceAll('{客人}','kk').replaceAll('{服務時間}',h.svc).replaceAll('{下次上線}',h.next);}
 function csTransfer(type){const C=V.cs;if(csMode()!=='ai')return;C.type=type;setMode('wait');const a=CS_AGENT[type];
   csBot([{f:'ai',x:esc(CS_SCR[type][0])}],()=>{push({f:'div',x:`已轉接 ${a[0]}`});C.agent=a;
@@ -854,8 +854,8 @@ function csRoute(t){const C=V.cs,o=C.order;
   if(/物流|出貨|到哪|寄出了沒|怎麼退貨|退貨|退款/.test(t)){const k=/退/.test(t)?'ret':'ship';C.asked[k]=(C.asked[k]||0)+1;
     if(C.asked[k]>=2)return csBot([{f:'ai',x:'看起來還沒幫上忙，我直接幫你找專人處理 🙏'}],()=>csTransfer('gen'));
     if(k==='ret'){const [ans,src]=kbAns('protect');return csBot([{f:'ai',x:esc(ans),cite:src}]);}
-    return csBot([{f:'ai',x:o?`訂單 <b>o.no</b>（{o.b}）目前：<b>${esc(o.info)}</b>`:'想查哪一筆訂單呢？點下方「選擇訂單」，我幫你查最新物流。',cite:o?'訂單與物流・即時':'',pickBtn:!o}]);}
-  const kb=kbFind(t,false);if(kb)return csBot([{f:'ai',x:esc(kb[0].a),cite:`後台 AI 知識庫 vkb[1].ver・{kb[0].cat}`}]);
+    return csBot([{f:'ai',x:o?`訂單 <b>${o.no}</b>（${o.b}）目前：<b>${esc(o.info)}</b>`:'想查哪一筆訂單呢？點下方「選擇訂單」，我幫你查最新物流。',cite:o?'訂單與物流・即時':'',pickBtn:!o}]);}
+  const kb=kbFind(t,false);if(kb)return csBot([{f:'ai',x:esc(kb[0].a),cite:`後台 AI 知識庫 v${kb[1].ver}・${kb[0].cat}`}]);
   const lo=CS_LO.find(r=>r[0].test(t));
   if(lo){const [ans,src]=kbAns(lo[1]);return csBot([{f:'ai',x:esc(ans),cite:src}]);}
   if(o&&o.p>=100000)return csTransfer('vip');
@@ -869,35 +869,35 @@ window.addEventListener('storage',e=>{if(S.cur!=='B10'||!V.cs)return;
   if(e.key===BUS.admin){const a=csAdm(),n=a?a.msgs.length:0;if(n!==V.csAdmN){const fresh=n>(V.csAdmN||0);V.csAdmN=n;if(V.cs.view!=='chat'&&fresh)V.cs.view='chat';const f=document.activeElement&&document.activeElement.id==='csIn';draw();const s=$('#scr');s.scrollTop=s.scrollHeight;if(f){const i=$('#csIn');if(i)i.focus();}if(fresh)ptoast('💬 客服回覆了你');}}
   if(e.key===BUS.kb||e.key===BUS.hours){draw();if(e.key===BUS.kb)ptoast('知識庫已更新');}});
 setInterval(()=>{if(S.cur==='B10'&&V.cs&&V.cs.view==='home'){const el=document.querySelector('.cproto');if(el&&el.textContent.includes('後台已連線')!==adminOnline())draw();}},4000);
-const csAv=(f,a)=>f==='ai'?'<span class="cav" style="background:var(--th)">AI</span>':`<span class="cav" style="background:a?a[2]:'#4C7BC0'">{a?a[1][0]:'客'}</span>`;
+const csAv=(f,a)=>f==='ai'?'<span class="cav" style="background:var(--th)">AI</span>':`<span class="cav" style="background:${a?a[2]:'#4C7BC0'}">${a?a[1][0]:'客'}</span>`;
 function csMsg(m){const C=V.cs,a=csAgent();
   if(m.f==='typing')return `<div class="cm">${m.hu?csAv('hu',a):csAv('ai')}<div class="bb typing"><i></i><i></i><i></i></div></div>`;
   if(m.f==='div')return `<div class="cdiv">${m.x}</div>`;
   if(m.f==='sys')return `<div class="csys">${m.x}</div>`;
-  if(m.f==='me')return `<div class="cm me"><div class="bb">m.x</div><time>{m.t}</time></div>`;
-  if(m.f==='img')return `<div class="cm me"><div class="bb" style="padding:4px;background:#F2F1EE">thumb(C.order?C.order.k:'bag',C.order?C.order.c:'#26272B',120)</div><time>{m.t}</time></div>`;
-  if(m.f==='rate')return `<div class="crate"><b>這次服務滿意嗎？</b><div>${['😀 滿意','🙂 普通','🙁 不滿意'].map(x=>`<button class="chip C.rated===x?'on':''"data-cx="rate|{x}">${x}</button>`).join('')}</div></div>`;
-  const ai=m.f==='ai';return `<div class="cm">csAv(m.f,a)<div><spanclass="cwho">{ai?'AI 客服':(m.who||(a?a[0]+' '+a[1]:'客服'))+(m.auto?'・自動回覆':'')}</span><div class="bb">m.x{m.cite?`<small class="ccite">依據：${m.cite}</small>`:''}${m.ask?`<div style="display:flex;gap:6px;margin-top:8px"><button class="chip on" data-cx="human">轉真人客服</button><button class="chip" data-cx="nohelp">不用了</button></div>`:''}m.pickBtn?`<divstyle="margin-top:8px"><buttonclass="chipon"data-cx="pick">選擇訂單</button></div>`:''</div></div><time>{m.t||''}</time></div>`;}
-function csOrderCard(o,x){return `<div class="cord"><span class="oth" style="width:44px;height:44px">${thumb(o.k,o.c,36)}</span><div style="flex:1;min-width:0"><div style="font-size:11px;color:#888">訂單 o.no・{o.st}</div><b style="font-size:12.5px">o.b</b><spanstyle="font-size:12px;color:#555">{money(o.p)}</span></div>${x?'<button class="cx" data-cx="unorder">✕</button>':''}</div>`;}
-function csPicker(){return `<div class="mask" data-cx="pickclose"></div><div class="sheet"><h3>要問哪一筆訂單？</h3><div class="body">${csOrders().map((o,i)=>`<div class="list" data-cx="order|${i}" style="cursor:pointer;padding:10px 0"><span class="oth" style="width:48px;height:48px">thumb(o.k,o.c,38)</span><divstyle="flex:1;min-width:0"><b>{o.b}</b><div style="font-size:12px;color:#666">o.st・{money(o.p)}</div><div style="font-size:11px;color:#999">${o.no}</div></div>›</div>`).join('')}</div><div class="foot"><button class="mbtn ghost" data-cx="pickclose">取消</button></div></div>`;}
+  if(m.f==='me')return `<div class="cm me"><div class="bb">${m.x}</div><time>${m.t}</time></div>`;
+  if(m.f==='img')return `<div class="cm me"><div class="bb" style="padding:4px;background:#F2F1EE">${thumb(C.order?C.order.k:'bag',C.order?C.order.c:'#26272B',120)}</div><time>${m.t}</time></div>`;
+  if(m.f==='rate')return `<div class="crate"><b>這次服務滿意嗎？</b><div>${['😀 滿意','🙂 普通','🙁 不滿意'].map(x=>`<button class="chip ${C.rated===x?'on':''}" data-cx="rate|${x}">${x}</button>`).join('')}</div></div>`;
+  const ai=m.f==='ai';return `<div class="cm">${csAv(m.f,a)}<div><span class="cwho">${ai?'AI 客服':(m.who||(a?a[0]+' '+a[1]:'客服'))+(m.auto?'・自動回覆':'')}</span><div class="bb">${m.x}${m.cite?`<small class="ccite">依據：${m.cite}</small>`:''}${m.ask?`<div style="display:flex;gap:6px;margin-top:8px"><button class="chip on" data-cx="human">轉真人客服</button><button class="chip" data-cx="nohelp">不用了</button></div>`:''}${m.pickBtn?`<div style="margin-top:8px"><button class="chip on" data-cx="pick">選擇訂單</button></div>`:''}</div></div><time>${m.t||''}</time></div>`;}
+function csOrderCard(o,x){return `<div class="cord"><span class="oth" style="width:44px;height:44px">${thumb(o.k,o.c,36)}</span><div style="flex:1;min-width:0"><div style="font-size:11px;color:#888">訂單 ${o.no}・${o.st}</div><b style="font-size:12.5px">${o.b}</b> <span style="font-size:12px;color:#555">${money(o.p)}</span></div>${x?'<button class="cx" data-cx="unorder">✕</button>':''}</div>`;}
+function csPicker(){return `<div class="mask" data-cx="pickclose"></div><div class="sheet"><h3>要問哪一筆訂單？</h3><div class="body">${csOrders().map((o,i)=>`<div class="list" data-cx="order|${i}" style="cursor:pointer;padding:10px 0"><span class="oth" style="width:48px;height:48px">${thumb(o.k,o.c,38)}</span><div style="flex:1;min-width:0"><b>${o.b}</b><div style="font-size:12px;color:#666">${o.st}・${money(o.p)}</div><div style="font-size:11px;color:#999">${o.no}</div></div>›</div>`).join('')}</div><div class="foot"><button class="mbtn ghost" data-cx="pickclose">取消</button></div></div>`;}
 const csStatus=()=>csOnline()?'<span class="cdot"></span>AI 客服 24 小時在線・真人客服上班中':'<span class="cdot off"></span>AI 客服 24 小時在線・真人客服下班中';
 SC.contact=()=>{const C=V.cs;if(!C)V.cs=csNew();
   if(V.cs.view==='home')return csHome();return csChat();};
 function csHome(){const C=V.cs;
   return hd('聯絡客服',C.from)+
-  blk('客服狀態',`<div class="thcol" style="padding:16px 16px 18px"><b style="font-size:18px">嗨 kk，想問什麼？</b><div style="font-size:12.5px;opacity:.95;margin-top:6px">csStatus()</div><divstyle="font-size:11.5px;opacity:.85;margin-top:2px">真人客服時間：{csHours().svc}</div></div>`)+
+  blk('客服狀態',`<div class="thcol" style="padding:16px 16px 18px"><b style="font-size:18px">嗨 kk，想問什麼？</b><div style="font-size:12.5px;opacity:.95;margin-top:6px">${csStatus()}</div><div style="font-size:11.5px;opacity:.85;margin-top:2px">真人客服時間：${csHours().svc}</div></div>`)+
   blk('開始對話',`<div class="pad" style="display:flex;flex-direction:column;gap:8px"><button class="mbtn" style="height:46px" data-cx="start">💬 開始對話（AI 秒回）</button><button class="mbtn ghost" style="height:46px" data-cx="pick">📦 我的訂單有問題</button></div>`)+
   blk('常見問題',`<div class="rowh" style="border-top:8px solid #f3f4f6">常見問題<span style="font-size:11.5px;color:#999;font-weight:400">點一下 AI 直接回答</span></div>${(kbData()?kbData().items.map(f=>f.q):CS_FAQLIST.map(q=>q[0])).slice(0,8).map(q=>`<div class="list" data-cq="${esc(q)}" style="cursor:pointer"><span style="flex:1">${esc(q)}</span><span style="color:#bbb">›</span></div>`).join('')}`)+
   blk('緊急',`<div class="pad"><div class="ccard"><b>收到的商品有問題？</b><div style="font-size:12px;color:#666;margin:4px 0 8px">懷疑假貨、與描述不符，直接找爭議專員，平台會先凍結貨款</div><button class="mbtn" style="background:#B42318;height:38px;width:100%" data-cq="收到的商品懷疑是假貨，想申請仲裁">⚠ 申請仲裁</button></div></div>`)+
-  `<div class="pad" style="padding-top:0"><div class="cproto">adminOnline()?'🟢後台已連線':'⚪後台沒開（轉真人會用模擬回覆）'{kbData()?`・知識庫 v${kbData().ver}`:''}<br>🧪 原型測試　<button class="chip ${V.csOff?'':'on'}" data-cx="off|0">上班時間</button><button class="chip ${V.csOff?'on':''}" data-cx="off|1">下班時間</button></div></div>`+
+  `<div class="pad" style="padding-top:0"><div class="cproto">${adminOnline()?'🟢 後台已連線':'⚪ 後台沒開（轉真人會用模擬回覆）'}${kbData()?`・知識庫 v${kbData().ver}`:''}<br>🧪 原型測試　<button class="chip ${V.csOff?'':'on'}" data-cx="off|0">上班時間</button><button class="chip ${V.csOff?'on':''}" data-cx="off|1">下班時間</button></div></div>`+
   (C.pick?csPicker():'');}
 function csChat(){const C=V.cs,a=csAgent(),M=csMode(),hum=M==='human'||M==='queued';
   const quick=M==='ai'?(C.order?['物流到哪了？','我想退貨','懷疑收到假貨']:['成色怎麼分？','手續費多少？','物流到哪了？','這個 15 萬的包想看實拍']):[];
   return `<div class="hd"><button class="bk" data-cx="home">←</button><span class="t" style="margin:0;line-height:1.25">${hum&&a?`${a[0]} ${a[1]}`:'GOGOSELL 客服'}<small style="display:block;font-size:10.5px;font-weight:400;color:#888">${M==='queued'?'下班中・上班後優先回覆':hum?'真人客服'+(adminOnline()&&!C.sim?'・即時連線':''):M==='wait'?'轉接中…':'AI 客服・秒回'}</small></span>${M==='ai'?'<button class="chip" style="margin:0;height:28px;line-height:26px" data-cx="human">轉真人</button>':M==='human'?'<button class="chip" style="margin:0;height:28px;line-height:26px" data-cx="end">結束</button>':'<span style="width:28px"></span>'}</div>`+
   (C.order?csOrderCard(C.order,M==='ai'):'')+
-  `<div class="cmsgs">C.msgs.length?'':`<divclass="csys">AI客服24小時秒回；議價、退貨爭議、10萬以上精品會轉真人</div>`{csAllMsgs().map(csMsg).join('')}${C.typing?csMsg({f:'typing',hu:C.typing==='hu'}):''}</div>`+
-  `<div class="cbar">${quick.length?`<div class="cquick">${quick.map(q=>`<button class="chip" data-cq="esc(q)">{q}</button>`).join('')}</div>`:''}
-   <div class="cin"><button class="cx2" data-cx="photo" title="傳照片">📷</button><input id="csIn" placeholder="M==='queued'?'留言給專員…':M==='wait'?'專員接手前也可以先留言…':'輸入訊息…'"value="{esc(V.csIn||'')}"><button class="mbtn" style="flex:0;padding:0 14px;height:38px;white-space:nowrap" data-cx="send" ${C.busy?'disabled':''}>送出</button></div></div>`+
+  `<div class="cmsgs">${C.msgs.length?'':`<div class="csys">AI 客服 24 小時秒回；議價、退貨爭議、10 萬以上精品會轉真人</div>`}${csAllMsgs().map(csMsg).join('')}${C.typing?csMsg({f:'typing',hu:C.typing==='hu'}):''}</div>`+
+  `<div class="cbar">${quick.length?`<div class="cquick">${quick.map(q=>`<button class="chip" data-cq="${esc(q)}">${q}</button>`).join('')}</div>`:''}
+   <div class="cin"><button class="cx2" data-cx="photo" title="傳照片">📷</button><input id="csIn" placeholder="${M==='queued'?'留言給專員…':M==='wait'?'專員接手前也可以先留言…':'輸入訊息…'}" value="${esc(V.csIn||'')}"><button class="mbtn" style="flex:0;padding:0 14px;height:38px;white-space:nowrap" data-cx="send" ${C.busy?'disabled':''}>送出</button></div></div>`+
   (C.pick?csPicker():'');}
 function csAct(a,v){const C=V.cs;
   if(a==='start'){C.view='chat';if(!C.msgs.length)push({f:'ai',x:'嗨 kk，我是 GOGOSELL AI 客服 👋 想問什麼都可以，鑑定、成色、運費、撥款我都能秒回！'});csDraw();return;}
@@ -908,7 +908,7 @@ function csAct(a,v){const C=V.cs;
   if(a==='unorder'){C.order=null;draw();return;}
   if(a==='human'){if(csMode()!=='ai')return;C.view='chat';push({f:'me',x:'轉真人客服'});csDraw();csTransfer(C.order&&C.order.p>=100000?'vip':'gen');return;}
   if(a==='nohelp'){csBot([{f:'ai',x:'好的！有其他問題隨時問我 😊'}]);return;}
-  if(a==='send'){csSend((('#csIn')||).value);constn=('#csIn');if(n)n.focus();return;}
+  if(a==='send'){csSend(($('#csIn')||{}).value);const n=$('#csIn');if(n)n.focus();return;}
   if(a==='photo'){C.view='chat';push({f:'img'});const M=csMode();if(M==='ai')csBot([{f:'ai',x:'收到照片了！想問這張照片的什麼呢？（例如：成色、真假、跟商品頁不一樣）'}]);else if(M==='human'&&C.sim&&!adminOnline())csBot([{f:'hu',sim:true,who:C.agent[0]+' '+C.agent[1],x:'照片收到了，我放大確認一下細節，稍等喔'}],null,1200,true);else csDraw();return;}
   if(a==='end'){setMode('ended');push({f:'div',x:'對話已結束'});push({f:'rate'});csDraw();return;}
   if(a==='rate'){C.rated=v;push({f:'sys',x:'謝謝你的評分！有問題隨時再找我們'});setMode('ai');C.agent=null;C.type=null;C.sim=false;csDraw();return;}
@@ -928,7 +928,7 @@ function L2(){const d=busGet(B2.local)||{};d.read=d.read||{};d.notes=d.notes||[]
   {id:'CH-2',seller:'錶藏',pi:2,msgs:[{f:'me',x:'請問綠水鬼有保卡嗎？',ts:Date.now()-2*86400e3},{f:'s',x:'有的，2023 年保卡，錶帶還有膜',ts:Date.now()-2*86400e3+600e3}]}];
   return d;}
 const L2set=d=>busSet(B2.local,d);
-const fmtT=ts=>{const d=new Date(ts);return `d.getMonth()+1/{d.getDate()} ${csNow(ts)}`;};
+const fmtT=ts=>{const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${csNow(ts)}`;};
 const nid=p=>p+'-'+String(Date.now()).slice(-7)+Math.floor(Math.random()*9);
 const maskPh=p=>p.slice(0,4)+'***'+p.slice(-3);
 function addNote(cat,title,body,goId){const d=L2();d.notes.unshift({id:nid('NL'),ts:Date.now(),cat,title,body,go:goId||'',src:'App'});d.notes=d.notes.slice(0,30);L2set(d);}
@@ -940,25 +940,25 @@ function authLog(ev,ok,phone){const L=busGet(B2.auth)||[];L.unshift({id:nid('LG'
 const banned=p=>!!(st2().ban||{})[p];
 function lgNew(){return {mode:'otp',step:'phone',flow:'login',phone:'',pw:'',code:'',sent:'',err:'',tries:0,np1:'',np2:''};}
 SC.login=()=>{const G=V.lg||(V.lg=lgNew()),L=L2();
-  if(L.login&&G.step==='phone')return hd('帳號登入','B0')+blk('已登入',`<div class="pad"><div class="ccard"><b>✅ 已登入</b><div style="font-size:13px;color:#555;margin-top:6px">ME.name・{maskPh(L.login.phone)}<br>登入時間 ${fmtT(L.login.ts)}・iPhone 15</div></div>
+  if(L.login&&G.step==='phone')return hd('帳號登入','B0')+blk('已登入',`<div class="pad"><div class="ccard"><b>✅ 已登入</b><div style="font-size:13px;color:#555;margin-top:6px">${ME.name}・${maskPh(L.login.phone)}<br>登入時間 ${fmtT(L.login.ts)}・iPhone 15</div></div>
     ${banned(L.login.phone)?'<div class="err" style="margin-top:10px">⚠ 此帳號已被平台停權，請聯絡客服</div>':''}
     <button class="mbtn ghost" style="width:100%;margin-top:14px" data-x2="lg|logout">登出</button></div>`)+adminTag();
-  const top=`<div class="thcol" style="padding:22px 18px 18px"><b style="font-size:20px">G.flow==='forgot'?'忘記密碼':'登入GOGOSELL'</b><divstyle="font-size:12.5px;opacity:.9;margin-top:4px">{G.flow==='forgot'?'用手機簡訊驗證後重設密碼':'手機號碼＋簡訊驗證碼，免記密碼'}</div></div>`;
+  const top=`<div class="thcol" style="padding:22px 18px 18px"><b style="font-size:20px">${G.flow==='forgot'?'忘記密碼':'登入 GOGOSELL'}</b><div style="font-size:12.5px;opacity:.9;margin-top:4px">${G.flow==='forgot'?'用手機簡訊驗證後重設密碼':'手機號碼＋簡訊驗證碼，免記密碼'}</div></div>`;
   const err=G.err?`<div class="err">${esc(G.err)}</div>`:'';
   if(G.step==='phone')return top+blk('登入表單',`<div class="pad">
     ${G.flow==='login'?`<div style="display:flex;gap:6px;margin-bottom:6px"><span class="chip ${G.mode==='otp'?'on':''}" data-x2="lg|mode|otp">簡訊驗證碼</span><span class="chip ${G.mode==='pw'?'on':''}" data-x2="lg|mode|pw">密碼登入</span></div>`:''}
     <div class="lbl">手機號碼</div><input class="inp" id="lgPhone" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" value="${esc(G.phone)}">
     ${G.mode==='pw'&&G.flow==='login'?`<div class="lbl">密碼</div><input class="inp" id="lgPw" type="password" placeholder="至少 6 碼" value="${esc(G.pw)}">`:''}${err}
-    <button class="mbtn" style="width:100%;margin-top:18px" data-x2="lg|G.mode==='pw'&&G.flow==='login'?'pwlogin':'send'">{G.mode==='pw'&&G.flow==='login'?'登入':'取得驗證碼'}</button>
-    <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px"><a style="color:var(--th);cursor:pointer" data-x2="lg|G.flow==='forgot'?'back':'forgot'">{G.flow==='forgot'?'← 回登入':'忘記密碼？'}</a><a style="color:var(--th);cursor:pointer" data-goto="D2">還沒有帳號？註冊</a></div>
+    <button class="mbtn" style="width:100%;margin-top:18px" data-x2="lg|${G.mode==='pw'&&G.flow==='login'?'pwlogin':'send'}">${G.mode==='pw'&&G.flow==='login'?'登入':'取得驗證碼'}</button>
+    <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px"><a style="color:var(--th);cursor:pointer" data-x2="lg|${G.flow==='forgot'?'back':'forgot'}">${G.flow==='forgot'?'← 回登入':'忘記密碼？'}</a><a style="color:var(--th);cursor:pointer" data-goto="D2">還沒有帳號？註冊</a></div>
     <div style="font-size:11px;color:#aaa;margin-top:16px">🧪 測試：輸入 0912345678；在後台「會員資料模組 › 登入與驗證」停權後再登入試試</div></div>`)+adminTag();
   if(G.step==='code')return top+blk('驗證碼',`<div class="pad"><div style="font-size:13px;color:#555">已傳送 6 位數驗證碼到 <b>${maskPh(G.phone)}</b></div>
     <div class="sms">💬 簡訊｜【GOGOSELL】驗證碼 <b>${G.sent}</b>，10 分鐘內有效，請勿告訴他人。</div>
-    <input class="inp otp" id="lgCode" inputmode="numeric" maxlength="6" placeholder="••••••" value="esc(G.code)">{err}
+    <input class="inp otp" id="lgCode" inputmode="numeric" maxlength="6" placeholder="••••••" value="${esc(G.code)}">${err}
     <button class="mbtn" style="width:100%;margin-top:16px" data-x2="lg|verify" ${G.tries>=3?'disabled':''}>確認</button>
     <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px"><a style="color:var(--th);cursor:pointer" data-x2="lg|back">← 換手機號碼</a><a style="color:var(--th);cursor:pointer" data-x2="lg|send">重新傳送</a></div></div>`);
   if(G.step==='reset')return top+blk('設定新密碼',`<div class="pad"><div class="lbl">新密碼</div><input class="inp" id="lgNp1" type="password" placeholder="至少 8 碼，含英文與數字" value="${esc(G.np1)}">
-    <div class="lbl">再輸入一次</div><input class="inp" id="lgNp2" type="password" value="esc(G.np2)">{err}
+    <div class="lbl">再輸入一次</div><input class="inp" id="lgNp2" type="password" value="${esc(G.np2)}">${err}
     <button class="mbtn" style="width:100%;margin-top:18px" data-x2="lg|reset">完成</button></div>`);
   return top;};
 function lgAct(a,v){const G=V.lg;G.err='';
@@ -983,24 +983,24 @@ function chatFlag(conv,m,dir){const p=PRODS[conv.pi],L=busGet(B2.chat)||[];
   L.unshift({id:m.mid,ts:m.ts,conv:conv.id,dir,from:dir==='out'?ME.name:conv.seller,fr:dir==='out'?'買家':'賣家',to:dir==='out'?conv.seller:ME.name,tr:dir==='out'?'賣家':'買家',p:p.b+' '+p.t.slice(0,14),amt:p.p,k:p.k==='img:main'?'bag':p.k,c:p.c,msg:m.raw,hits:m.hits});busSet(B2.chat,L.slice(0,40));}
 const chatSt=m=>m.mid?((st2().chat||{})[m.mid]||{}).st:null;
 function openChat(seller,pi){const d=L2();let c=d.chats.find(x=>x.seller===seller);if(!c){c={id:nid('CH'),seller,pi:pi??0,msgs:[]};d.chats.unshift(c);L2set(d);}V.chatNext=c.id;go('B11');}
-SC.chat=()=>{const d=L2();if(!V.chat)return hd('聊聊','B0')+blk('對話列表',d.chats.map(c=>{const m=c.msgs[c.msgs.length-1],p=PRODS[c.pi];return `<div class="list" style="cursor:pointer" data-x2="ch|open|c.id"><spanclass="oth"style="width:48px;height:48px">{thumb(p.k,p.c,38)}</span><div style="flex:1;min-width:0"><b>esc(c.seller)</b><divstyle="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{m?(m.flag?(chatSt(m)==='pass'?esc(m.raw):m.f==='me'?(chatSt(m)==='warn'?'⛔ 訊息已被屏蔽':'⏳ 訊息審核中'):'⚠ 已屏蔽一則導外訊息'):m.f==='img'?'[照片]':esc(m.raw||m.x)):'開始聊聊吧'}</div></div><span style="font-size:11px;color:#aaa">${m?fmtT(m.ts):''}</span></div>`;}).join('')||emptyBox('還沒有聊聊'))+adminTag();
+SC.chat=()=>{const d=L2();if(!V.chat)return hd('聊聊','B0')+blk('對話列表',d.chats.map(c=>{const m=c.msgs[c.msgs.length-1],p=PRODS[c.pi];return `<div class="list" style="cursor:pointer" data-x2="ch|open|${c.id}"><span class="oth" style="width:48px;height:48px">${thumb(p.k,p.c,38)}</span><div style="flex:1;min-width:0"><b>${esc(c.seller)}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m?(m.flag?(chatSt(m)==='pass'?esc(m.raw):m.f==='me'?(chatSt(m)==='warn'?'⛔ 訊息已被屏蔽':'⏳ 訊息審核中'):'⚠ 已屏蔽一則導外訊息'):m.f==='img'?'[照片]':esc(m.raw||m.x)):'開始聊聊吧'}</div></div><span style="font-size:11px;color:#aaa">${m?fmtT(m.ts):''}</span></div>`;}).join('')||emptyBox('還沒有聊聊'))+adminTag();
   const c=d.chats.find(x=>x.id===V.chat),p=PRODS[c.pi];
   return `<div class="hd"><button class="bk" data-x2="ch|list">←</button><span class="t" style="margin:0;line-height:1.25">${esc(c.seller)}<small style="display:block;font-size:10.5px;font-weight:400;color:#888">賣家・通常 1 小時內回覆</small></span><span style="width:28px"></span></div>`+
-  `<div class="cord" data-prod="c.pi"style="cursor:pointer"><spanclass="oth"style="width:44px;height:44px">{thumb(p.k,p.c,36)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">p.b</b><spanstyle="font-size:12px;color:#555">{money(p.p)}</span><div style="font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.t)}</div></div>›</div>`+
+  `<div class="cord" data-prod="${c.pi}" style="cursor:pointer"><span class="oth" style="width:44px;height:44px">${thumb(p.k,p.c,36)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">${p.b}</b> <span style="font-size:12px;color:#555">${money(p.p)}</span><div style="font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.t)}</div></div>›</div>`+
   `<div class="safebar">🛡 請勿交換 LINE、電話或匯款帳號。私下交易沒有鑑定、託管與退款保障</div>`+
-  `<div class="cmsgs">c.msgs.map(chMsg).join(''){V.chTyping?`<div class="cm"><span class="cav" style="background:#8B6FB6">${c.seller[0]}</span><div class="bb typing"><i></i><i></i><i></i></div></div>`:''}</div>`+
+  `<div class="cmsgs">${c.msgs.map(chMsg).join('')}${V.chTyping?`<div class="cm"><span class="cav" style="background:#8B6FB6">${c.seller[0]}</span><div class="bb typing"><i></i><i></i><i></i></div></div>`:''}</div>`+
   `<div class="cbar"><div class="cquick">${['還在嗎？','可以看更多細節照嗎？','可以算便宜一點嗎？'].map(q=>`<button class="chip" data-x2="ch|q|${q}">${q}</button>`).join('')}<button class="chip" style="border-style:dashed" data-x2="ch|sim">🧪 模擬賣家傳 LINE</button></div>
    <div class="cin"><button class="cx2" data-x2="ch|img" title="傳照片">📷</button><input id="chIn" placeholder="輸入訊息…" value="${esc(V.chIn||'')}"><button class="mbtn" style="flex:0;padding:0 14px;height:38px;white-space:nowrap" data-x2="ch|send">送出</button></div></div>`;};
 function chMsg(m){const c=L2().chats.find(x=>x.id===V.chat),s=chatSt(m),t=`<time>${csNow(m.ts)}</time>`;
   if(m.f==='sys')return `<div class="csys">${m.x}</div>`;
-  if(m.f==='img')return `<div class="cm m.me?'me':''">{m.me?'':`<span class="cav" style="background:#8B6FB6">${c.seller[0]}</span>`}<div class="bb" style="padding:4px;background:#F2F1EE">${thumb(PRODS[c.pi].k,PRODS[c.pi].c,110)}</div>${t}</div>`;
-  if(m.f==='me'){if(!m.flag)return `<div class="cm me"><div class="bb">esc(m.x)</div>{t}</div>`;
+  if(m.f==='img')return `<div class="cm ${m.me?'me':''}">${m.me?'':`<span class="cav" style="background:#8B6FB6">${c.seller[0]}</span>`}<div class="bb" style="padding:4px;background:#F2F1EE">${thumb(PRODS[c.pi].k,PRODS[c.pi].c,110)}</div>${t}</div>`;
+  if(m.f==='me'){if(!m.flag)return `<div class="cm me"><div class="bb">${esc(m.x)}</div>${t}</div>`;
     const ok=s==='pass',bad=s==='warn';
-    return `<div class="cm me"><div class="bb" style="ok?'':'background:#F3F4F6;color:#555'">{esc(m.raw)}<small class="ccite" style="color:bad?'#B42318':ok?'#15803D':'#B45309'">{bad?'⛔ 已被平台屏蔽，對方看不到；再犯將禁言':ok?'✓ 平台審核通過，已送出':'⏳ 含聯絡方式或私下交易字眼，平台審核中，對方暫時看不到'}</small></div>${t}</div>`;}
+    return `<div class="cm me"><div class="bb" style="${ok?'':'background:#F3F4F6;color:#555'}">${esc(m.raw)}<small class="ccite" style="color:${bad?'#B42318':ok?'#15803D':'#B45309'}">${bad?'⛔ 已被平台屏蔽，對方看不到；再犯將禁言':ok?'✓ 平台審核通過，已送出':'⏳ 含聯絡方式或私下交易字眼，平台審核中，對方暫時看不到'}</small></div>${t}</div>`;}
   const av=`<span class="cav" style="background:#8B6FB6">${c.seller[0]}</span>`;
-  if(!m.flag)return `<div class="cm">av<div><spanclass="cwho">{esc(c.seller)}</span><div class="bb">esc(m.x)</div></div>{t}</div>`;
-  if(s==='pass')return `<div class="cm">av<div><spanclass="cwho">{esc(c.seller)}</span><div class="bb">esc(m.raw)<smallclass="ccite">平台已確認無害</small></div></div>{t}</div>`;
-  return `<div class="cm">av<div><spanclass="cwho">{esc(c.seller)}</span><div class="bb" style="background:#FEF3F2;border:1px solid #FECDCA;color:#B42318">⚠ 此訊息含私下交易資訊，已被平台屏蔽s==='warn'?'<smallclass="ccite"style="color:#B42318">平台已警告該賣家</small>':'<smallclass="ccite">平台審核中，請不要加對方LINE或匯款</small>'</div></div>{t}</div>`;}
+  if(!m.flag)return `<div class="cm">${av}<div><span class="cwho">${esc(c.seller)}</span><div class="bb">${esc(m.x)}</div></div>${t}</div>`;
+  if(s==='pass')return `<div class="cm">${av}<div><span class="cwho">${esc(c.seller)}</span><div class="bb">${esc(m.raw)}<small class="ccite">平台已確認無害</small></div></div>${t}</div>`;
+  return `<div class="cm">${av}<div><span class="cwho">${esc(c.seller)}</span><div class="bb" style="background:#FEF3F2;border:1px solid #FECDCA;color:#B42318">⚠ 此訊息含私下交易資訊，已被平台屏蔽${s==='warn'?'<small class="ccite" style="color:#B42318">平台已警告該賣家</small>':'<small class="ccite">平台審核中，請不要加對方 LINE 或匯款</small>'}</div></div>${t}</div>`;}
 const SELLER_RE=[[/還在|有貨|現貨/,'在的！今天下單明天可以寄出喔'],[/便宜|算|折|價/,'可以直接在商品頁按「議價」出價，我 24 小時內回覆 🙏'],[/細節|照片|實拍/,'__img'],[/保卡|證書|鑑定/,'有附原廠保卡，也可以選放心買由平台鑑定']];
 function chSend(raw,kind){const d=L2(),c=d.chats.find(x=>x.id===V.chat),t=String(raw||'').trim();if(!t&&kind!=='img')return;
   const ts=Date.now();if(kind==='img'){c.msgs.push({f:'img',me:true,ts});L2set(d);V.chIn='';draw();$('#scr').scrollTop=1e5;return;}
@@ -1020,8 +1020,8 @@ const NOTE_SEED=[{id:'NS-1',ts:Date.now()-3600e3,cat:'訂單',title:'你的 ROLE
 function notes(){const d=L2();return [...(busGet(B2.notify)||[]).map(n=>Object.assign({adm:true},n)),...d.notes,...NOTE_SEED].sort((a,b)=>b.ts-a.ts);}
 const unread=()=>{const r=L2().read;return notes().filter(n=>!r[n.id]).length;};
 SC.notify=()=>{const r=L2().read,cat=V.ntCat||'全部',L=notes().filter(n=>cat==='全部'||n.cat===cat);
-  return hd('通知','B0')+blk('分類',`<div style="display:flex;gap:6px;padding:10px 14px;align-items:center">${['全部','訂單','活動','系統','客服'].map(c=>`<span class="chip c===cat?'on':''"data-x2="nt|cat|{c}">${c}</span>`).join('')}<a style="margin-left:auto;font-size:12px;color:var(--th);cursor:pointer;white-space:nowrap" data-x2="nt|all">全部已讀</a></div>`)+
-  blk('通知列表',L.map(n=>`<div class="nt r[n.id]?'':'new'"data-x2="nt|open|{n.id}"><span class="ntic">訂單:'📦',活動:'🎉',系統:'🔐',客服:'💬'[n.cat]||'🔔'</span><divstyle="flex:1;min-width:0"><b>{esc(n.title)}</b><div class="ntb">esc(n.body||'')</div><divclass="ntm">{fmtT(n.ts)}${n.adm?`・${n.src==='人工'?'平台公告':'平台通知'}`:''}</div></div></div>`).join('')||emptyBox('沒有通知'))+adminTag();};
+  return hd('通知','B0')+blk('分類',`<div style="display:flex;gap:6px;padding:10px 14px;align-items:center">${['全部','訂單','活動','系統','客服'].map(c=>`<span class="chip ${c===cat?'on':''}" data-x2="nt|cat|${c}">${c}</span>`).join('')}<a style="margin-left:auto;font-size:12px;color:var(--th);cursor:pointer;white-space:nowrap" data-x2="nt|all">全部已讀</a></div>`)+
+  blk('通知列表',L.map(n=>`<div class="nt ${r[n.id]?'':'new'}" data-x2="nt|open|${n.id}"><span class="ntic">${{訂單:'📦',活動:'🎉',系統:'🔐',客服:'💬'}[n.cat]||'🔔'}</span><div style="flex:1;min-width:0"><b>${esc(n.title)}</b><div class="ntb">${esc(n.body||'')}</div><div class="ntm">${fmtT(n.ts)}${n.adm?`・${n.src==='人工'?'平台公告':'平台通知'}`:''}</div></div></div>`).join('')||emptyBox('沒有通知'))+adminTag();};
 function ntAct(a,v){const d=L2();if(a==='cat'){V.ntCat=v;return draw();}
   if(a==='all'){notes().forEach(n=>d.read[n.id]=Date.now());L2set(d);return draw();}
   if(a==='open'){const n=notes().find(x=>x.id===v);d.read[v]=Date.now();L2set(d);if(n&&n.go&&SCREENS.some(s=>s.id===n.go)&&n.go!=='B12')go(n.go);else draw();}}
@@ -1033,11 +1033,11 @@ const rvSt=r=>((st2().review||{})[r.id])||{st:r.flag?'待審核':'已公開'};
 function openReview(o){V.rvNext={o,stars:0,tags:new Set(),text:'',photos:0,err:''};go('B13');}
 SC.review=()=>{const R=V.rv;
   if(!R){const L=rvList(),o=OB['已完成'][0],done=L.some(x=>x.t===o.t);
-    return hd('我的評價','B0')+(done?'':blk('待評價',`<div class="rowh">待評價</div><div class="list"><span class="oth" style="width:48px;height:48px">thumb(o.k,o.c,38)</span><divstyle="flex:1;min-width:0"><b>{o.b}</b><div style="font-size:12px;color:#666">esc(o.t)・{esc(o.who)}</div></div><button class="mbtn" style="flex:0;padding:0 12px;height:32px;font-size:12.5px" data-x2="rv|new">去評價</button></div>`))+
-    blk('已評價',`<div class="rowh" style="border-top:8px solid #f3f4f6">已評價</div>${L.map(r=>{const s=rvSt(r);return `<div class="pad" style="border-bottom:1px solid #f2f2f2"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">${r.b} ${esc(r.t.slice(0,14))}</b><span class="rvst s.st==='已公開'?'g':s.st==='已隱藏'?'r':'a'">{s.st==='待審核'?'審核中':s.st}</span></div><div class="stars sm">'★'.repeat(r.stars){'☆'.repeat(5-r.stars)}</div><div style="font-size:13px;color:#444">esc(r.text||'（沒有文字）')</div>{r.tags.length?`<div style="margin-top:4px">${r.tags.map(t=>`<span class="chip" style="height:24px;line-height:22px;font-size:11px">${t}</span>`).join('')}</div>`:''}${s.st==='已隱藏'?`<div class="err">平台已隱藏：${esc(s.why||'違反評價規範')}</div>`:''}<div class="ntm">${fmtT(r.ts)}・給 ${esc(r.seller)}</div></div>`;}).join('')||emptyBox('還沒有評價')}`)+adminTag();}
-  const o=R.o;return hd('評價賣家','B13')+blk('商品',`<div class="list"><span class="oth" style="width:52px;height:52px">thumb(o.k,o.c,40)</span><divstyle="flex:1;min-width:0"><b>{o.b}</b><div style="font-size:12px;color:#666">${esc(o.t)}</div><div style="font-size:12px;color:#999">賣家 ${esc(o.who)}</div></div></div>`)+
+    return hd('我的評價','B0')+(done?'':blk('待評價',`<div class="rowh">待評價</div><div class="list"><span class="oth" style="width:48px;height:48px">${thumb(o.k,o.c,38)}</span><div style="flex:1;min-width:0"><b>${o.b}</b><div style="font-size:12px;color:#666">${esc(o.t)}・${esc(o.who)}</div></div><button class="mbtn" style="flex:0;padding:0 12px;height:32px;font-size:12.5px" data-x2="rv|new">去評價</button></div>`))+
+    blk('已評價',`<div class="rowh" style="border-top:8px solid #f3f4f6">已評價</div>${L.map(r=>{const s=rvSt(r);return `<div class="pad" style="border-bottom:1px solid #f2f2f2"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">${r.b} ${esc(r.t.slice(0,14))}</b><span class="rvst ${s.st==='已公開'?'g':s.st==='已隱藏'?'r':'a'}">${s.st==='待審核'?'審核中':s.st}</span></div><div class="stars sm">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><div style="font-size:13px;color:#444">${esc(r.text||'（沒有文字）')}</div>${r.tags.length?`<div style="margin-top:4px">${r.tags.map(t=>`<span class="chip" style="height:24px;line-height:22px;font-size:11px">${t}</span>`).join('')}</div>`:''}${s.st==='已隱藏'?`<div class="err">平台已隱藏：${esc(s.why||'違反評價規範')}</div>`:''}<div class="ntm">${fmtT(r.ts)}・給 ${esc(r.seller)}</div></div>`;}).join('')||emptyBox('還沒有評價')}`)+adminTag();}
+  const o=R.o;return hd('評價賣家','B13')+blk('商品',`<div class="list"><span class="oth" style="width:52px;height:52px">${thumb(o.k,o.c,40)}</span><div style="flex:1;min-width:0"><b>${o.b}</b><div style="font-size:12px;color:#666">${esc(o.t)}</div><div style="font-size:12px;color:#999">賣家 ${esc(o.who)}</div></div></div>`)+
   blk('評分',`<div class="pad" style="text-align:center;border-top:8px solid #f3f4f6"><div style="font-size:13px;color:#555">整體滿意度</div><div class="stars">${[1,2,3,4,5].map(n=>`<span data-x2="rv|star|${n}" class="${n<=R.stars?'on':''}">★</span>`).join('')}</div><div style="font-size:12px;color:#888;height:16px">${['','很不滿意','不滿意','普通','滿意','非常滿意'][R.stars]}</div></div>`)+
-  blk('標籤與文字',`<div class="pad" style="padding-top:0">${RV_TAGS.map(t=>`<span class="chip R.tags.has(t)?'on':''"data-x2="rv|tag|{t}">${t}</span>`).join('')}
+  blk('標籤與文字',`<div class="pad" style="padding-top:0">${RV_TAGS.map(t=>`<span class="chip ${R.tags.has(t)?'on':''}" data-x2="rv|tag|${t}">${t}</span>`).join('')}
    <textarea class="inp" id="rvText" style="height:90px;padding:10px;margin-top:10px;resize:none" placeholder="分享商品狀況、出貨與包裝（選填，最多 300 字）" maxlength="300">${esc(R.text)}</textarea>
    <div style="display:flex;gap:8px;margin-top:10px">${Array.from({length:R.photos},()=>`<span class="oth" style="width:60px;height:60px">${thumb(o.k,o.c,44)}</span>`).join('')}${R.photos<3?`<button class="addph" data-x2="rv|photo">＋<br>照片</button>`:''}</div>
    ${R.err?`<div class="err">${R.err}</div>`:''}<div style="font-size:11px;color:#aaa;margin-top:10px">評價會公開在賣家頁；含人身攻擊、導外或與交易無關的內容會被平台隱藏</div>
@@ -1047,7 +1047,7 @@ function rvAct(a,v){const R=V.rv;
   if(a==='star'){R.stars=+v;R.err='';return draw();}if(a==='tag'){R.tags.has(v)?R.tags.delete(v):R.tags.add(v);return draw();}if(a==='photo'){R.photos++;return draw();}
   if(a==='submit'){if(!R.stars){R.err='請先選星星';return draw();}const o=R.o,low=R.stars<=2,bad=/爛|假貨|騙|垃圾|幹|白癡|LINE|加我/.test(R.text);
     const rec={id:nid('RV'),ts:Date.now(),ord:o.no||odNo('b','已完成',0),b:o.b,t:o.t,k:o.k,c:o.c,seller:o.who,buyer:ME.name,stars:R.stars,tags:[...R.tags],text:R.text,photos:R.photos,flag:low?'低分評價需確認':bad?'疑似不當用語':''};
-    const L=rvList();L.unshift(rec);busSet(B2.review,L.slice(0,30));addNote('訂單',rec.flag?'評價已送出，平台確認中':'評價已公開',`${o.b} o.t.slice(0,12)・{R.stars} 顆星`,'B13');V.rv=null;draw();$('#scr').scrollTop=0;ptoast('謝謝你的評價！');}}
+    const L=rvList();L.unshift(rec);busSet(B2.review,L.slice(0,30));addNote('訂單',rec.flag?'評價已送出，平台確認中':'評價已公開',`${o.b} ${o.t.slice(0,12)}・${R.stars} 顆星`,'B13');V.rv=null;draw();$('#scr').scrollTop=0;ptoast('謝謝你的評價！');}}
 
 /* ---------- 5. 退貨申請（B14）---------- */
 const RT_WHY=['與描述不符','疑似非正品','商品有瑕疵','寄錯商品','缺少配件'];
@@ -1058,16 +1058,16 @@ function openReturn(o){V.rtNext={o:o||null,why:'',text:'',photos:0,err:''};go('B
 SC.ret=()=>{const R=V.rt;
   if(!R){const L=rtList();return hd('退貨／退款','B0')+blk('說明',`<div class="pad"><div class="ccard"><b>48 小時驗收期內可申請</b><div style="font-size:12px;color:#666;margin-top:4px">簽收後 48 小時內，商品與描述不符、疑似非正品或有瑕疵都可以申請。防偽扣剪斷視同驗收完成。</div><button class="mbtn" style="width:100%;margin-top:10px;height:40px" data-x2="rt|new">申請退貨</button></div></div>`)+
     blk('申請紀錄',`<div class="rowh" style="border-top:8px solid #f3f4f6">申請紀錄</div>${L.map(rtCard).join('')||emptyBox('沒有退貨申請')}`)+adminTag();}
-  if(!R.o)return hd('選擇要退貨的訂單','B14')+blk('訂單',rtElig().map((o,i)=>`<div class="list" style="cursor:pointer" data-x2="rt|pick|i"><spanclass="oth"style="width:52px;height:52px">{thumb(o.k,o.c,40)}</span><div style="flex:1;min-width:0"><b>o.b</b><divstyle="font-size:12px;color:#666">{esc(o.t)}</div><div style="font-size:11px;color:#999">o.no・{o.st}</div></div>›</div>`).join(''));
-  const o=R.o;return hd('申請退貨','B14')+blk('商品',`<div class="list"><span class="oth" style="width:52px;height:52px">thumb(o.k,o.c,40)</span><divstyle="flex:1;min-width:0"><b>{o.b}</b><div style="font-size:12px;color:#666">esc(o.t)</div><divstyle="font-size:11px;color:#999">{o.no}</div></div></div>`)+
-  blk('原因',`<div class="pad" style="border-top:8px solid #f3f4f6"><div class="lbl" style="margin-top:0">退貨原因（必選）</div>${RT_WHY.map(w=>`<span class="chip R.why===w?'on':''"data-x2="rt|why|{w}">${w}</span>`).join('')}
+  if(!R.o)return hd('選擇要退貨的訂單','B14')+blk('訂單',rtElig().map((o,i)=>`<div class="list" style="cursor:pointer" data-x2="rt|pick|${i}"><span class="oth" style="width:52px;height:52px">${thumb(o.k,o.c,40)}</span><div style="flex:1;min-width:0"><b>${o.b}</b><div style="font-size:12px;color:#666">${esc(o.t)}</div><div style="font-size:11px;color:#999">${o.no}・${o.st}</div></div>›</div>`).join(''));
+  const o=R.o;return hd('申請退貨','B14')+blk('商品',`<div class="list"><span class="oth" style="width:52px;height:52px">${thumb(o.k,o.c,40)}</span><div style="flex:1;min-width:0"><b>${o.b}</b><div style="font-size:12px;color:#666">${esc(o.t)}</div><div style="font-size:11px;color:#999">${o.no}</div></div></div>`)+
+  blk('原因',`<div class="pad" style="border-top:8px solid #f3f4f6"><div class="lbl" style="margin-top:0">退貨原因（必選）</div>${RT_WHY.map(w=>`<span class="chip ${R.why===w?'on':''}" data-x2="rt|why|${w}">${w}</span>`).join('')}
    <div class="lbl">說明</div><textarea class="inp" id="rtText" style="height:80px;padding:10px;resize:none" placeholder="例如：左下角有刮痕，商品頁沒有寫">${esc(R.text)}</textarea>
    <div class="lbl">照片（至少 1 張，請拍瑕疵處與防偽扣）</div><div style="display:flex;gap:8px">${Array.from({length:R.photos},()=>`<span class="oth" style="width:60px;height:60px">${thumb(o.k,o.c,44)}</span>`).join('')}${R.photos<4?`<button class="addph" data-x2="rt|photo">＋<br>照片</button>`:''}</div>
    <div class="ccard" style="margin-top:14px;display:flex;justify-content:space-between"><span>退款金額（原付款方式退回）</span><b>${money(o.p)}</b></div>
    ${R.err?`<div class="err">${R.err}</div>`:''}<button class="mbtn" style="width:100%;margin-top:14px" data-x2="rt|submit">送出申請</button></div>`);};
 function rtCard(r){const s=rtState(r),steps=['申請送出','平台審核','寄回商品','平台收回檢查','退款完成'],pos={待審核:1,待買家寄回:2,待收回檢查:3,退款完成:5,已駁回:1}[s.st]??1;
-  return `<div class="pad" style="border-bottom:1px solid #f0f0f0"><div style="display:flex;gap:10px"><span class="oth" style="width:48px;height:48px">thumb(r.k,r.c,38)</span><divstyle="flex:1;min-width:0"><bstyle="font-size:13px">{r.b} esc(r.t.slice(0,14))</b><divstyle="font-size:11px;color:#999">{r.id}・${r.why}</div></div><span class="rvst s.st==='退款完成'?'g':s.st==='已駁回'?'r':'a'">{s.st}</span></div>
-   <div class="steps5">${steps.map((x,i)=>`<div class="${s.st==='已駁回'&&i===1?'bad':i<pos?'on':''}"><i>s.st==='已駁回'&&i===1?'✕':i<pos?'✓':i+1</i>{x}</div>`).join('')}</div>
+  return `<div class="pad" style="border-bottom:1px solid #f0f0f0"><div style="display:flex;gap:10px"><span class="oth" style="width:48px;height:48px">${thumb(r.k,r.c,38)}</span><div style="flex:1;min-width:0"><b style="font-size:13px">${r.b} ${esc(r.t.slice(0,14))}</b><div style="font-size:11px;color:#999">${r.id}・${r.why}</div></div><span class="rvst ${s.st==='退款完成'?'g':s.st==='已駁回'?'r':'a'}">${s.st}</span></div>
+   <div class="steps5">${steps.map((x,i)=>`<div class="${s.st==='已駁回'&&i===1?'bad':i<pos?'on':''}"><i>${s.st==='已駁回'&&i===1?'✕':i<pos?'✓':i+1}</i>${x}</div>`).join('')}</div>
    ${s.st==='已駁回'?`<div class="err">駁回原因：${esc(s.why||'—')}。有疑問可聯絡客服申請仲裁</div>`:''}
    ${s.st==='待買家寄回'?`<div class="ccard" style="margin-top:8px"><b style="font-size:13px">請在 7 天內寄回</b><div style="font-size:12px;color:#666;margin:4px 0 8px">寄到：GOGOSELL 鑑定中心（台中市西屯區）・運費由平台負擔</div><div style="display:flex;gap:6px"><input class="inp" id="rtTrk" style="height:36px" placeholder="輸入寄回物流單號" value="${esc(V.rtTrk||'')}"><button class="mbtn" style="flex:0;padding:0 12px;height:36px;white-space:nowrap" data-x2="rt|trk|${r.id}">送出</button></div></div>`:''}
    ${s.st==='待收回檢查'?`<div style="font-size:12px;color:#666;margin-top:6px">寄回單號 ${esc(r.trk)}・平台收到後 1–2 個工作天檢查</div>`:''}
@@ -1078,7 +1078,7 @@ function rtAct(a,v){const R=V.rt;
   if(a==='why'){R.why=v;R.err='';return draw();}if(a==='photo'){R.photos++;R.err='';return draw();}
   if(a==='submit'){if(!R.why){R.err='請選退貨原因';return draw();}if(!R.photos){R.err='請至少上傳 1 張照片';return draw();}const o=R.o;
     const rec={id:nid('RT'),ts:Date.now(),ord:o.no,b:o.b,t:o.t,k:o.k,c:o.c,p:o.p,seller:o.who,buyer:ME.name,why:R.why,text:R.text,photos:R.photos,trk:''};
-    const L=rtList();L.unshift(rec);busSet(B2.ret,L.slice(0,30));addNote('訂單','退貨申請已送出',`${o.b} o.t.slice(0,12)・平台24小時內審核`,'B14');V.rt=null;draw();('#scr').scrollTop=0;return ptoast('已送出，平台 24 小時內審核');}
+    const L=rtList();L.unshift(rec);busSet(B2.ret,L.slice(0,30));addNote('訂單','退貨申請已送出',`${o.b} ${o.t.slice(0,12)}・平台 24 小時內審核`,'B14');V.rt=null;draw();$('#scr').scrollTop=0;return ptoast('已送出，平台 24 小時內審核');}
   if(a==='trk'){const t=String(V.rtTrk||'').trim();if(t.length<6)return ptoast('請輸入正確的物流單號');const L=rtList(),r=L.find(x=>x.id===v);r.trk=t;busSet(B2.ret,L);V.rtTrk='';draw();ptoast('已送出寄回單號');}}
 
 /* ---------- 6. 實名認證＋收款（C8，賣家）---------- */
@@ -1087,21 +1087,21 @@ function kyState(){const r=kyRec();if(!r)return null;const s=st2().kyc;return s&
 const kyNew=()=>({front:false,back:false,selfie:false,name:'',idno:'',bank:'812 台新銀行',acct:'',holder:'',err:''});
 SC.kyc=()=>{const s=kyState(),r=kyRec();
   if(s&&!V.kyRedo){const ok=s.st==='已通過';
-    return hd('實名認證與收款','C0')+blk('認證狀態',`<div class="pad"><div class="ccard" style="border-color:ok?'#ABEFC6':s.st==='待審核'?'#FEDF89':'#FECDCA'"><b>{ok?'✅ 實名認證通過・收款已開通':s.st==='待審核'?'⏳ 審核中（通常 1 個工作天）':'⚠ 需要補件'}</b>
-      <div style="font-size:12.5px;color:#555;margin-top:6px;line-height:1.8">姓名 ${esc(r.name)}・身分證 ${r.idm}<br>收款帳戶 esc(r.bank)•••{r.tail}（戶名 ${esc(r.holder)}）<br>送出時間 ${fmtT(r.ts)}・編號 ${r.id}</div>
+    return hd('實名認證與收款','C0')+blk('認證狀態',`<div class="pad"><div class="ccard" style="border-color:${ok?'#ABEFC6':s.st==='待審核'?'#FEDF89':'#FECDCA'}"><b>${ok?'✅ 實名認證通過・收款已開通':s.st==='待審核'?'⏳ 審核中（通常 1 個工作天）':'⚠ 需要補件'}</b>
+      <div style="font-size:12.5px;color:#555;margin-top:6px;line-height:1.8">姓名 ${esc(r.name)}・身分證 ${r.idm}<br>收款帳戶 ${esc(r.bank)} •••${r.tail}（戶名 ${esc(r.holder)}）<br>送出時間 ${fmtT(r.ts)}・編號 ${r.id}</div>
       ${s.st==='補件／退回'?`<div class="err">退回原因：${esc(s.why||'—')}</div><button class="mbtn" style="width:100%;margin-top:10px;height:40px" data-x2="ky|redo">重新送件</button>`:''}</div></div>`)+
-      (ok?blk('收款',`<div class="rowh" style="border-top:8px solid #f3f4f6">收款</div><div class="pad" style="padding-top:0"><div class="paybox"><div><span>可提領</span><b>money(37800)</b></div><div><span>撥款處理中</span><b>{money(37800)}</b></div><div><span>本月已撥款</span><b>${money(28620)}</b></div></div>
-        <div class="lbl">撥款紀錄</div>${[['11/29','GUCCI GG Marmont 鏈帶包',28620,'已撥款'],['12/02','LOUIS VUITTON Neverfull MM',37800,'撥款處理中']].map(x=>`<div class="list" style="padding:8px 0"><div style="flex:1"><b style="font-size:13px">${x[1]}</b><div style="font-size:11px;color:#999">x[0]・扣平台費、金流2%、鑑定費</div></div><divstyle="text-align:right"><b>{money(x[2])}</b><div class="rvst x[3]==='已撥款'?'g':'a'"style="display:inline-block;margin-top:2px">{x[3]}</div></div></div>`).join('')}
-        <button class="mbtn ghost" style="width:100%;margin-top:12px" data-x2="ky|withdraw">提領到 esc(r.bank)•••{r.tail}</button></div>`):blk('收款',`<div class="pad"><div style="font-size:12.5px;color:#888">實名認證通過後才能收款與提領</div></div>`))+adminTag();}
-  const K=V.ky||(V.ky=kyNew()),shot=(k,label)=>`<button class="kshot K[k]?'on':''"data-x2="ky|shot|{k}">K[k]?'✓已拍攝':'📷'<br><span>{label}</span></button>`;
-  return hd('實名認證（收款前必做）','C0')+blk('步驟',`<div class="steps5" style="padding:12px 14px 0">${['證件','自拍','收款帳戶'].map((x,i)=>{const d=[K.front&&K.back,K.selfie,K.acct&&K.holder][i];return `<div class="${d?'on':''}"><i>d?'✓':i+1</i>{x}</div>`;}).join('')}</div>`)+
-  blk('證件',`<div class="pad"><div class="lbl" style="margin-top:0">① 身分證正反面</div><div style="display:flex;gap:8px">shot('front','正面'){shot('back','反面')}</div>
+      (ok?blk('收款',`<div class="rowh" style="border-top:8px solid #f3f4f6">收款</div><div class="pad" style="padding-top:0"><div class="paybox"><div><span>可提領</span><b>${money(37800)}</b></div><div><span>撥款處理中</span><b>${money(37800)}</b></div><div><span>本月已撥款</span><b>${money(28620)}</b></div></div>
+        <div class="lbl">撥款紀錄</div>${[['11/29','GUCCI GG Marmont 鏈帶包',28620,'已撥款'],['12/02','LOUIS VUITTON Neverfull MM',37800,'撥款處理中']].map(x=>`<div class="list" style="padding:8px 0"><div style="flex:1"><b style="font-size:13px">${x[1]}</b><div style="font-size:11px;color:#999">${x[0]}・扣平台費、金流 2%、鑑定費</div></div><div style="text-align:right"><b>${money(x[2])}</b><div class="rvst ${x[3]==='已撥款'?'g':'a'}" style="display:inline-block;margin-top:2px">${x[3]}</div></div></div>`).join('')}
+        <button class="mbtn ghost" style="width:100%;margin-top:12px" data-x2="ky|withdraw">提領到 ${esc(r.bank)} •••${r.tail}</button></div>`):blk('收款',`<div class="pad"><div style="font-size:12.5px;color:#888">實名認證通過後才能收款與提領</div></div>`))+adminTag();}
+  const K=V.ky||(V.ky=kyNew()),shot=(k,label)=>`<button class="kshot ${K[k]?'on':''}" data-x2="ky|shot|${k}">${K[k]?'✓ 已拍攝':'📷'}<br><span>${label}</span></button>`;
+  return hd('實名認證（收款前必做）','C0')+blk('步驟',`<div class="steps5" style="padding:12px 14px 0">${['證件','自拍','收款帳戶'].map((x,i)=>{const d=[K.front&&K.back,K.selfie,K.acct&&K.holder][i];return `<div class="${d?'on':''}"><i>${d?'✓':i+1}</i>${x}</div>`;}).join('')}</div>`)+
+  blk('證件',`<div class="pad"><div class="lbl" style="margin-top:0">① 身分證正反面</div><div style="display:flex;gap:8px">${shot('front','正面')}${shot('back','反面')}</div>
    <div class="lbl">姓名（與證件相同）</div><input class="inp" id="kyName" placeholder="例如：陳怡君" value="${esc(K.name)}">
    <div class="lbl">身分證字號</div><input class="inp" id="kyId" maxlength="10" placeholder="A123456789" value="${esc(K.idno)}"></div>`)+
   blk('自拍',`<div class="pad" style="padding-top:0"><div class="lbl">② 手持證件自拍（比對人臉）</div><div style="display:flex;gap:8px">${shot('selfie','自拍')}</div></div>`)+
-  blk('收款帳戶',`<div class="pad" style="padding-top:0"><div class="lbl">③ 收款銀行</div><select class="inp" id="kyBank">${['812 台新銀行','822 中國信託','013 國泰世華','808 玉山銀行','700 中華郵政'].map(b=>`<option b===K.bank?'selected':''>{b}</option>`).join('')}</select>
+  blk('收款帳戶',`<div class="pad" style="padding-top:0"><div class="lbl">③ 收款銀行</div><select class="inp" id="kyBank">${['812 台新銀行','822 中國信託','013 國泰世華','808 玉山銀行','700 中華郵政'].map(b=>`<option ${b===K.bank?'selected':''}>${b}</option>`).join('')}</select>
    <div class="lbl">帳號</div><input class="inp" id="kyAcct" inputmode="numeric" placeholder="10–14 碼" value="${esc(K.acct)}">
-   <div class="lbl">戶名（要與證件姓名相同）</div><input class="inp" id="kyHolder" placeholder="esc(K.name||'與證件相同')"value="{esc(K.holder)}">
+   <div class="lbl">戶名（要與證件姓名相同）</div><input class="inp" id="kyHolder" placeholder="${esc(K.name||'與證件相同')}" value="${esc(K.holder)}">
    <div style="font-size:11.5px;color:#888;margin-top:8px">平台會匯 1 元到這個帳戶核驗；資料加密保存，只用於撥款</div>
    ${K.err?`<div class="err">${K.err}</div>`:''}<button class="mbtn" style="width:100%;margin-top:16px" data-x2="ky|submit">送出審核</button></div>`);};
 function kyAct(a,v){const K=V.ky||(V.ky=kyNew());
@@ -1128,7 +1128,7 @@ window.addEventListener('storage',e=>{if(![B2.notify,B2.status].includes(e.key))
 function draw(){
   const s=cur();
   let h=SC[s.fn]();
-  S.added.filter(b=>b.scr===S.cur).forEach(b=>{h+=`<div class="added-block"><span class="t">新增區塊</span>esc(b.text)<buttonclass="bx"style="display:flex"data-rmadd="{b.id}">✕</button></div>`;});
+  S.added.filter(b=>b.scr===S.cur).forEach(b=>{h+=`<div class="added-block"><span class="t">新增區塊</span>${esc(b.text)}<button class="bx" style="display:flex" data-rmadd="${b.id}">✕</button></div>`;});
   if(V.sheet==='filter')h+=filterSheet();if(V.sheet==='assure')h+=assureSheet();if(V.sheet==='plus')h+=plusSheet();if(V.sheet==='examples')h+=examplesSheet();
   if(V.ptoast)h+=`<div class="ptoast">${esc(V.ptoast)}</div>`;
   const sc=$('#scr'),top=sc.scrollTop;sc.innerHTML=h;sc.scrollTop=top;
@@ -1139,26 +1139,26 @@ function draw(){
   $('#tbar').style.display=V.cam||S.cur[0]==='F'||(S.cur==='B10'&&V.cs&&V.cs.view==='chat')||(S.cur==='B11'&&V.chat)?'none':'flex';
   if(S.cur[0]==='F'){const on=document.querySelector('.fchips2 .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});}
   const seller=s.role==='seller';
-  ('#tbar').innerHTML=[['首頁','⌂','B1'],['列表','▦','B6'],['上架','+','C6'],['通知','🔔','B12'],['我的','●',seller?'C0':'B0']].map(([n,ic,go])=>`<buttonclass="{(n==='我的'&&['B0','C0'].includes(S.cur))||(n==='首頁'&&S.cur==='B1')||(n==='通知'&&S.cur==='B12')?'on':''}" ${go?`data-goto="${go}"`:''} style="position:relative">${n==='上架'?'<span class="plus">+</span>':`<span style="font-size:18px">${ic}</span>`}n{n==='通知'&&unread()?`<span class="tbadge">${unread()>9?'9+':unread()}</span>`:''}</button>`).join('');
+  $('#tbar').innerHTML=[['首頁','⌂','B1'],['列表','▦','B6'],['上架','+','C6'],['通知','🔔','B12'],['我的','●',seller?'C0':'B0']].map(([n,ic,go])=>`<button class="${(n==='我的'&&['B0','C0'].includes(S.cur))||(n==='首頁'&&S.cur==='B1')||(n==='通知'&&S.cur==='B12')?'on':''}" ${go?`data-goto="${go}"`:''} style="position:relative">${n==='上架'?'<span class="plus">+</span>':`<span style="font-size:18px">${ic}</span>`}${n}${n==='通知'&&unread()?`<span class="tbadge">${unread()>9?'9+':unread()}</span>`:''}</button>`).join('');
 }
 function render(){
   const s=cur();const t=THEMES[S.theme];
   document.documentElement.style.setProperty('--th',t[1]);document.documentElement.style.setProperty('--th-soft',t[2]);
   let h='',last='';
   SCREENS.forEach(x=>{if(x.role!==last){h+=`<div class="sec">${x.role==='buyer'?'買家':'賣家'}</div>`;last=x.role;}
-    h+=`<div class="it x.id===S.cur?'on':''"data-nav="{x.id}"><span class="id">x.id</span><span>{esc(x.name)}</span>${x.wave.startsWith('一')?'<span class="wave">第一波</span>':''}</div>`;});
+    h+=`<div class="it ${x.id===S.cur?'on':''}" data-nav="${x.id}"><span class="id">${x.id}</span><span>${esc(x.name)}</span>${x.wave.startsWith('一')?'<span class="wave">第一波</span>':''}</div>`;});
   $('#nav').innerHTML=h;
-  $('#crumb').innerHTML=`<span class="pre">App 前台 / s.role==='buyer'?'買家':'賣家'/</span><b>{s.id} ${esc(s.name)}</b>`;
+  $('#crumb').innerHTML=`<span class="pre">App 前台 / ${s.role==='buyer'?'買家':'賣家'} / </span><b>${s.id} ${esc(s.name)}</b>`;
   $('#roleSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.role===s.role));
-  $('#themes').innerHTML=THEMES.map((x,i)=>`<span class="swatch S.theme===i?'on':''"style="background:{x[1]}" title="x[0]"data-theme="{i}"></span>`).join('');
-  ('#spec').innerHTML=`<divclass="spec-h"><h1>{s.id}　esc(s.name)</h1><p><spanclass="pill">{s.role==='buyer'?'買家':'賣家'}</span><span class="pill s.wave.startsWith('一')?'r':''">第{s.wave}波</span>來源：${s.src}</p></div>
+  $('#themes').innerHTML=THEMES.map((x,i)=>`<span class="swatch ${S.theme===i?'on':''}" style="background:${x[1]}" title="${x[0]}" data-theme="${i}"></span>`).join('');
+  $('#spec').innerHTML=`<div class="spec-h"><h1>${s.id}　${esc(s.name)}</h1><p><span class="pill">${s.role==='buyer'?'買家':'賣家'}</span><span class="pill ${s.wave.startsWith('一')?'r':''}">第${s.wave}波</span>來源：${s.src}</p></div>
    <div class="spec-s"><h4>需求</h4><ol>${s.need.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></div>
    <div class="spec-s"><h4>BDD 驗收（完整版見 PRD 第五章）</h4><table class="bdd"><thead><tr><th>When／Given</th><th>Then</th></tr></thead><tbody>${s.ac.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('')}</tbody></table></div>
    <div class="spec-s" style="color:var(--text-3);font-size:12px">畫面可直接點：左右切換、勾選、輸入都會反應。打開「編輯模式」後，每個區塊右上有 ✎（改文字）和 ✕（刪除），畫面最下方可新增區塊；所有標記會收進「決議清單」。</div>`;
   $('#hint').textContent={B0:'點「我的購買」任一格或「查看全部」看展開分頁',B1:'點類別或在商品區左右滑',C0:'點「我的銷售」任一格看展開分頁',D1:'點畫面往下一張',C3:'點左上 ← 試試離開',C7:'點「編輯照片」→ 換紅框照片 → 送出',C2:'點任一格開相機 → 拍照 → 繼續',B10:'點常見問題，或打「懷疑收到假貨」「這個 15 萬的包」試試分流',D3:'輸入 0912345678 → 取得驗證碼 → 輸入簡訊裡的 6 碼',B11:'打「加我 LINE abc123」看攔截，或按「模擬賣家傳 LINE」',B12:'同時開後台「推播通知」發一則看看',B13:'點星星、選標籤後送出；1–2 星會進後台審核',B14:'申請退貨 → 後台「退貨退款申請」按同意 → 回來填寄回單號',C8:'拍照（點格子）→ 填資料 → 送出，到後台「賣家認證」一鍵通過'}[s.id]||'';
   document.body.classList.toggle('collab',$('#collab').checked);
   $('#pageAdd').style.display='none';
-  ('#themes2').innerHTML=('#themes').innerHTML;
+  $('#themes2').innerHTML=$('#themes').innerHTML;
   const n=Object.keys(S.blocks).length+S.added.length+Object.keys(S.edits).length;$('#cnt').textContent=n;
   draw();save();
 }
@@ -1189,7 +1189,7 @@ $('#scr').addEventListener('pointermove',e=>{if(!PD)return;const dx=e.clientX-PD
   PD.tr.style.transition='none';PD.tr.style.transform=`translateX(calc(${-PD.i*100}% + ${off}px))`;});
 function endDrag(e){if(!PD)return;const d=PD;PD=null;if(!d.drag)return;dragged=true;setTimeout(()=>dragged=false,50);
   const dx=e.clientX-d.x;let i=d.i;if(Math.abs(dx)>d.w*0.18)i+=dx<0?1:-1;setPager(d.key,i);}
-('#scr').addEventListener('pointerup',endDrag);('#scr').addEventListener('pointercancel',endDrag);
+$('#scr').addEventListener('pointerup',endDrag);$('#scr').addEventListener('pointercancel',endDrag);
 $('#tbar').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)go(b.dataset.goto);});
 $('#scr').addEventListener('click',e=>{
   if(dragged){e.stopPropagation();return;}
@@ -1267,23 +1267,22 @@ $('#scr').addEventListener('input',e=>{if(in2(e))return;if(e.target.id==='csIn')
 $('#scr').addEventListener('keydown',e=>{if(e.target.id==='csIn'&&e.key==='Enter'&&!e.isComposing){csSend(e.target.value);const n=$('#csIn');if(n)n.focus();return;}if(e.target.id==='chIn'&&e.key==='Enter'&&!e.isComposing){chSend(e.target.value);const n=$('#chIn');if(n)n.focus();return;}if(e.target.id==='lgCode'&&e.key==='Enter'&&!e.isComposing){lgAct('verify');return;}if(e.target.id!=='addBlock2'||e.key!=='Enter'||e.isComposing)return;const v=e.target.value.trim();if(!v)return;S.added.push({id:'a'+Date.now(),scr:S.cur,text:v});render();toast('已新增區塊');});
 $('#addBlock').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const v=e.target.value.trim();if(!v)return;S.added.push({id:'a'+Date.now(),scr:S.cur,text:v});e.target.value='';render();toast('已新增區塊');});
 /* 決議清單 */
-function summary(){const out={};Object.keys(S.edits).forEach(k=>{const [id,b]=k.split('｜');const L=S.editLog[k]||{};const cut=x=>(x||'').length>40?x.slice(0,40)+'…':(x||'');(out[id]=out[id]||[]).push(`修改區塊「b」：「{cut(L.before)}」→「${cut(L.after)}」`);});Object.keys(S.blocks).forEach(k=>{const [id,b]=k.split('｜');(out[id]=out[id]||[]).push('刪除區塊「'+b+'」');});
+function summary(){const out={};Object.keys(S.edits).forEach(k=>{const [id,b]=k.split('｜');const L=S.editLog[k]||{};const cut=x=>(x||'').length>40?x.slice(0,40)+'…':(x||'');(out[id]=out[id]||[]).push(`修改區塊「${b}」：「${cut(L.before)}」→「${cut(L.after)}」`);});Object.keys(S.blocks).forEach(k=>{const [id,b]=k.split('｜');(out[id]=out[id]||[]).push('刪除區塊「'+b+'」');});
   S.added.forEach(a=>{(out[a.scr]=out[a.scr]||[]).push('新增：'+a.text);});return out;}
 $('#openSum').onclick=()=>{const s=summary(),ids=Object.keys(s);
   $('#dw').innerHTML=`<div class="dw-h"><b>決議清單</b><button class="x" data-close>✕</button></div><div class="dw-b"><div style="color:var(--text-3);font-size:12px">打開「編輯模式」在各畫面修改文字、刪除或新增區塊，會議後可直接複製給工程。</div>
-   ${ids.length?ids.map(id=>{const sc=SCREENS.find(x=>x.id===id);return `<h4>${id} esc(sc?sc.name:'')</h4><ul>{s[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}).join(''):'<p style="color:var(--text-3);margin-top:10px">目前沒有標記</p>'}</div>
+   ${ids.length?ids.map(id=>{const sc=SCREENS.find(x=>x.id===id);return `<h4>${id} ${esc(sc?sc.name:'')}</h4><ul>${s[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}).join(''):'<p style="color:var(--text-3);margin-top:10px">目前沒有標記</p>'}</div>
    <div class="dw-f"><button class="btn pri" id="copySum">複製文字</button><button class="btn line" id="resetAll">全部還原</button></div>`;
-  ('#dw').classList.add('on');('#ov').classList.add('on');
-  $('#copySum').onclick=()=>{const d=new Date();const txt=`【GOGOSELL App 前台原型 決議】${d.getFullYear()}/d.getMonth()+1/{d.getDate()}\n`+(ids.length?ids.map(id=>`\n■ ${id} ${(SCREENS.find(x=>x.id===id)||{}).name||''}\n`+s[id].map(x=>'・'+x).join('\n')).join('\n'):'\n・無');
+  $('#dw').classList.add('on');$('#ov').classList.add('on');
+  $('#copySum').onclick=()=>{const d=new Date();const txt=`【GOGOSELL App 前台原型 決議】${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}\n`+(ids.length?ids.map(id=>`\n■ ${id} ${(SCREENS.find(x=>x.id===id)||{}).name||''}\n`+s[id].map(x=>'・'+x).join('\n')).join('\n'):'\n・無');
     const ok=()=>toast('已複製，可貼到 LINE / Email');
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok).catch(()=>fb(txt,ok));else fb(txt,ok);};
   $('#resetAll').onclick=()=>{if(!confirm('確定把所有標記還原？'))return;S.blocks={};S.added=[];S.edits={};S.editLog={};closeDw();render();toast('已全部還原');};};
 function fb(t,ok){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){toast('無法自動複製，請手動選取');}ta.remove();}
-function closeDw(){('#dw').classList.remove('on');('#ov').classList.remove('on');('.side').classList.remove('open');('#spec').classList.remove('open');}
-('#ov').onclick=closeDw;('#dw').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDw();});
+function closeDw(){$('#dw').classList.remove('on');$('#ov').classList.remove('on');$('.side').classList.remove('open');$('#spec').classList.remove('open');}
+$('#ov').onclick=closeDw;$('#dw').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDw();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDw();});
 go(S.cur);
 </script>
 </body>
 </html>
-
